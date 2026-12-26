@@ -126,6 +126,20 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   nur Name/Bild neu: `mass` = Kakaotasse, `bier` = Limo-Dusche (🥤🧃), `biergarten` = Kastaniengarten, `stammtisch` = Spieletisch (Würfel statt Krüge),
   Hintergrund „Holzstube“, Titel Spieleabend-Rookie/-Ältester/-Legende, Quizabend-Held, Raumname „🎡 Riesenrad-Duell“, Wurst-Spruch 🌭🥨.
 
+## Design-Schicht (26.12.2026, Basti: Freigabe nach Befund + Vorschau)
+- Ein CSS-Block `/* ===== Design-Schicht … */` am Ende des Haupt-`<style>` (vor `</style>` im `<head>`), ca. 3,7 KB. Nur CSS, keine Logik geändert.
+- Regelwerk: Schrift 12/14/16/19/24/34 (Variablen `--fs1…--fs6`), Abstände 4/8/12/16/24, Rundung 10/16/rund, Tippfläche ≥ 44 px
+  (kleine Knöpfe über unsichtbares `::after`), Text nie unter 12 px.
+- Inhalt: Schnee hinter `#app` (`#snow` z-index 0), Hinweise (`#toasts`) unten, Spielernamen bis 2 Zeilen, eigene Antwort `.opt.mine`
+  mit „Deine Antwort“, `.rows.many` immer einspaltig, Phönixflug ohne `.skrule`-Text und Feld per `max-height:calc(100svh - 330px)` mit
+  `aspect-ratio:3/4` (Treffer rechnen über getBoundingClientRect, bleiben korrekt), Lobby: PIN-Karte nach unten (`order`), kompakte Reihen,
+  Endstand kompakter, Themen-Rad ohne Ausgrauen. Bei `zoom` (fitZoom) Knöpfe mit größerer Mindesthöhe. `:has()` braucht iOS 15.4+.
+- Gemessen (Kopie, Playwright, echte Schriften): 218 Bildschirme; abgeschnittener Text 89 → 2, zu kleine Tippflächen im Spiel 453 → 232
+  (Rest fast nur „Menü“, das per `::after` 46 px Fläche hat; die einfache Messung zählt nur die sichtbare Größe), Kontrastfehler im Spiel 99 → 63,
+  Phönixflug auf 393×852 Feld 373–854 → 315–793 px, Ladezeit 2,70 → 2,71 s (Schwankung ±0,06 s, eigene Messung, gzip, ohne Firebase).
+- Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
+  Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
+
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
   Neue Bereiche in der Datenbank brauchen ab dann eine eigene Regel, sonst wird das Schreiben abgelehnt.
