@@ -65,11 +65,12 @@ Läuft über GitHub Pages, Spielstände und Profile liegen in Firebase (Projekt 
   `FIN.length === THEME_FIN.length`, das Finale kommt aus dem richtigen Thema.
 - Firebase ist aus Sandboxen meist nicht erreichbar, Mehrspieler-Abläufe also nur von Hand auf dem Handy testen.
 
-## Stand (November 2026)
-- Etwa 1.860 Auswahlfragen, 309 Finalfragen, 470 Schätzfragen. Themen: Bayern & München, Sport, Sportlerinnen,
+## Stand (Dezember 2026)
+- Etwa 1.980 Auswahlfragen, 323 Finalfragen, 489 Schätzfragen (gezählt im Spiel nach dem Alkohol-Filter, 27.12.2026).
+  Themen: Bayern & München, Sport, Sportlerinnen,
   Geschichte & Welt, Natur & Wissen, Kultur & Unterhaltung, Essen & Alltag, Logik & IQ, Weihnachten,
   Baby & Eltern, Berge, Biologie, Zeitgeschichte, Wirtschaft & Politik, Künstliche Intelligenz (Schlüssel `kint`,
-  weil `ki` schon der Google-Prüfungsmodus ist).
+  weil `ki` schon der Google-Prüfungsmodus ist), Neujahr 2027 / Jahresrückblick 2026 (Schlüssel `neujahr`).
 - Spielräume (mehrere Gruppenspiele gleichzeitig), Profile mit PIN, Code, Mail und Laden, Gründer-Statistik.
 
 ## Messung und Verbesserungen (seit 15.11.2026)
@@ -140,6 +141,27 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
+## Neujahrsspecial und Jahresrückblick 2026 (eingebaut 27.12.2026, Basti: „Freigabe“)
+- Zeitraum `nyOn()`: 27.12.2026 bis 20.1.2027. Thema-Schlüssel `neujahr`, Kategorie `rb26`. Name „Neujahr 2027“ (Symbol 🎆), ab 21.1.2027
+  „Jahresrückblick 2026“ (🗓️) ohne Spaßrunden. Der Name wird beim Laden berechnet. Im Themen-Rad bis 20.1. an Platz 2 (vor Weihnachten), danach am Ende.
+- Daten direkt vor der Weihnachts-Zeile: `RB26_MC` (100: Sport 35, Welt & Wissen 32, Bayern & München 33; leicht/mittel/schwer 34/35/31),
+  `RB26_FIN` (12, Kategorien „Sport 2026“, „Welt 2026“, „Bayern 2026“), `RB26_EST` (20, eigene Schätzrunde `rbest`, „est“ wird wie bei Berge
+  immer gewählt), `NY_FUN` (know 22, maj 20, lach 22). Alles außer `NY_FUN` ist auch in „Gemischt“.
+- Spaßrunden nur im Thema `neujahr` bis 20.1.: `extraSteps` nimmt `NY_FUN.maj`/`NY_FUN.know` (Schlüssel `nymaj`, `nyknow`), Lacher `NY_FUN.lach`
+  (Schlüssel `nylach`). In `buildSteps` ist dann mindestens eine Runde aus maj/know/lach dabei (ersetzt einen Nicht-Schätz-Modus), wenn die
+  Spielerzahl passt. Bei „Kurz“ und im Solo gibt es keine.
+- Zwei Mehrheits-Paare der Freigabeliste („Sport am Morgen/Abend“, „Fitnessstudio/Joggen draußen“) gab es schon in `MAJ`: nicht eingebaut.
+- Look `body.ny` (Nachtblau/Gold, Sterne) in Lobby und Spiel der Themen `neujahr` **und** `xmas`, solange `nyOn()`: ersetzt den grünen Weihnachts-Look,
+  das Weihnachtsthema bleibt bis 6.1. wählbar. `#nysky` liegt hinter dem Inhalt (z-index 0): funkelnde Sterne, alle 8–16 s eine kleine Rakete,
+  großes Feuerwerk (`nyBig`) bei Spielstart (`idx` 0) und am Spielende. Nur mit `fxAllowed()`, bei „Bewegung reduzieren“ aus. Kein Countdown.
+- Geprüft (27.12.2026, Hook-Kopie): je 300 Spiele für neujahr (Normal, Lang, Kurz, 2 Spieler), Gemischt, Weihnachten, Sport, Berge: keine Fehler,
+  `MC`/`THEME_MC` und `FIN`/`THEME_FIN` gleich lang, Thema-Fragen, Finale und Schätzfragen nur aus `rb26`, Spaßrunde in jedem passenden Spiel,
+  Inhalte nur aus `NY_FUN`. Mit Datum 21.1.2027: Name „Jahresrückblick 2026“, keine Neujahrs-Spaßrunden. Screens 393×852 und 375×667 ohne
+  seitliches Scrollen. Ladezeit 2,74 → 2,84 s (eigene Messung, langsames Netz, 4× langsamer Prozessor, ohne Firebase).
+- Freigabeliste mit Quellen liegt als private Seite bei Basti.
+- Offen: Avatare (Schornsteinfeger, Rakete, Kleeblatt, Glücksschwein, Zylinder, Kleeblatt in der Hand, Marienkäfer, Feuerwerk-Jubel): erst Vorschau
+  mit 2 Entwürfen je Figur, dann Freigabe. Achtung: einen Jubel „Feuerwerk“ gibt es schon (`cheerFx`). Raketen-Minispiel: erst Testseite, nach Silvester.
+
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
   Neue Bereiche in der Datenbank brauchen ab dann eine eigene Regel, sonst wird das Schreiben abgelehnt.
@@ -152,7 +174,8 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - **Kreativität**: ins Spiel eingebaut (17.11.2026, Basti: „Bau ein“), im Nachbau getestet. Offen: Test mit Freunden auf echten Handys. Details im Abschnitt unten.
 - **Fortschritt 21–30 und Weihnachts-Avatare**: eingebaut 20.11.2026, Details im Abschnitt unten.
 - **Anfang 2027** die zeitgebundenen Fragen prüfen (Mindestlohn, Deutschlandticket, Haushalt, Euro-Länder,
-  Bundespräsident usw. in „Wirtschaft & Politik“).
+  Bundespräsident usw. in „Wirtschaft & Politik“). Im Jahresrückblick: Erklärung der Aigner-Frage nach der Wahl am 30.1.2027 anpassen
+  („Gewählt wäre sie die erste Frau …“), UN-Übergangs-Generalsekretärin (Quelle vom 23.12.2026) nachprüfen.
 - Ton-Problem auf manchen Handys: Ursache noch offen, Details von Basti abwarten.
 
 ## Phönixflug (Geschick-Minispiel, früher „Dohlen-Schützenfest“)
