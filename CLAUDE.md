@@ -159,8 +159,11 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Inhalte nur aus `NY_FUN`. Mit Datum 21.1.2027: Name „Jahresrückblick 2026“, keine Neujahrs-Spaßrunden. Screens 393×852 und 375×667 ohne
   seitliches Scrollen. Ladezeit 2,74 → 2,84 s (eigene Messung, langsames Netz, 4× langsamer Prozessor, ohne Firebase).
 - Freigabeliste mit Quellen liegt als private Seite bei Basti.
-- Offen: Avatare (Schornsteinfeger, Rakete, Kleeblatt, Glücksschwein, Zylinder, Kleeblatt in der Hand, Marienkäfer, Feuerwerk-Jubel): erst Vorschau
-  mit 2 Entwürfen je Figur, dann Freigabe. Achtung: einen Jubel „Feuerwerk“ gibt es schon (`cheerFx`). Raketen-Minispiel: erst Testseite, nach Silvester.
+- Avatare: Vorschau `docs/neujahr-avatar-vorschau.html` (27.12.2026), Zeichencode der Entwürfe in `docs/neujahr-avatare-entwurf.js`
+  (`NYAV`: Figuren `feger_a/b`, `rakete_a/b`, `klee_a/b`, `schwein_a/b`, Hut `gzylinder`, Hand `gklee`, Haustier `kaefer_a/b`; wird nach `FIGS`/`ITEMS`
+  gemischt und umhüllt `hatSvg`/`handSvg`/`petSvg`). Wartet auf Bastis Auswahl („Freigabe Avatare: …“). Gefundene Dopplungen: Figur `ferkel` ist schon ein
+  Glücksschwein (Kleeblatt ab Level 9, golden ab 17), Hut `zylinder` und Jubel `feuerwerk` gibt es schon. Geplant: sofort für alle frei (kein `FIG_LOCK`,
+  keine Bedingung in `UNLOCKS`). Raketen-Minispiel: erst Testseite, nach Silvester.
 
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
