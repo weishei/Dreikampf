@@ -168,7 +168,21 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Entwürfe und Vorschau: `docs/neujahr-avatare-entwurf.js`, `docs/neujahr-avatar-vorschau.html`. Nicht gebaut: Glücksschwein (gibt es als `ferkel`),
   Glückszylinder (Hut `zylinder` gibt es). Geprüft: Garderobe (Figuren im Rad, Glücksklee/Marienkäfer ohne Schloss bei 0 Spielen), alle 15 Stufen
   gezeichnet, fremde Hüte verdecken den eigenen Zylinder, Jubel läuft und räumt sich nach ~5 s auf, bei „Bewegung reduzieren“ kein Jubel, keine Fehler.
-  Raketen-Minispiel: erst Testseite, nach Silvester.
+  Raketen-Minispiel: siehe „Gipfelrakete“.
+
+## Gipfelrakete (Raketen-Minispiel, Testseite seit 28.12.2026, Basti: „Go“)
+- Testseite `docs/raketen-test.html` (Arbeitstitel „Gipfelrakete“), noch **nicht** im Spiel. Erst Bastis Rückmeldung abwarten
+  (verstanden, Schwierigkeit, flüssig auf dem iPhone, Länge, Name), dann Freigabe, dann Einbau.
+- Regeln: 5 Raketen steigen nacheinander auf, Höhe `y/H = 1-(1-t/T)²` (bremst bis zum Gipfel bei `T`, fällt dann zurück).
+  Tippen ins Feld zündet. Punkte je Rakete nach Abstand zum Gipfel `d` in ms (`rkPoints`): bis 30 ms 100, sonst
+  `round(100·max(0,1-d/450)^1.3)` (100 ms ≈ 72, 200 ms ≈ 47, ab 450 ms 0). Nicht getippt bis 600 ms nach dem Gipfel = verpasst (0).
+  Höchstens 500 Punkte, mehr = besser. Dauer etwa 15–19 s.
+- Gleiche Raketen für alle über die Startzahl (`rkSchedule(seed)`, PRNG mulberry32): je Rakete Wartezeit 450–1400 ms, `T` 900–1700 ms,
+  Höhe 52–86 %, Position, Farbe. Tippen nutzt `e.timeStamp` (Bildrate verfälscht die Wertung kaum, gemessen +1 bis +16 ms).
+- Computer-Gegner geschätzt `[200,310,420]` (leicht, mittel, Profi), nach echten Ergebnissen anpassen. Die Testseite zeigt eine Ergebniszeile zum Kopieren.
+- Für den Einbau geplant (laut Bastis Vorgaben): Geschick-Spiel wie `phx` (Schlüssel z. B. `rak` in `SKILLS`/`SKG`, `BOT_SK`, `skMetric` Standardzweig),
+  bis 20.1.2027 doppelt so häufig (`nyOn()`), muss auf 375×667 passen. Geprüft auf der Testseite: Feld passt auf 375×667 und 393×852 ohne Scrollen,
+  automatische Läufe mit 0 / +100 / −200 ms Versatz ergeben 500 / 346 / 246 Punkte, ohne Tippen 0, keine Fehler.
 
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
