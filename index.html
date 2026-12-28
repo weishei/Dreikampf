@@ -6530,11 +6530,6 @@ function doAuto(){
     else msg.push("– "+h(o.n)+": kein aktuelles Profil mit diesem Namen.");});
   L.autoMsg=msg.join("<br>");applyAlias();
 }
-/* Einmalig beim Gründer: alte Daten holen und alles nach Namen ordnen */
-let autoRan=false;
-function autoOnce(){if(autoRan||ME!==FOUNDER||!gotPlayers||!RAW.res.length)return;let f=null;try{f=localStorage.getItem("dk_auto3");}catch(e){}if(f)return;autoRan=true;
-  fetch("migr.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{["results","daily"].forEach(c=>{const m=j&&j[c]||{};Object.keys(m).forEach(id=>{if(c==="results"&&RAW.res.some(r=>r&&r.v===id))return;meWrite(()=>DB.doc(c+"/"+id).set(m[id]));if(c==="results")RAW.res.push(m[id]);});});}).catch(()=>{}).then(()=>{setTimeout(()=>{doAuto();try{localStorage.setItem("dk_auto3","1");}catch(e){}renderAll(true);},1500);});}
-setInterval(autoOnce,3000);
 function vMerge(){
   const d=t=>t?new Date(t).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"}):"–";
   const L1=mergeList(),A=L.mA,B=L.mB;
@@ -7109,7 +7104,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798453898";
+const BUILD_ID="1798491476";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){

@@ -234,6 +234,8 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - **Anfang 2027** die zeitgebundenen Fragen prüfen (Mindestlohn, Deutschlandticket, Haushalt, Euro-Länder,
   Bundespräsident usw. in „Wirtschaft & Politik“). Im Jahresrückblick: Erklärung der Aigner-Frage nach der Wahl am 30.1.2027 anpassen
   („Gewählt wäre sie die erste Frau …“), UN-Übergangs-Generalsekretärin (Quelle vom 23.12.2026) nachprüfen.
+- **Profile:** Die Automatik `autoOnce` (ordnete beim Gründer in jedem neuen Browser alle Zusammenführungen neu nach Namen) ist seit 28.12.2026 entfernt.
+  `doAuto` läuft nur noch über den Knopf im Gründer-Menü mit Rückfrage. Nicht wieder automatisch aufrufen.
 - Ton-Problem auf manchen Handys: Ursache noch offen, Details von Basti abwarten.
 
 ## Phönixflug (Geschick-Minispiel, früher „Dohlen-Schützenfest“)
