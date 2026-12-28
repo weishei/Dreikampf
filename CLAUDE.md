@@ -142,6 +142,10 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
 ## Gemini-Feinschliff (Paket an Basti am 28.12.2026, noch nichts eingebaut)
+- **Stand 28.12.2026:** Geminis CSS (2 Teile) kam zurück, Basti: „Ja“ zum Korrigieren. Korrigierte Fassung: `docs/gemini-feinschliff.css`
+  (Spielerleiste, Zeitstrahl, Zuordnen, Tasten, Brezn-Jagd, Figur-Entwicklung so niedrig wie vorher). Noch **nicht** im Spiel, wartet auf Bastis
+  „Freigabe“ nach der Vorschau. Einbau: Inhalt ans Ende des Haupt-`<style>` nach der Design-Schicht, dann neue Version.
+- Weihnachtsvideo (`xmasIntro`) startet nicht, solange `nyOn()`; im Menü dann nur noch für den Gründer. Gründer-Eintrag per Link entfernt (28.12.2026).
 - Basti will das Design des ganzen Spiels von Gemini überarbeiten lassen. Schwerpunkte (seine Wahl): Gesamtlook, Start & Lobby,
   Ergebnisse & Profil. Er nutzt Gemini am iPhone (nur Datei-Upload, kein GitHub-Import).
 - Paket (außerhalb des Projekts erzeugt, nicht im Repo): PDF mit 13 Bildschirmen (393×852, erfundene Namen, Saison-Effekte aus,
