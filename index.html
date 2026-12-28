@@ -1904,6 +1904,8 @@ button.row.brow:nth-child(3) .rank{color:#e09f6d}
 .d4 .top,.d4 .scores{padding-bottom:0}
 #main[style*="zoom"] .rpt,#main[style*="zoom"] .linkbtn,#main[style*="zoom"] .jk{min-height:46px}
 #main[style*="zoom"] .opts:not(.bl) .opt,#main[style*="zoom"] .opts .opt{min-height:46px}
+/* Neujahrs-Karte auf der Startseite */
+#main .nycard{border-color:rgba(240,201,90,.6);background:linear-gradient(90deg,rgba(240,201,90,.2),rgba(111,134,224,.12)),var(--panel)}
 </style>
 
 <div id="app"><div id="top"></div><div id="main"></div><div id="status"></div></div>
@@ -5010,6 +5012,7 @@ function newLobby(){
   const v=rid(),used=JSON.parse(JSON.stringify(META_USED||(G&&G.used)||{mc:[],size:[],est:[],fin:[]}));
   const prev=G;ROOM=roomCode();L.newRoomName=roomName();G=null;try{localStorage.setItem("dk_room",ROOM);}catch(e){}setRoomUrl();
   if(prev&&prev.used&&prev.used.len){used.len=prev.used.len;used.theme=prev.used.theme;used.off=prev.used.off;used.teams=prev.used.teams;}
+  if(nyOn())used.theme="neujahr";
   gWrite(()=>gRef().set({v:v,phase:"lobby",host:ME,roster:[],steps:[],idx:0,reveal:false,used:used,open:true,name:L.newRoomName,createdAt:Date.now()}));
   subRoom();logEv("raum_eroeffnet");
   meWrite(()=>myRef().set({name:n,g:v,t:Date.now(),seen:Date.now(),ans:{}}));
@@ -5162,8 +5165,8 @@ function vMain(){
   if(dbState==="loading")return '<div class="card center"><p class="muted">Verbinde mit dem Spiel …</p></div>';
   if(dbState==="nodb")return '<div class="marquee"><div class="mq-in"><div class="logo">DREI<br>KAMPF</div></div></div><div class="card"><p>Keine Verbindung zum Spielstand. Prüf dein Internet und lade die Seite neu.</p></div>';
   if(!G||(G.phase!=="lobby"&&G.phase!=="play")||leftGame()){
-    return '<div class="marquee fade"><div class="mq-in"><div class="logo one">DREIKAMPF</div><p class="tag small">Jeder am eigenen Handy</p></div></div>'+
-      vMyCard(true)+errBox()+(ROOM&&G&&(G.phase==="done"||G.phase==="gone")&&L.roomVia==="link"&&G.host!==ME?'<div class="msg">Der Raum aus dem Link ist schon geschlossen. Tritt unten einem offenen Raum bei oder eröffne einen neuen.</div>':'')+pinSetCard()+vRooms()+vSoloCard()+vHome();
+    return '<div class="marquee fade"><div class="mq-in"><div class="logo one">DREIKAMPF</div><p class="tag small">'+(nyOn()?(nyNew()?"🎆 Frohes neues Jahr!":"🎆 Guten Rutsch!"):"Jeder am eigenen Handy")+'</p></div></div>'+
+      vMyCard(true)+errBox()+nyCard()+(ROOM&&G&&(G.phase==="done"||G.phase==="gone")&&L.roomVia==="link"&&G.host!==ME?'<div class="msg">Der Raum aus dem Link ist schon geschlossen. Tritt unten einem offenen Raum bei oder eröffne einen neuen.</div>':'')+pinSetCard()+vRooms()+vSoloCard()+vHome();
   }
   if(G.phase==="lobby"){
     const joined=P[ME]&&P[ME].g===G.v,host=amHost(),np=lobbyPlayers().length;
@@ -5448,7 +5451,7 @@ function vEnd(){
   const wl=waiters(),wn=wl.map(u=>h(nameOf(u))).join(', ');
   const outs=roster().filter(u=>isOut(u)),inR=inGame()&&!amHost()&&!SOLO;
   const btns=(outs.length?'<div class="waitbar">🚪 '+outs.map(u=>h(nameOf(u))).join(', ')+(outs.length>1?' hören':' hört')+' auf und '+(outs.length>1?'sind':'ist')+' bei der Revanche nicht dabei</div>':'')+(inR?(isOut(ME)?'<button class="btn alt" data-act="outundo">↩️ Doch bei der Revanche mitmachen</button>':'<button class="linkbtn" data-act="outnext">🚪 Nach diesem Spiel aufhören</button>'):'')+(wl.length?'<div class="waitbar">🙋 '+wn+(amHost()?(wl.length>1?' spielen':' spielt')+' bei der Revanche mit':(wl.length>1?' sind':' ist')+' für die nächste Runde angemeldet')+'</div>':'')+(SOLO?'<button class="btn stick" data-act="rematch">Revanche</button><button class="btn alt" data-act="tolobby">Solo beenden</button>':amHost()?againBar()+'<button class="btn stick" data-act="rematch">🔁 Nochmal spielen</button><button class="btn alt" data-act="tolobby">⚙️ Thema oder Länge ändern</button><p class="muted small center" style="margin:0">Alle bleiben dabei. Raum schließen geht über das Menü.</p>':(inR&&!isOut(ME)?(P[ME]&&P[ME].again===G.v?'<div class="waitbar">✋ Du willst nochmal. '+hostName()+' startet das nächste Spiel.</div>':'<button class="btn stick" data-act="again">✋ Ich will nochmal</button>'):'')+waitNote('Warten auf '+hostName()+' …'))+'<button class="btn alt" data-act="board">Siegerboard</button>'+(SOLO||amHost()?'':'<button class="linkbtn" data-act="endgame">Raum verlassen</button>');
-  return '<div class="marquee fade"><div class="mq-in"><div class="eyebrow">Endstand</div><h2 class="rtitle">'+head+'</h2><p class="tag">'+(tops.length>1?'Das Stechen findet am Küchentisch statt.':'Applaus, Applaus. Bitte verbeugen.')+'</p></div></div>'+rows+(tw?vTeamBar():'')+btns+'<p class="muted center">Der Sieger trägt bis zum nächsten Spiel die Krone, der Letzte die Eselsohren.</p>'+vRecap()+vXpCard()+vShot();
+  return '<div class="marquee fade"><div class="mq-in"><div class="eyebrow">Endstand</div><h2 class="rtitle">'+head+'</h2><p class="tag">'+(tops.length>1?'Das Stechen findet am Küchentisch statt.':(nyGame()?(nyNew()?'Das neue Jahr fängt gut an!':'Mit diesem Schwung ins neue Jahr!'):'Applaus, Applaus. Bitte verbeugen.'))+'</p></div></div>'+rows+(tw?vTeamBar():'')+btns+'<p class="muted center">Der Sieger trägt bis zum nächsten Spiel die Krone, der Letzte die Eselsohren.</p>'+vRecap()+vXpCard()+vShot();
 }
 
 function lobbyPlayersCard(){
@@ -5526,7 +5529,7 @@ function renderAll(force){
   }
 }
 function xmasSkin(){
-  const ny=nyGame()&&dbState==="ok",on=!ny&&xmasGame()&&dbState==="ok";
+  const ny=(nyGame()||nyHome())&&dbState==="ok",on=!ny&&xmasGame()&&dbState==="ok";
   document.body.classList.toggle("xmas",on);document.body.classList.toggle("ny",ny);
   let sn=document.getElementById("snow");
   const want=on&&fxOn&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -5540,7 +5543,7 @@ function nySky(ny){
   let sk=document.getElementById("nysky");const want=ny&&fxAllowed();
   if(want&&!sk){sk=document.createElement("div");sk.id="nysky";sk.setAttribute("aria-hidden","true");let o="";for(let i=0;i<34;i++){const z=1+Math.random()*1.8;o+='<b style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*72).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-delay:-'+(Math.random()*4).toFixed(1)+'s"></b>';}sk.innerHTML=o;document.body.appendChild(sk);clearTimeout(nyTimer);nyTimer=setTimeout(nyLoop,2500);}
   else if(!want&&sk){sk.remove();clearTimeout(nyTimer);nyTimer=null;}
-  if(!want||!G||G.phase!=="play")return;
+  if(!want||!G||G.phase!=="play"||!nyGame())return;
   const st=step();
   if(G.idx===0&&nyBigS!==G.v){nyBigS=G.v;nyBig();}
   if(st&&st.t==="end"&&nyBigE!==G.v&&!leftGame()){nyBigE=G.v;nyBig();}
@@ -5700,7 +5703,7 @@ case "roomswitch":if(d.r){const c=String(d.r);logEv("raum_gewechselt");leaveRoom
     case "roomwait":if(d.r){L.roomPick=null;L.autoAct={a:"wait",r:String(d.r)};enterRoom(String(d.r),"liste");}break;
     case "roomwatch":if(d.r){L.roomPick=null;logEv("zuschauen",{via:"liste"});enterRoom(String(d.r),"liste");}break;
     case "roomleave":if(!SOLO&&G&&amHost()&&(G.phase==="lobby"||G.phase==="play")&&nextHost()&&L.confirm!=="roomleave"){L.confirm="roomleave";renderAll(true);setTimeout(()=>{if(L.confirm==="roomleave"){L.confirm=null;renderAll(true);}},5000);break;}L.confirm=null;leaveRoom();break;
-    case "invite":{const url=location.origin+location.pathname+(ROOM?"?r="+ROOM:""),t=(nameOf(ME)||L.name||"Jemand")+" lädt dich in "+(G&&G.name?"den Raum „"+G.name+"“":"ein Dreikampf-Spiel")+" ein 🔥 Wer ist dabei?";logEv("eingeladen");
+    case "invite":{const url=location.origin+location.pathname+(ROOM?"?r="+ROOM:""),t=(nameOf(ME)||L.name||"Jemand")+(nyOn()&&(!G||nyGame())?" lädt dich zum "+(nyNew()?"Neujahrs":"Silvester")+"-Quiz ein"+(G&&G.name?": Raum „"+G.name+"“":"")+" 🎆 Wer ist dabei?":" lädt dich in "+(G&&G.name?"den Raum „"+G.name+"“":"ein Dreikampf-Spiel")+" ein 🔥 Wer ist dabei?");logEv("eingeladen");
       if(navigator.share)navigator.share({title:"Dreikampf",text:t,url:url}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+url),"_blank");}break;
     case "roomopen":if(amHost()&&G&&ROOM){const x=G.open===false;G.open=x;gWrite(()=>gRef().update({open:x}));renderAll(true);}break;
     case "roomname":if(amHost()&&G&&ROOM){const n=(prompt("Neuer Name für den Raum:",G.name||"")||"").trim().slice(0,22);if(n){G.name=n;gWrite(()=>gRef().update({name:n}));renderAll(true);}}break;
@@ -6588,9 +6591,9 @@ function svgImg(svg,px){return new Promise(res=>{const im=new Image();im.onload=
 async function makeShot(){
   const R=roster(),sc=curScores(),o=R.map((u,i)=>i).sort((a,b)=>sc[b]-sc[a]),rank=i=>1+sc.filter(v=>v>sc[i]).length;
   const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3a2a85");g.addColorStop(1,"#120d2b");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const NY=nyGame(),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,NY?"#1d2f7a":"#3a2a85");g.addColorStop(1,NY?"#060c24":"#120d2b");x.fillStyle=g;x.fillRect(0,0,W,H);if(NY)nyShotFx(x,W);
   x.textAlign="center";x.fillStyle="#ffc93c";x.font="900 96px system-ui,-apple-system,sans-serif";x.fillText("DREIKAMPF",W/2,130);
-  const d=new Date();x.fillStyle="#cfc8ff";x.font="600 36px system-ui,sans-serif";x.fillText(d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),W/2,185);
+  const d=new Date(),nyl=!NY?"":nyNew()?"Neujahr 2027 · ":d.getDate()===31?"Silvester 2026 · ":"Neujahrsspecial · ";x.fillStyle="#cfc8ff";x.font="600 36px system-ui,sans-serif";x.fillText(nyl+d.toLocaleDateString("de-DE",{weekday:nyl?undefined:"long",day:"numeric",month:"long",year:"numeric"}),W/2,185);
   const tw=teamWinner();
   const win=o[0],pa=profOf(R[win]),pr=progOf(R[win]);
   const big=await svgImg(avatarSVG({fig:pa.fig,col:pa.col,lvl:pr.lvl,eq:pa.eq,bg:true,mood:"happy",full:true}),440);
@@ -6685,6 +6688,14 @@ function xmasOn(t){const d=t?new Date(t):new Date(),m=d.getMonth();return m===11
 /* Neujahrsspecial (Basti, 27.12.2026): Look, Thema „Neujahr 2027“ und Spaßrunden vom 27.12.2026 bis 20.1.2027, danach heißt das Thema „Jahresrückblick 2026“ */
 function nyOn(t){const d=t?new Date(t):new Date();return d>=new Date(2026,11,27)&&d<new Date(2027,0,21);}
 function themeKeys(){const k=Object.keys(THEMES).filter(t=>t!=="xmas"&&(t!=="neujahr"||!nyOn()));if(xmasOn())k.splice(1,0,"xmas");if(nyOn())k.splice(1,0,"neujahr");return k;}
+/* Neujahrsspecial an weiteren Stellen (Basti, 28.12.2026 „Freigabe 1-6“): Startseite, Karte, Voreinstellung, Einladung, Endstand, Siegerbild */
+function nyHome(){return nyOn()&&!SOLO&&(!G||(G.phase!=="lobby"&&G.phase!=="play")||leftGame());}
+function nyNew(){return new Date().getFullYear()>=2027;}
+function nyCard(){return nyOn()?'<div class="card menu fade nycard"><button class="mrow" data-act="newlobby"><span class="mic">🎆</span><span class="mt">Neujahrsspecial spielen<small>Raum mit Fragen zu 2026 eröffnen · bis 20.1.</small></span><span class="chev">›</span></button></div>':'';}
+/* Feuerwerk im Siegerbild: feste Plätze am Rand, damit nichts verdeckt wird */
+function nyShotFx(x,W){[[150,330,130,"#f0c95a"],[930,300,150,"#8fb0ff"],[105,620,95,"#ff8fa3"],[975,610,105,"#7ee0c3"]].forEach(b=>{
+  for(let k=0;k<3;k++)for(let i=0;i<22;i++){const a=(i+k*.5)/22*Math.PI*2,q=b[2]*(1-k*.3);x.globalAlpha=.9-k*.2;x.strokeStyle=b[3];x.lineWidth=3;x.beginPath();x.moveTo(b[0]+Math.cos(a)*q*.72,b[1]+Math.sin(a)*q*.72);x.lineTo(b[0]+Math.cos(a)*q,b[1]+Math.sin(a)*q);x.stroke();x.fillStyle=k?b[3]:"#fff";x.beginPath();x.arc(b[0]+Math.cos(a)*q,b[1]+Math.sin(a)*q,4,0,7);x.fill();}});
+  x.globalAlpha=.8;for(let i=0;i<60;i++){x.fillStyle=i%4?"#fff":"#f6dc8c";x.beginPath();x.arc((i*397)%W,(i*233)%860,1.5+(i%3),0,7);x.fill();}x.globalAlpha=1;}
 function nyGame(){if(!nyOn()||!G||!G.used)return false;const t=G.phase==="play"?G.used.theme:(G.phase==="lobby"?themeOf():"");return t==="neujahr"||t==="xmas";}
 function xmasGame(){if(!G||!G.used)return false;if(G.phase==="play")return G.used.theme==="xmas";return G.phase==="lobby"&&themeOf()==="xmas";}
 function uHash(u){let n=0;const t=String(u);for(let i=0;i<t.length;i++)n=(n*31+t.charCodeAt(i))>>>0;return n;}
@@ -7098,7 +7109,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798452545";
+const BUILD_ID="1798453898";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){

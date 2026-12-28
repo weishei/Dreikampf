@@ -176,6 +176,9 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Inhalte nur aus `NY_FUN`. Mit Datum 21.1.2027: Name „Jahresrückblick 2026“, keine Neujahrs-Spaßrunden. Screens 393×852 und 375×667 ohne
   seitliches Scrollen. Ladezeit 2,74 → 2,84 s (eigene Messung, langsames Netz, 4× langsamer Prozessor, ohne Firebase).
 - Freigabeliste mit Quellen liegt als private Seite bei Basti.
+- Weitere Stellen (28.12.2026, Basti: „Freigabe 1-6“), alle nur bis 20.1.: Startseite im `ny`-Look mit „Guten Rutsch!“/ab 1.1. „Frohes neues Jahr!“
+  (`nyHome`, `nyNew`), Karte `nyCard`, neue Räume starten immer mit Thema `neujahr` (`newLobby`). Nur bei Neujahrs-/Weihnachtsthema: Einladungstext,
+  Endstand-Spruch, Siegerbild (`nyShotFx`). Bewusst nicht gebaut: Glückskeks-Karte, Abzeichen, Countdown, Look bei allen Themen, Startvideo.
 - Raumnamen (28.12.2026, Bastis Wunsch): `roomNames()` liefert bis 20.1.2027 `ROOM_NY` (12), bis 1.1. zusätzlich `ROOM_SV` (4 Silvester-Namen), danach wieder `ROOM_NAMES`.
 - **Avatare (eingebaut 28.12.2026, Basti: „Freigabe Avatare: Schornsteinfeger A, Rakete B, Kleeblatt A, Glücksschwein weg, Zylinder weg,
   Marienkäfer A, Glücksklee rein, Jubel ersetzen“):** Block `const NYAV=(function(){…})();` direkt nach den Weihnachts-Avataren
