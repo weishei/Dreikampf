@@ -4467,8 +4467,8 @@ function vMenu(){
   b+='<div class="mduo">'+B("board","🏆 Siegerboard")+B("avatar","🎨 Avatar")+'</div>';
   b+='<div class="mduo">'+B("guide","📖 Anleitung")+B("custom","✍️ Eigene Frage")+'</div>';
   if(canSwitch())b+='<div class="msec mhead"><span>Mein Profil</span><button class="mhow" data-act="howto">▶️ So geht’s</button></div><div class="mtri">'+B("pinview","🔐 PIN")+B("devcopy","📲 Code")+B("devmail","✉️ Mail")+B("devload","📥 Laden")+'</div>';
-  if(xmasOn())b+=B("xspot","🎬 Weihnachtsspot ansehen");
-  if(ME===FOUNDER){const n=REPS.length;b+='<div class="msec">Nur für dich</div><div class="mduo">'+B("reports","🚩 Meldungen"+(n?' ('+n+')':''))+B("merge","🔗 Profile")+'</div>'+B("stats","📊 Statistik")+(xmasOn()?'':B("xspot","🎬 Weihnachtsspot"));}
+  if(xmasOn()&&!nyOn())b+=B("xspot","🎬 Weihnachtsspot ansehen");
+  if(ME===FOUNDER){const n=REPS.length;b+='<div class="msec">Nur für dich</div><div class="mduo">'+B("reports","🚩 Meldungen"+(n?' ('+n+')':''))+B("merge","🔗 Profile")+'</div>'+B("stats","📊 Statistik")+(xmasOn()&&!nyOn()?'':B("xspot","🎬 Weihnachtsspot"));}
   return '<div class="overlay"><div class="card"><h3 class="rtitle" style="font-size:26px">Menü</h3>'+(G&&G.host?'<p class="muted">Spielleitung: '+hostName()+'</p>':'')+''+b+'</div></div>';
 }
 
@@ -6029,7 +6029,7 @@ const NY_FUN={"know":[{"q":"Wie viele Vorsätze nimmst du dir für 2027 vor?","a
 
 
 function xmasIntro(force){
-  if(!force&&!xmasOn())return;
+  if(!force&&(!xmasOn()||nyOn()))return;
   if(document.getElementById("xintro"))return;
   const o=document.createElement("div");o.id="xintro";
   o.innerHTML='<video playsinline webkit-playsinline muted autoplay preload="auto" src="weihnachtsspot.mp4"></video><div class="xi-b"><button type="button" class="xi-snd">🔊 Ton an</button><button type="button" class="xi-skip">Überspringen ›</button></div>';
@@ -6083,7 +6083,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798444603";
+const BUILD_ID="1798450845";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){
