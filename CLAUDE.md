@@ -159,11 +159,16 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Inhalte nur aus `NY_FUN`. Mit Datum 21.1.2027: Name „Jahresrückblick 2026“, keine Neujahrs-Spaßrunden. Screens 393×852 und 375×667 ohne
   seitliches Scrollen. Ladezeit 2,74 → 2,84 s (eigene Messung, langsames Netz, 4× langsamer Prozessor, ohne Firebase).
 - Freigabeliste mit Quellen liegt als private Seite bei Basti.
-- Avatare: Vorschau `docs/neujahr-avatar-vorschau.html` (27.12.2026), Zeichencode der Entwürfe in `docs/neujahr-avatare-entwurf.js`
-  (`NYAV`: Figuren `feger_a/b`, `rakete_a/b`, `klee_a/b`, `schwein_a/b`, Hut `gzylinder`, Hand `gklee`, Haustier `kaefer_a/b`; wird nach `FIGS`/`ITEMS`
-  gemischt und umhüllt `hatSvg`/`handSvg`/`petSvg`). Wartet auf Bastis Auswahl („Freigabe Avatare: …“). Gefundene Dopplungen: Figur `ferkel` ist schon ein
-  Glücksschwein (Kleeblatt ab Level 9, golden ab 17), Hut `zylinder` und Jubel `feuerwerk` gibt es schon. Geplant: sofort für alle frei (kein `FIG_LOCK`,
-  keine Bedingung in `UNLOCKS`). Raketen-Minispiel: erst Testseite, nach Silvester.
+- **Avatare (eingebaut 28.12.2026, Basti: „Freigabe Avatare: Schornsteinfeger A, Rakete B, Kleeblatt A, Glücksschwein weg, Zylinder weg,
+  Marienkäfer A, Glücksklee rein, Jubel ersetzen“):** Block `const NYAV=(function(){…})();` direkt nach den Weihnachts-Avataren
+  (`…FIG_IDS.push("santa","reindeer","xbaum","birne");`). Figuren `feger`, `rakete`, `klee` (in `FIG_IDS`, nicht in `FIG_HASH`, kein `FIG_LOCK`),
+  Hand `gklee` (Glücksklee), Haustier `kaefer` (Marienkäfer), umhüllt `handSvg`/`petSvg`. Sofort für alle: `NY_FREE` → `UNLOCKS[i]=[…,()=>true]`,
+  und `emptyProg` startet mit `NY_FREE` (sonst hätten Spieler ohne Spiel sie nicht). Sprüche in `FIGFX`. Jubel `feuerwerk` (Schlüssel bleibt) zeigt jetzt
+  Raketen statt 🎆-Symbolen: `fwCheer()` im `#fx`-Layer (vor dem Inhalt), nutzt `nyRocket(big,host)`, nur mit `fxAllowed()`.
+  Entwürfe und Vorschau: `docs/neujahr-avatare-entwurf.js`, `docs/neujahr-avatar-vorschau.html`. Nicht gebaut: Glücksschwein (gibt es als `ferkel`),
+  Glückszylinder (Hut `zylinder` gibt es). Geprüft: Garderobe (Figuren im Rad, Glücksklee/Marienkäfer ohne Schloss bei 0 Spielen), alle 15 Stufen
+  gezeichnet, fremde Hüte verdecken den eigenen Zylinder, Jubel läuft und räumt sich nach ~5 s auf, bei „Bewegung reduzieren“ kein Jubel, keine Fehler.
+  Raketen-Minispiel: erst Testseite, nach Silvester.
 
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
