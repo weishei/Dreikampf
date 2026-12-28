@@ -286,6 +286,16 @@ button.chip{cursor:pointer}
 .phxrl.pulse{background:var(--p2);color:var(--ink);border-color:var(--p2)}
 .phxrl i{position:absolute;left:0;bottom:0;height:4px;background:var(--p2);width:0}
 @media(prefers-reduced-motion:reduce){#phxam.shake{animation:none;outline:2px solid var(--bad)}}
+.rakhud{align-items:center}
+.rakrow{display:flex;gap:4px;font-size:15px}
+.rakrow span{min-width:28px;text-align:center;color:var(--muted)}
+.rakrow span.on{color:var(--p2)}
+.rakrow span.p100{color:var(--good)}
+.rakst{align-self:center;position:relative;width:100%;max-width:min(100%,520px,max(240px,calc((100vh - 310px)*.75)));border-radius:16px;overflow:hidden;border:1px solid var(--line);touch-action:none;line-height:0}
+@supports(height:100svh){.rakst{max-width:min(100%,520px,max(240px,calc((100svh - 310px)*.75)))}}
+#rakcv{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rakgo{position:absolute;left:50%;top:25%;transform:translateX(-50%);width:min(70%,260px);line-height:1.2}
+#main:has(.rakbox) .skrule{display:none}
 .avn-snow{animation:avnSnow 7s linear infinite}@keyframes avnSnow{to{transform:translateY(100px)}}
 .avn-spin{transform-box:view-box;transform-origin:50% 50%;animation:avnSpin 14s linear infinite}@keyframes avnSpin{to{transform:rotate(360deg)}}
 .nofx .avn-snow,.nofx .avn-spin{animation:none}@media (prefers-reduced-motion:reduce){.avn-snow,.avn-spin{animation:none}}
@@ -2064,7 +2074,7 @@ Object.assign(UNLOCKS,{
  kegelbahn:["nach 60 Spielen",a=>a.games>=60],hamster:["nach 80 Spielen",a=>a.games>=80],t_einrichtung:["nach 100 Spielen",a=>a.games>=100],
  meisterschale:["nach 20 Siegen",a=>a.wins>=20],t_abraeumer:["nach 30 Siegen",a=>a.wins>=30],
  joystick:["10 Geschicklichkeitsspiele gewinnen",a=>(a.skW||0)>=10],pixel:["15 Geschicklichkeitsspiele gewinnen",a=>(a.skW||0)>=15],
- t_phoenix:["Phönixflug: 300 Punkte",a=>skBest(a,"phx")<=-300],fr_allround:["jedes Geschicklichkeitsspiel mindestens einmal gespielt",a=>SKILLS.every(g=>a.skB&&a.skB[g]!==undefined)],
+ t_phoenix:["Phönixflug: 300 Punkte",a=>skBest(a,"phx")<=-300],fr_allround:["jedes Geschicklichkeitsspiel mindestens einmal gespielt",a=>SKILLS.every(g=>g==="rak"||(a.skB&&a.skB[g]!==undefined))],
  schneefall:["Weihnachten: 2 Weihnachtsspiele",a=>xmG(a)>=2],schneegestoeber:["Weihnachten: 3 Weihnachtsspiele",a=>xmG(a)>=3],xkugel:["Weihnachten: 4 Weihnachtsspiele",a=>xmG(a)>=4],
  xmarkt:["Weihnachten: 5 Weihnachtsspiele",a=>xmG(a)>=5],schneeball:["Weihnachten: 1 Weihnachtsspiel gewinnen",a=>xmW(a)>=1],lichterkette:["Weihnachten: 2 Weihnachtsspiele gewinnen",a=>xmW(a)>=2],
   pinguin:["Weihnachten: 1 Weihnachtsspiel",a=>xmG(a)>=1],lebkuchen:["Weihnachten: 3 Weihnachtsspiele",a=>xmG(a)>=3],schneemann:["Weihnachten: 1 Weihnachtsspiel gewinnen",a=>xmW(a)>=1],eisbaer:["Weihnachten: 3 Weihnachtsspiele gewinnen",a=>xmW(a)>=3]});
@@ -2655,7 +2665,7 @@ function buildSteps(used,R){
     if(k===tuerK){const td=new Date(),ts={t:"tuer",c:tuerC,d:(td.getMonth()===11&&td.getDate()<=24)?td.getDate():1+Math.floor(Math.random()*24)};if(tuerC==="glueck"&&R.length)ts.who=rnd(R);st.push(ts);if(tuerC==="x2")ms.forEach(x=>{x.x2=true;});}
     st.push({t:"intro",r:k+1,m:m,x2:k===dblRound||(k===tuerK&&tuerC==="x2"),of:NR});ms.forEach(x=>st.push(x));st.push({t:"stand",r:k+1});
   });
-  st.push({t:"skill",g:(used.theme==="xmas"&&Math.random()<0.5)?"hunt":pick(used,SKILLS,"skill",1)[0],seed:Math.floor(Math.random()*1e9)});
+  st.push({t:"skill",g:(used.theme==="xmas"&&Math.random()<0.5)?"hunt":pick(used,nyOn()?SKILLS.concat(["rak"]):SKILLS,"skill",1)[0],seed:Math.floor(Math.random()*1e9)});
   if(LN.ev)st.push({t:"event"});
   if(used.theme==="xmas"&&!SOLO&&R.length>=3)st.push({t:"wichtel"});
   st.push({t:"intro",r:NR-1,m:"fin",of:NR});
@@ -2869,7 +2879,7 @@ function vEvcard(){
 }
 /* ========== Ende AUSGLEICH ========== */
 /* ========== GESCHICK (Okt 2026): genau ein Geschicklichkeitsspiel pro Spiel ========== */
-const SKILLS=["stop","react","bar","hunt","circle","simon","tap","blind","aim","stroop","order","phx"];
+const SKILLS=["stop","react","bar","hunt","circle","simon","tap","blind","aim","stroop","order","phx","rak"];
 const SKG={
  stop:{t:"Stoppuhr",e:"⏱️",r:"Stoppe die Uhr bei genau 5,00 Sekunden. Nach 2 Sekunden verschwindet die Anzeige."},
  react:{t:"Reaktionstest",e:"🚦",r:"Tippe, sobald das Feld grün wird. Wer zu früh tippt, geht leer aus."},
@@ -2883,7 +2893,8 @@ const SKG={
  aim:{t:"Treffsicher",e:"🏹",r:"Tippe 10 Zielscheiben so schnell du kannst. Daneben tippen kostet 0,25 Sekunden."},
  stroop:{t:"Farb-Chaos",e:"🌈",r:"Tippe die SCHRIFTFARBE, nicht das Wort. Beispiel: Steht „ROT“ in gelber Schrift da, tippst du Gelb. Die Knöpfe sind beschriftet. 10 Runden, jeder Fehler kostet 1,5 Sekunden."},
  order:{t:"Zahlen-Jagd",e:"🔢",r:"Tippe die Zahlen von 1 bis 12 der Reihe nach, so schnell du kannst. Falsch tippen kostet 1 Sekunde."},
- phx:{t:"Phönixflug",e:"🔥",r:"25 Sekunden: Tipp auf Phönixe und Brezn. Kleiner heißt weiter weg und mehr Punkte: vorn 5, Mitte 10, hinten 25, Gold-Brezn 50. Nach 6 Schuss nachladen."}
+ phx:{t:"Phönixflug",e:"🔥",r:"25 Sekunden: Tipp auf Phönixe und Brezn. Kleiner heißt weiter weg und mehr Punkte: vorn 5, Mitte 10, hinten 25, Gold-Brezn 50. Nach 6 Schuss nachladen."},
+ rak:{t:"Gipfelrakete",e:"🚀",r:"5 Raketen steigen nacheinander auf und werden oben langsamer. Tippe genau dann, wenn eine ganz oben ist. Je genauer, desto mehr Punkte (bis 100 je Rakete)."}
 };
 const SK_LOW={stop:1,react:1,bar:1,blind:1,aim:1,stroop:1,order:1};
 const STROOP=[["ROT","#ff4d4d","Rot","#fff"],["BLAU","#3d8bff","Blau","#fff"],["GELB","#ffd23c","Gelb","#1a1442"],["WEISS","#ffffff","Weiß","#1a1442"]];
@@ -2919,7 +2930,7 @@ function skFmt(g,a){
   if(g==="balloon")return a>0?a+" Pumpstöße":"geplatzt 💥";
   if(g==="blind")return dn(a/1000,2)+" s daneben";
   if(g==="aim"||g==="stroop"||g==="order")return dn(a/1000,2)+" s";
-  if(g==="phx")return a+(a===1?" Punkt":" Punkte");
+  if(g==="phx"||g==="rak")return a+(a===1?" Punkt":" Punkte");
   return a+" Tipps";
 }
 let SK={key:""},skRaf=0;
@@ -2939,6 +2950,7 @@ function skStage(st){
   if(g==="aim")return '<div class="skbox"><div class="skhud"><span id="sks">0 von 10</span><span id="skt">0,0 s</span></div>'+go+'<div class="skaim" id="ska" data-sk="miss"><button class="sktgt skhide" id="skg" data-sk="c">🎯</button></div></div>';
   if(g==="stroop")return '<div class="skbox"><div class="skhud"><span id="sks">Runde 1 von 10</span><span id="skt">0,0 s</span></div>'+go+'<div class="skword" id="skw">&nbsp;</div><div class="skcols">'+STROOP.map((c,i)=>'<button class="skcol" data-sk="c" data-i="'+i+'" style="background:'+c[1]+';color:'+c[3]+'" aria-label="'+c[2]+'">'+c[2]+'</button>').join('')+'</div></div>';
   if(g==="order")return '<div class="skbox"><div class="skhud"><span id="sks">Nächste: 1</span><span id="skt">0,0 s</span></div>'+go+'<div class="skord">'+skOrderGrid(st.seed).map(v=>'<button class="skcell skn" id="sko'+v+'" data-sk="c" data-v="'+v+'">'+v+'</button>').join('')+'</div></div>';
+  if(g==="rak")return '<div class="skbox rakbox"><div class="skhud rakhud"><span id="raksc">0 Punkte</span><span id="rakrow" class="rakrow"></span></div><div class="rakst"><canvas id="rakcv" aria-label="Spielfeld: Tippe, wenn die Rakete ganz oben ist"></canvas><button class="btn skbtn rakgo" id="skb" data-sk="go">Start</button></div></div>';
   if(g==="phx")return '<div class="skbox phxbox"><div class="skhud phxhud"><span id="phxsc">0 Punkte</span><span id="phxam" data-sk="rl" role="button" aria-label="Nachladen"></span><span id="phxtm">25,0 s</span></div><div class="phxst"><canvas id="phxcv" aria-label="Spielfeld: Phönixe und Brezn antippen"></canvas><button class="btn skbtn phxgo" id="skb" data-sk="go">Start</button></div><button class="btn alt phxrl skhide" id="phxrl" data-sk="rl"><span id="phxrlt">Nachladen</span><i id="phxrlb"></i></button></div>';
   return '<div class="skbox"><div class="skhud"><span id="sks">0 Tipps</span><span id="skt">5,0 s</span></div><button class="skpad" id="skp" data-sk="go">Tippe los!</button></div>';
 }
@@ -2994,6 +3006,7 @@ function skTick(st,now){
   else if(g==="stroop"){const e=now-s.t0+s.pen,a=skEl("sks"),b=skEl("skt"),w=skEl("skw"),go=skEl("skb");if(go)go.classList.add("skhide");if(a)a.textContent="Runde "+Math.min(10,s.r+1)+" von 10";if(b)b.textContent=sec(e);const q=s.seq[s.r];if(w&&q){w.textContent=STROOP[q[0]][0];w.style.color=STROOP[q[1]][1];}}
   else if(g==="order"){const e=now-s.t0+s.pen,a=skEl("sks"),b=skEl("skt"),go=skEl("skb");if(go)go.classList.add("skhide");if(a)a.textContent="Nächste: "+s.next;if(b)b.textContent=sec(e);for(let v=1;v<=12;v++){const c=skEl("sko"+v);if(c)c.classList.toggle("done",v<s.next);}}
   else if(g==="phx"){if(PHX.tick(s,now)){skFinish(s.sc);return;}}
+  else if(g==="rak"){if(RAK.tick(s,now)){skFinish(s.sc);return;}}
   else if(g==="tap"){const e=now-s.t0;if(e>=5000){skFinish(s.n);return;}const a=skEl("sks"),b=skEl("skt");if(a)a.textContent=s.n+" Tipps";if(b)b.textContent=sec(5000-e);}
 }
 /* Phönixflug: wer gestartet hat, bekommt seine vollen 25 s; die Leitung wartet höchstens PHX_WAIT über das Rundenende */
@@ -3005,7 +3018,7 @@ function skDeadline(){
   if(myWindow().left>1500)return;
   if(SK.g==="phx"&&SK.ph==="run")return;
   const g=SK.g,el=performance.now()-(SK.t0||performance.now())+(SK.pen||0);
-  const v=g==="simon"?SK.best:g==="hunt"?SK.score:g==="tap"?SK.n:g==="stroop"?Math.round(el+(10-(SK.r||0))*3000):g==="aim"?Math.round(el+(10-(SK.hit||0))*1000):g==="order"?Math.round(el+(13-(SK.next||1))*1000):g==="phx"?(SK.sc||0):null;
+  const v=g==="simon"?SK.best:g==="hunt"?SK.score:g==="tap"?SK.n:g==="stroop"?Math.round(el+(10-(SK.r||0))*3000):g==="aim"?Math.round(el+(10-(SK.hit||0))*1000):g==="order"?Math.round(el+(13-(SK.next||1))*1000):(g==="phx"||g==="rak")?(SK.sc||0):null;
   if(typeof v==="number")skFinish(v);
 }
 function skLoop(){
@@ -3036,6 +3049,7 @@ function skTap(k,el){
     else if(g==="stroop"){s.ph="run";s.r=0;s.pen=0;s.seq=skStroopSeq(st.seed);el.classList.add("skhide");}
     else if(g==="order"){s.ph="run";s.next=1;s.pen=0;el.classList.add("skhide");}
     else if(g==="phx"){PHX.start(s,st,now);el.classList.add("skhide");phxMark();}
+    else if(g==="rak"){RAK.start(s,st,now);el.classList.add("skhide");}
     else if(g==="simon"){s.ph="show";s.n=3;s.best=0;s.fl=0;s.fc=-1;s.ts=now+700;const r=skRand(st.seed);s.seq=[];for(let i=0;i<12;i++)s.seq.push(Math.floor(r()*4));el.classList.add("skhide");}
     else{s.ph="run";s.n=1;el.textContent="Tippen, tippen, tippen!";el.classList.add("go");}
     skRun();return;
@@ -3075,6 +3089,7 @@ function skTap(k,el){
     if(s.pos>=s.n){s.best=s.n;if(s.n>=12){skFinish(12);return;}s.n++;s.ph="show";s.ts=now+800;}
   }
   else if(g==="phx"){if(k==="rl")PHX.reload(s);}
+  else if(g==="rak"){}
   else s.n++;
 }
 function skCircleScore(p){
@@ -3121,6 +3136,7 @@ function skAfter(){
   if(!G||G.phase!=="play"||!st||st.t!=="skill"||G.reveal)return;
   if(st.g==="circle")skBindCircle();
   if(st.g==="phx")PHX.bind(st,skState(st));
+  if(st.g==="rak")RAK.bind(st,skState(st));
   if(SK.key!==qKey()||SK.ph==="idle"||SK.ph==="done"||SK.ph==="draw")return;
   const b=skEl("skb"),p=skEl("skp"),g=SK.g;
   if(b){if(g==="stop"||g==="bar"||g==="blind")b.textContent="Stopp!";else b.classList.add("skhide");}
@@ -3441,6 +3457,132 @@ setInterval(()=>{try{if(!G||G.phase!=="play")return;const st=step();if(!st||!TYP
   if(st.t==="kz")paintAll();renderAll();}catch(e){}},300);
 return {TYPES:TYPES,MODES:MODESX,steps:steps,timing:timing,total:total,hostCheck:hostCheck,points:points,view:view,viewKey:viewKeyX,after:after,guess:guess,tool:tool,sendText:sendText,vote:vote,hide:hide,
   _test:{strokes:strokes,chunks:chunks,colOK:()=>colOK,DR:DR}};
+})();
+/* ========== GIPFELRAKETE (Dez 2026): Geschick-Spiel. Regeln aus docs/raketen-test.html, Raketen schneller (Basti 28.12.2026) ========== */
+const RAK=(function(){
+const N=5,MISS=600,SHOW=1100;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* je Rakete: Wartezeit, Zeit bis zum Gipfel T (0,7–1,3 s), Gipfelhöhe, Position, Farbe. Gleiche Startzahl = gleiche Raketen für alle */
+function rkSchedule(seed){const r=rng(seed),out=[];for(let i=0;i<N;i++)out.push({wait:450+Math.round(r()*950),T:700+Math.round(r()*600),H:.52+r()*.34,x:.2+r()*.6,c:Math.floor(r()*5)});return out;}
+/* Punkte nach Abstand zum Gipfel in ms: bis 30 ms 100, ab 450 ms 0 */
+function rkPoints(d){d=Math.abs(d);if(d<=30)return 100;return Math.round(100*Math.pow(Math.max(0,1-d/450),1.3));}
+const COLS=[["#f0c95a","#fff3c4"],["#8fb0ff","#e2ebff"],["#ff8fa3","#ffe0e6"],["#7ee0c3","#e0fff5"],["#c9a2ff","#f0e6ff"]];
+const ROOF=[[0,.93],[.08,.93],[.08,.9],[.16,.9],[.16,.94],[.24,.94],[.27,.86],[.3,.94],[.42,.94],[.42,.89],[.47,.84],[.52,.89],[.52,.94],[.62,.94],[.62,.91],[.7,.91],[.7,.95],[.8,.95],[.83,.88],[.86,.95],[1,.95],[1,1]];
+let cv=null,cx=null,W=0,H=0,DPR=1,BG=null,lastHud="",demoRaf=0,NB=null;
+const el=id=>document.getElementById(id);
+const GROUND=()=>H*0.9,TOP=()=>H*0.12;
+function yAt(rk,t){const u=t/rk.T,f=1-(1-u)*(1-u);return GROUND()-f*rk.H*(GROUND()-TOP());}
+function fmtS(ms){return (Math.abs(ms)/1000).toFixed(2).replace(".",",")+" s";}
+function label(d,p){const a=Math.abs(d);if(p===0)return "Daneben";return a<=30?"Perfekt!":a<=90?"Super!":a<=180?"Gut":"Knapp";}
+function sub(d){return Math.abs(d)<=30?"genau am Gipfel":fmtS(d)+" "+(d<0?"zu früh":"zu spät");}
+/* Ton über das Hauptspiel (ac, soundOn) */
+function snd(n){if(!soundOn||!ac||ac.state!=="running")return;try{
+  if(!NB){const r=ac.sampleRate,b=ac.createBuffer(1,r,r),d=b.getChannelData(0);for(let i=0;i<r;i++)d[i]=Math.random()*2-1;NB=b;}
+  const t=ac.currentTime+.005,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain(),P=n==="up"?[.6,500,2400,.16]:n==="big"?[.9,1200,200,.45]:[.6,1200,220,.3];
+  s.buffer=NB;fl.type="bandpass";fl.frequency.setValueAtTime(P[1],t);fl.frequency.exponentialRampToValueAtTime(P[2],t+P[0]);
+  g.gain.setValueAtTime(P[3],t);g.gain.exponentialRampToValueAtTime(0.001,t+P[0]);
+  s.connect(fl);fl.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+P[0]+.05);
+}catch(e){}}
+function size(){if(!cv)return;const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height),d=Math.min(2,window.devicePixelRatio||1);
+  if(!w||!h)return;
+  if(w===W&&h===H&&d===DPR&&cv.width===Math.round(w*d))return;
+  W=w;H=h;DPR=d;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);BG=null;}
+function bg(){
+  if(!BG){BG=document.createElement("canvas");BG.width=cv.width;BG.height=cv.height;const s=BG.getContext("2d");s.setTransform(DPR,0,0,DPR,0,0);
+    const g=s.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050b22");g.addColorStop(.7,"#12205a");g.addColorStop(1,"#1d2b63");s.fillStyle=g;s.fillRect(0,0,W,H);
+    const r=rng(7);for(let i=0;i<70;i++){s.fillStyle=i%4?"rgba(255,255,255,.75)":"#f6dc8c";const z=.6+r()*1.4;s.beginPath();s.arc(r()*W,r()*H*.8,z,0,7);s.fill();}
+    s.fillStyle="#0a1230";s.beginPath();s.moveTo(0,H);ROOF.forEach(p=>s.lineTo(p[0]*W,p[1]*H));s.lineTo(0,H);s.fill();}
+  cx.drawImage(BG,0,0,W,H);
+}
+function txt(s,x,y,size,col,wt){size=Math.max(12,Math.round(size));cx.font=(wt||700)+" "+size+"px Figtree,system-ui,sans-serif";
+  while(size>12&&cx.measureText(s).width>W*.92){size--;cx.font=(wt||700)+" "+size+"px Figtree,system-ui,sans-serif";}
+  cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=Math.max(3,size/4);cx.strokeStyle="rgba(5,11,34,.9)";cx.strokeText(s,x,y);cx.fillStyle=col;cx.fillText(s,x,y);}
+function rocket(S,x,y,up,fall){
+  const s=W/360*1.35;cx.save();cx.translate(x,y);
+  cx.fillStyle="#b07a3e";cx.fillRect(-1.2*s,10*s,2.4*s,22*s);
+  cx.fillStyle=fall?"#8a2030":"#d62839";cx.beginPath();if(cx.roundRect)cx.roundRect(-6*s,-8*s,12*s,20*s,2*s);else cx.rect(-6*s,-8*s,12*s,20*s);cx.fill();
+  cx.fillStyle="#ffc93c";cx.fillRect(-6*s,-4*s,12*s,2*s);cx.fillRect(-6*s,7*s,12*s,2*s);
+  cx.fillStyle="#ffe066";cx.beginPath();cx.moveTo(-7*s,-8*s);cx.lineTo(0,-18*s);cx.lineTo(7*s,-8*s);cx.closePath();cx.fill();
+  cx.restore();
+  if(S&&up&&fxAllowed())for(let k=0;k<2;k++)S.trail.push({x:x+(Math.random()-.5)*3*s,y:y+12*s,vx:(Math.random()-.5)*.4,vy:.6+Math.random()*.8,l:1});
+}
+/* ---------- Ablauf ---------- */
+function next(S,now){S.i++;S.trail=[];S.mk=null;S.say=null;if(S.i>=N){S.rp="end";return;}S.rp="wait";S.t1=now;}
+function burst(S,t,now){
+  const rk=S.T[S.i],d=Math.round(t-rk.T),p=rkPoints(d),c=COLS[rk.c],x=rk.x*W,y=yAt(rk,Math.max(0,t)),big=p>=90;
+  S.res[S.i]={d:d,pts:p};S.sc+=p;S.rp="show";S.shown=now;
+  if(fxAllowed()){const k=W/360,n=big?64:Math.max(18,Math.round(18+p*.4));
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.2,v=(big?2.6:1.6)*(0.55+Math.random()*.6)*k;S.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c[0]:c[1],r:big?2.6:2});}
+    if(big)for(let i=0;i<24;i++){const a=i/24*Math.PI*2;S.parts.push({x:x,y:y,vx:Math.cos(a)*1.1*k,vy:Math.sin(a)*1.1*k,l:1,c:"#fff",r:1.6});}}
+  S.mk={x:rk.x,ay:yAt(rk,rk.T)/H,hy:y/H,c:c[0]};
+  S.say=[label(d,p)+(p?" +"+p:""),sub(d),p];snd(big?"big":"pop");
+}
+function miss(S,now){S.res[S.i]={d:null,pts:0};S.rp="show";S.shown=now;S.mk=null;S.say=["Verpasst","nicht getippt",0];}
+function hud(S){
+  const row=S.T?S.T.map((_,i)=>{const r=S.res&&S.res[i];return r?'<span class="'+(r.pts===100?"p100":"")+'">'+r.pts+'</span>':'<span class="'+(i===S.i&&S.rp!=="end"?"on":"")+'">'+(i===S.i&&S.rp!=="end"?"▲":"○")+'</span>';}).join(""):"";
+  const sc=S.sc||0,k=sc+"|"+row;if(k===lastHud)return;lastHud=k;
+  const a=el("raksc"),b=el("rakrow");if(a)a.textContent=sc+(sc===1?" Punkt":" Punkte");if(b)b.innerHTML=row;
+}
+function draw(S,now,dt){
+  bg();
+  const rk=S.T[S.i];
+  if(S.rp==="fly"&&rk){const t=now-S.t1;rocket(S,rk.x*W,yAt(rk,t),t<rk.T,t>rk.T);}
+  cx.globalCompositeOperation="lighter";
+  S.trail=S.trail.filter(p=>(p.l-=.045*dt)>0);S.trail.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;cx.fillStyle="rgba(255,200,90,"+p.l.toFixed(2)+")";cx.fillRect(p.x,p.y,2,2);});
+  const fr=Math.pow(.985,dt);
+  S.parts=S.parts.filter(p=>(p.l-=.016*dt)>0);S.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.02*dt;p.vx*=fr;p.vy*=fr;cx.globalAlpha=Math.min(1,p.l*1.4);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
+  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";
+  if(S.rp==="show"&&S.mk){const m=S.mk,ay=m.ay*H,hy=m.hy*H,x=m.x*W;
+    cx.setLineDash([6,6]);cx.strokeStyle="rgba(240,201,90,.9)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(W*.06,ay);cx.lineTo(W*.94,ay);cx.stroke();cx.setLineDash([]);
+    cx.font="700 "+Math.max(12,Math.round(12*W/360))+"px Figtree,system-ui,sans-serif";cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillStyle="#f0c95a";cx.fillText("Gipfel",W*.06,ay-6);
+    if(Math.abs(hy-ay)>1.5){cx.strokeStyle="rgba(255,255,255,.8)";cx.lineWidth=2;cx.beginPath();cx.moveTo(x-14,hy);cx.lineTo(x+14,hy);cx.stroke();}
+    if(!fxAllowed()){cx.strokeStyle=m.c;cx.lineWidth=3;cx.beginPath();cx.arc(x,hy,10+16*Math.min(1,(now-S.shown)/400),0,7);cx.stroke();}}
+  if(S.rp==="show"&&S.say){txt(S.say[0],W/2,H*.075,W/12,S.say[2]>=90?"#f0c95a":"#fff",800);txt(S.say[1],W/2,H*.145,W/24,"#c4cced",600);}
+  else if(S.rp!=="show"&&(S.i===0||(S.i===1&&S.res[0]&&S.res[0].pts<50))){txt("Tippe, wenn die Rakete",W/2,H*.075,W/19,"#fff",800);txt("ganz oben ist!",W/2,H*.135,W/19,"#f0c95a",800);}
+  if(S.note&&now-S.note.t<1200)txt(S.note.s,W/2,H*.2,W/24,"#fff",700);
+}
+/* Vorschau vor dem Start: eine Rakete zeigt, wann getippt wird */
+function drawIdle(now){
+  bg();
+  txt("Tippe, wenn die Rakete",W/2,H*.06,W/18,"#fff",800);
+  txt("ganz oben ist!",W/2,H*.115,W/18,"#f0c95a",800);
+  txt("5 Raketen, oben werden sie langsamer.",W/2,H*.17,W/25,"#c4cced",600);
+  txt("Genau am Gipfel: 100 Punkte",W/2,H*.212,W/25,"#c4cced",600);
+  const rk={T:1000,H:.45,x:.5},CY=2600,ay=yAt(rk,rk.T),x=rk.x*W,anim=fxAllowed(),t=anim?(now%CY)-300:rk.T+100;
+  cx.fillStyle="rgba(240,201,90,.55)";for(let k=0;k<=8;k++){cx.beginPath();cx.arc(x+W*.12,yAt(rk,k/8*rk.T),2.2,0,7);cx.fill();}
+  cx.setLineDash([6,6]);cx.strokeStyle="rgba(240,201,90,.8)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(W*.18,ay);cx.lineTo(W*.82,ay);cx.stroke();cx.setLineDash([]);
+  cx.font="700 "+Math.max(12,Math.round(12*W/360))+"px Figtree,system-ui,sans-serif";cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillStyle="#f0c95a";cx.fillText("Gipfel",W*.18,ay-6);
+  if(t>=0&&t<=rk.T+150)rocket(null,x,yAt(rk,Math.min(t,rk.T)),t<rk.T,false);
+  if(t>=rk.T-60&&t<rk.T+900){const k=anim?Math.min(1,(t-rk.T+60)/350):1;cx.strokeStyle="rgba(255,243,196,"+(1-k*.6).toFixed(2)+")";cx.lineWidth=3;cx.beginPath();cx.arc(x,ay,8+22*k,0,7);cx.stroke();txt("Jetzt tippen!",x,ay-H*.075,W/17,"#f0c95a",800);}
+}
+function demo(){demoRaf=0;const S=SK;if(!cv||!cv.isConnected||!W||S.g!=="rak"||S.ph!=="idle")return;drawIdle(performance.now());if(fxAllowed())demoRaf=requestAnimationFrame(demo);}
+function stopDemo(){if(demoRaf){cancelAnimationFrame(demoRaf);demoRaf=0;}}
+function canTap(){const st=step();return !!(G&&G.phase==="play"&&st&&st.t==="skill"&&st.g==="rak"&&!G.reveal&&inGame()&&getAns(ME,G.idx)===null&&!expired(ME)&&SK.key===qKey()&&SK.ph==="run");}
+function onDown(e){if(!canTap())return;e.preventDefault();unlockAudio();
+  const S=SK,now=performance.now(),ts=(e.timeStamp&&Math.abs(e.timeStamp-now)<1000)?e.timeStamp:now;
+  if(S.rp==="fly"){const t=ts-S.t1,rk=S.T[S.i];if(t-rk.T>MISS)miss(S,now);else burst(S,t,now);}
+  else if(S.rp==="wait")S.note={s:"Warte, bis die Rakete steigt",t:now};
+}
+window.addEventListener("resize",()=>{if(!cv||!cv.isConnected)return;size();if(SK.g==="rak"&&SK.ph==="idle"&&!demoRaf)demo();});
+return {
+  schedule:rkSchedule,points:rkPoints,N:N,MISS:MISS,
+  /* nach jedem Neuzeichnen der Seite: Spielfeld neu verbinden, Zustand liegt in SK */
+  bind:function(st,S){const c=el("rakcv");if(!c)return;if(c!==cv){cv=c;cx=c.getContext("2d");W=0;H=0;BG=null;c.addEventListener("pointerdown",onDown,{passive:false});}
+    lastHud="";size();if(!W)return;if(S.ph==="idle"){stopDemo();demo();}else if(S.ph==="run"&&S.T){hud(S);draw(S,performance.now(),0);}},
+  start:function(S,st,now){stopDemo();S.ph="run";S.t0=now;S.lt=now;S.T=rkSchedule(st.seed);S.res=[];S.sc=0;S.parts=[];S.trail=[];S.mk=null;S.say=null;S.note=null;S.i=-1;next(S,now);lastHud="";
+    setTimeout(()=>{const b=document.querySelector(".rakst");if(b&&b.getBoundingClientRect().bottom>window.innerHeight)try{b.scrollIntoView({block:"end",behavior:"auto"});}catch(e){}},60);},
+  /* ein Bild; true = alle Raketen fertig */
+  tick:function(S,now){const dt=Math.min(50,Math.max(0,now-(S.lt||now)))/16.67;S.lt=now;
+    if(S.rp==="wait"&&now-S.t1>=S.T[S.i].wait){S.rp="fly";S.t1=now;snd("up");}
+    if(S.rp==="fly"&&now-S.t1>S.T[S.i].T+MISS)miss(S,now);
+    if(S.rp==="show"&&now-S.shown>SHOW)next(S,now);
+    if(S.rp==="end")return true;
+    if(cv&&cv.isConnected&&W){draw(S,now,dt);hud(S);}
+    return false;},
+  /* nur für Tests */
+  tapNow:function(){if(!cv)return;const r=cv.getBoundingClientRect();onDown({clientX:r.left+r.width/2,clientY:r.top+r.height/2,timeStamp:performance.now(),preventDefault(){}});},
+  size:()=>({W:W,H:H})
+};
 })();
 /* ========== Ende GESCHICK ========== */
 
@@ -5230,7 +5372,7 @@ function leaderFx(){
 }
 function urgentTick(){
   const st=step();let urgent=false;
-  if(G&&G.phase==="play"&&isQ(st)&&!G.reveal&&typeof G.dl==="number"&&G.dlk===G.v+"|"+G.idx&&inGame()&&getAns(ME,G.idx)===null&&!(SK.key===qKey()&&SK.g==="phx"&&SK.ph==="run")){
+  if(G&&G.phase==="play"&&isQ(st)&&!G.reveal&&typeof G.dl==="number"&&G.dlk===G.v+"|"+G.idx&&inGame()&&getAns(ME,G.idx)===null&&!(SK.key===qKey()&&(SK.g==="phx"||SK.g==="rak")&&SK.ph==="run")){
     const left=G.dl-Date.now();
     if(left>0&&left<=10000){urgent=true;const sec=Math.ceil(left/1000);if(sec!==lastTickSec){lastTickSec=sec;sfx.tick();}}
   }
@@ -5663,7 +5805,7 @@ function rnd01(){return Math.random();}
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function botPick(st,p){const ok=st.opts.indexOf(st.q.a[0]);if(rnd01()<p)return ok;const w=st.opts.map((_,j)=>j).filter(j=>j!==ok);return w[Math.floor(rnd01()*w.length)];}
 function botSwap(arr,k){const a=arr.slice();for(let i=0;i<k;i++){const x=Math.floor(rnd01()*(a.length-1));const t=a[x];a[x]=a[x+1];a[x+1]=t;}return a;}
-const BOT_SK={stop:[600,220,70],react:[430,320,240],bar:[14,6,2],hunt:[6,10,13],circle:[70,83,92],simon:[4,6,8],tap:[24,32,40],balloon:[8,12,16],blind:[1600,800,300],aim:[9500,7200,5500],stroop:[16000,12000,9000],order:[11500,8500,6500],phx:[100,190,300]};
+const BOT_SK={stop:[600,220,70],react:[430,320,240],bar:[14,6,2],hunt:[6,10,13],circle:[70,83,92],simon:[4,6,8],tap:[24,32,40],balloon:[8,12,16],blind:[1600,800,300],aim:[9500,7200,5500],stroop:[16000,12000,9000],order:[11500,8500,6500],phx:[100,190,300],rak:[180,280,380]};
 function botSkill(st,d){
   const g=st.g,base=(BOT_SK[g]||[1,1,1])[d],f=0.8+rnd01()*0.4;
   if(g==="stop")return Math.round(5000+(rnd01()<0.5?-1:1)*base*f);
@@ -5941,7 +6083,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798441595";
+const BUILD_ID="1798444603";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){

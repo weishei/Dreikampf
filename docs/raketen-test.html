@@ -1,162 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Gipfelrakete – Testseite</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gipfelrakete – Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a1230;--panel:#16225a;--line:#34468c;--fg:#f4f1e6;--mu:#c4cced;--gold:#f0c95a;--ok:#7ee0c3;--bad:#ff8fa3}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:460px;margin:0 auto;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
-h1{font:800 26px/1.1 Unbounded,Figtree,sans-serif;margin:4px 0 2px}
-.sub{margin:0 0 8px;color:var(--mu);font-size:15px}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:14px;color:var(--mu)}
-.bar button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 14px Figtree,sans-serif}
-#field{position:relative;width:100%;aspect-ratio:3/4;max-height:calc(100svh - 190px);margin:0 auto;border-radius:16px;overflow:hidden;background:#071029;touch-action:none;user-select:none;-webkit-user-select:none}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hud{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;justify-content:center;pointer-events:none}
-#hud span{min-width:44px;height:30px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.08);font:800 14px Figtree,sans-serif;color:var(--mu)}
-#hud span.on{outline:2px solid var(--gold);color:#fff}
-#hud span.p100{background:var(--gold);color:#0d1636}
-#say{position:absolute;left:0;right:0;top:44%;text-align:center;font:800 22px Unbounded,Figtree,sans-serif;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-#say small{display:block;font:600 15px Figtree,sans-serif;color:var(--mu);margin-top:4px}
-#go{position:absolute;left:50%;top:58%;transform:translateX(-50%);min-height:56px;padding:0 28px;border-radius:16px;border:0;background:var(--gold);color:#0d1636;font:800 18px Figtree,sans-serif;box-shadow:0 10px 30px -10px rgba(240,201,90,.7)}
-#res{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-#res h2{margin:0 0 6px;font:800 20px Unbounded,Figtree,sans-serif}
-#res table{width:100%;border-collapse:collapse;font-size:15px}#res td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}#res td:last-child{text-align:right;font-weight:800}
-.bots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:14px}.bots span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}.bots .me{background:var(--gold);color:#0d1636;font-weight:800}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.btns button{flex:1 1 140px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#22307a;color:var(--fg);font:700 15px Figtree,sans-serif}
-.btns button.pri{background:var(--gold);color:#0d1636;border:0}
-#line{margin-top:8px;border-radius:10px;padding:10px 12px;background:#0d1636;color:#fff;font:600 14px/1.4 Figtree,sans-serif;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
-#cp{width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:#22307a;color:var(--fg);font:700 15px Figtree,sans-serif}
-.box{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15px}.box h3{margin:0 0 4px;font-size:16px}.box ul{margin:4px 0;padding-left:20px}.box li{margin:3px 0}
-#fps{position:absolute;right:8px;bottom:6px;font:600 12px monospace;color:#9fe}
+/* Grundlook wie im Spiel (Auszug aus index.html) */
+:root{--bg:#17133a;--bg2:#211b52;--panel:#2a2365;--line:#4a3f9a;--fg:#f6f2ff;--muted:#b9b1e6;--ink:#1a1442;--p0:#ff7a59;--p1:#3ed6c0;--p2:#ffc93c;--good:#4ade80;--bad:#ff5a78;--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:radial-gradient(ellipse 90% 45% at 50% -8%,#3b2f8f 0%,rgba(59,47,143,0) 70%);background-attachment:fixed;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#main{max-width:480px;margin:0 auto;box-sizing:border-box;padding-block:12px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:12px 18px;font-family:var(--display);font-weight:700;font-size:16px;background:linear-gradient(180deg,#ffd45c,#ffb52e);color:var(--ink);box-shadow:0 10px 24px -10px rgba(255,180,40,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none}
+.skbox{display:flex;flex-direction:column;gap:8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.skhud{display:flex;justify-content:space-between;font-family:var(--display);font-size:18px}
+.skhide{display:none!important}
 [hidden]{display:none!important}
+/* ===== Gipfelrakete: wörtlich aus index.html ===== */
+.rakhud{align-items:center}
+.rakrow{display:flex;gap:4px;font-size:15px}
+.rakrow span{min-width:28px;text-align:center;color:var(--muted)}
+.rakrow span.on{color:var(--p2)}
+.rakrow span.p100{color:var(--good)}
+.rakst{align-self:center;position:relative;width:100%;max-width:min(100%,520px,max(240px,calc((100vh - 310px)*.75)));border-radius:16px;overflow:hidden;border:1px solid var(--line);touch-action:none;line-height:0}
+@supports(height:100svh){.rakst{max-width:min(100%,520px,max(240px,calc((100svh - 310px)*.75)))}}
+#rakcv{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rakgo{position:absolute;left:50%;top:25%;transform:translateX(-50%);width:min(70%,260px);line-height:1.2}
+/* ===== nur Testseite ===== */
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools .btn{flex:1 1 140px;width:auto;font-size:14px}
+.tot{font-family:var(--display);font-size:24px}
+#line{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-word;background:var(--bg2);border-radius:10px;padding:8px 10px;-webkit-user-select:text;user-select:text}
+.small{margin:0;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Gipfelrakete</h1>
-<p class="sub">Arbeitstitel. Tippe ins Bild, wenn die Rakete ganz oben ist. Dann zündet sie. 5 Raketen, je bis zu 100 Punkte.</p>
-<div class="bar"><span>Startzahl <b id="seed">–</b></span><button id="snd" type="button">Ton: an</button></div>
-<div id="field">
-  <canvas id="cv"></canvas>
-  <div id="hud"></div>
-  <div id="say"></div>
-  <button id="go" type="button">Start</button>
-  <div id="fps" hidden></div>
-</div>
-<section id="res" hidden>
-  <h2 id="tot"></h2>
-  <table id="tab"></table>
-  <div class="bots" id="bots"></div>
-  <div class="btns"><button class="pri" id="again" type="button">Nochmal, gleiche Raketen</button><button id="fresh" type="button">Neue Raketen</button></div>
-  <div id="line" aria-label="Ergebnis zum Kopieren"></div>
-  <button id="cp" type="button">Ergebnis kopieren</button>
-</section>
-<div class="box"><h3>Bitte ausprobieren und kurz zurückmelden</h3><ul>
-<li>Ohne Erklärung verstanden?</li>
-<li>Zu leicht, passend oder zu schwer? Dein Ergebnis aus der Zeile unter der Tabelle hilft mir, die Computer-Gegner einzustellen.</li>
-<li>Läuft es flüssig auf deinem Handy (vor allem iPhone)?</li>
-<li>Länge (etwa 15–20 Sekunden) okay?</li>
-<li>Name: Arbeitstitel „Gipfelrakete“. Passt das?</li>
-</ul><p style="margin:6px 0 0;color:var(--mu);font-size:14px">Wertung: Abstand zum höchsten Punkt in Sekunden. Bis 0,03 s gibt es 100 Punkte, bei 0,1 s etwa 72, bei 0,2 s etwa 47, ab 0,45 s nichts. Wer gar nicht tippt, bekommt 0. Alle Spieler bekommen über die Startzahl dieselben Raketen. Die Computer-Werte sind geschätzt.</p></div>
-</div>
+<main id="main">
+<div class="card"><div class="eyebrow">Geschicklichkeit · 🚀 Gipfelrakete</div><p class="small">Testseite mit demselben Code wie im Spiel.</p></div>
+<div class="skbox rakbox"><div class="skhud rakhud"><span id="raksc">0 Punkte</span><span id="rakrow" class="rakrow"></span></div><div class="rakst"><canvas id="rakcv" aria-label="Spielfeld: Tippe, wenn die Rakete ganz oben ist"></canvas><button class="btn skbtn rakgo" id="skb">Start</button></div></div>
+<div class="card" id="res" hidden><div class="eyebrow">Dein Ergebnis</div><div class="tot" id="tot"></div><div id="line"></div><button class="btn alt" id="cp">Ergebnis kopieren</button></div>
+<div class="tools"><button class="btn alt" id="again">Nochmal</button><button class="btn alt" id="fresh">Neue Raketen</button><button class="btn alt" id="snd">Ton: an</button></div>
+</main>
 <script>
-{
-/* ---------- Regeln (später 1:1 ins Spiel) ---------- */
-const N=5,BOT=[200,310,420];
+/* ---------- Ersatz für das Spiel (nur Testseite) ---------- */
+let SK={key:"t0",g:"rak",ph:"idle"},soundOn=true,ac=null,seed=Math.floor(Math.random()*1e9),runs=0;
+const G={phase:"play",reveal:false,idx:0},ME="du",REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function step(){return {t:"skill",g:"rak",seed:seed};}
+function qKey(){return SK.key;}
+function inGame(){return true;}
+function getAns(){return null;}
+function expired(){return false;}
+function fxAllowed(){return !REDUCED;}
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback";}catch(e){}try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C();}if(ac&&ac.state==="suspended")ac.resume();}catch(e){}}
+/* ========== GIPFELRAKETE (Dez 2026): Geschick-Spiel. Regeln aus docs/raketen-test.html, Raketen schneller (Basti 28.12.2026) ========== */
+const RAK=(function(){
+const N=5,MISS=600,SHOW=1100;
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function rkSchedule(seed){const r=rng(seed);const out=[];for(let i=0;i<N;i++)out.push({wait:450+Math.round(r()*950),T:900+Math.round(r()*800),H:.52+r()*.34,x:.2+r()*.6,c:Math.floor(r()*5)});return out;}
+/* je Rakete: Wartezeit, Zeit bis zum Gipfel T (0,7–1,3 s), Gipfelhöhe, Position, Farbe. Gleiche Startzahl = gleiche Raketen für alle */
+function rkSchedule(seed){const r=rng(seed),out=[];for(let i=0;i<N;i++)out.push({wait:450+Math.round(r()*950),T:700+Math.round(r()*600),H:.52+r()*.34,x:.2+r()*.6,c:Math.floor(r()*5)});return out;}
+/* Punkte nach Abstand zum Gipfel in ms: bis 30 ms 100, ab 450 ms 0 */
 function rkPoints(d){d=Math.abs(d);if(d<=30)return 100;return Math.round(100*Math.pow(Math.max(0,1-d/450),1.3));}
-const MISS=600; /* ms nach dem Gipfel ohne Tippen = verpasst */
-/* ---------- Zustand ---------- */
-const $=s=>document.querySelector(s),cv=$("#cv"),cx=cv.getContext("2d"),field=$("#field");
 const COLS=[["#f0c95a","#fff3c4"],["#8fb0ff","#e2ebff"],["#ff8fa3","#ffe0e6"],["#7ee0c3","#e0fff5"],["#c9a2ff","#f0e6ff"]];
-let W=0,H=0,DPR=1,stars=null,seed=0,sched=[],idx=-1,phase="idle",t0=0,res=[],parts=[],trail=[],marks=null,sound=true,ac=null,shown=0;
-function size(){const r=field.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.round(r.width);H=Math.round(r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);stars=null;}
+const ROOF=[[0,.93],[.08,.93],[.08,.9],[.16,.9],[.16,.94],[.24,.94],[.27,.86],[.3,.94],[.42,.94],[.42,.89],[.47,.84],[.52,.89],[.52,.94],[.62,.94],[.62,.91],[.7,.91],[.7,.95],[.8,.95],[.83,.88],[.86,.95],[1,.95],[1,1]];
+let cv=null,cx=null,W=0,H=0,DPR=1,BG=null,lastHud="",demoRaf=0,NB=null;
+const el=id=>document.getElementById(id);
 const GROUND=()=>H*0.9,TOP=()=>H*0.12;
-function yAt(rk,t){const u=t/rk.T;const f=1-(1-u)*(1-u);return GROUND()-f*rk.H*(GROUND()-TOP());}
-/* ---------- Ton (einfach, nach erstem Tippen) ---------- */
-function audio(){try{if(!ac){if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback";ac=new (window.AudioContext||window.webkitAudioContext)();}if(ac.state==="suspended")ac.resume();}catch(e){ac=null;}}
-function noise(dur,f0,f1,vol){if(!sound||!ac)return;try{const n=Math.floor(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;const fl=ac.createBiquadFilter();fl.type="bandpass";fl.frequency.setValueAtTime(f0,ac.currentTime);fl.frequency.exponentialRampToValueAtTime(f1,ac.currentTime+dur);const g=ac.createGain();g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);s.connect(fl);fl.connect(g);g.connect(ac.destination);s.start();}catch(e){}}
-/* ---------- Ablauf ---------- */
-function hud(){let o="";for(let i=0;i<N;i++){const p=res[i];o+='<span class="'+(i===idx&&phase!=="done"?"on ":"")+(p&&p.pts===100?"p100":"")+'">'+(p?p.pts:"·")+"</span>";}$("#hud").innerHTML=o;}
-function say(a,b){$("#say").innerHTML=a?a+(b?"<small>"+b+"</small>":""):"";}
-function start(newSeed){audio();if(newSeed||!seed)seed=Math.floor(Math.random()*1e9);$("#seed").textContent=seed;sched=rkSchedule(seed);res=[];idx=-1;parts=[];marks=null;$("#res").hidden=true;$("#go").hidden=true;field.scrollIntoView({block:"nearest",behavior:"smooth"});next();}
-function next(){idx++;trail=[];marks=null;if(idx>=N){done();return;}phase="wait";t0=performance.now();say("");hud();}
-function launch(now){phase="fly";t0=now;noise(.7,500,2400,.18);}
-function burst(tap,now){
-  const rk=sched[idx],d=Math.round(tap-rk.T),p=rkPoints(d);res[idx]={d:d,pts:p};phase="show";shown=now;
-  const x=rk.x*W,y=yAt(rk,Math.max(0,tap)),[c1,c2]=COLS[rk.c],big=p>=90,n=big?64:Math.max(18,Math.round(18+p*.4));
-  for(let k=0;k<n;k++){const a=k/n*Math.PI*2+Math.random()*.2,v=(big?2.6:1.6)*(0.55+Math.random()*.6)*(W/360);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:k%3?c1:c2,r:big?2.6:2});}
-  if(big)for(let k=0;k<24;k++){const a=k/24*Math.PI*2;parts.push({x:x,y:y,vx:Math.cos(a)*1.1*(W/360),vy:Math.sin(a)*1.1*(W/360),l:1,c:"#fff",r:1.6});}
-  marks={apex:yAt(rk,rk.T),hit:y,x:x,d:d};
-  noise(big?.9:.6,1200,200,big?.5:.35);
-  const lab=Math.abs(d)<=30?"Perfekt!":Math.abs(d)<=90?"Super!":Math.abs(d)<=180?"Gut":"Knapp";
-  say(lab+" +"+p,Math.abs(d)<=30?"genau am Gipfel":(Math.abs(d)/1000).toFixed(2).replace(".",",")+" s "+(d<0?"zu früh":"zu spät"));hud();
-}
-function miss(now){res[idx]={d:null,pts:0};phase="show";shown=now;marks=null;say("Verpasst","nicht getippt");hud();}
-function done(){phase="done";hud();say("");const tot=res.reduce((s,r)=>s+r.pts,0);
-  $("#tot").textContent=tot+" von 500 Punkten";
-  $("#tab").innerHTML=res.map((r,i)=>"<tr><td>Rakete "+(i+1)+"</td><td>"+(r.d===null?"verpasst":Math.abs(r.d)<=30?"genau am Gipfel":(Math.abs(r.d)/1000).toFixed(2).replace(".",",")+" s "+(r.d<0?"zu früh":"zu spät"))+"</td><td>"+r.pts+"</td></tr>").join("");
-  const rows=[["Computer leicht",BOT[0]],["mittel",BOT[1]],["Profi",BOT[2]],["Du",tot]].sort((a,b)=>a[1]-b[1]);
-  $("#bots").innerHTML=rows.map(r=>'<span class="'+(r[0]==="Du"?"me":"")+'">'+r[0]+" "+r[1]+"</span>").join("");
-  $("#line").textContent="Gipfelrakete "+seed+": "+tot+" Punkte ("+res.map(r=>r.d===null?"verpasst":(r.d>0?"+":r.d<0?"−":"±")+(Math.abs(r.d)/1000).toFixed(2).replace(".",",")).join(" / ")+")";
-  $("#res").hidden=false;$("#go").hidden=false;$("#go").textContent="Nochmal";}
-/* ---------- Tippen ---------- */
-field.addEventListener("pointerdown",e=>{
-  if(e.target.closest("button"))return;e.preventDefault();audio();
-  if(phase!=="fly")return;
-  const now=performance.now(),ts=(e.timeStamp&&Math.abs(e.timeStamp-now)<1000)?e.timeStamp:now;
-  burst(ts-t0,now);
-},{passive:false});
-$("#go").addEventListener("click",()=>start(false));
-$("#again").addEventListener("click",()=>start(false));
-$("#fresh").addEventListener("click",()=>start(true));
-$("#cp").addEventListener("click",e=>{const b=e.currentTarget,t=$("#line").textContent,sel=()=>{const r=document.createRange();r.selectNodeContents($("#line"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Markiert – jetzt kopieren";};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{b.textContent="Kopiert ✓";setTimeout(()=>b.textContent="Ergebnis kopieren",1800);}).catch(sel);else sel();});
-$("#snd").addEventListener("click",e=>{sound=!sound;e.currentTarget.textContent="Ton: "+(sound?"an":"aus");});
-/* ---------- Zeichnen ---------- */
+function yAt(rk,t){const u=t/rk.T,f=1-(1-u)*(1-u);return GROUND()-f*rk.H*(GROUND()-TOP());}
+function fmtS(ms){return (Math.abs(ms)/1000).toFixed(2).replace(".",",")+" s";}
+function label(d,p){const a=Math.abs(d);if(p===0)return "Daneben";return a<=30?"Perfekt!":a<=90?"Super!":a<=180?"Gut":"Knapp";}
+function sub(d){return Math.abs(d)<=30?"genau am Gipfel":fmtS(d)+" "+(d<0?"zu früh":"zu spät");}
+/* Ton über das Hauptspiel (ac, soundOn) */
+function snd(n){if(!soundOn||!ac||ac.state!=="running")return;try{
+  if(!NB){const r=ac.sampleRate,b=ac.createBuffer(1,r,r),d=b.getChannelData(0);for(let i=0;i<r;i++)d[i]=Math.random()*2-1;NB=b;}
+  const t=ac.currentTime+.005,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain(),P=n==="up"?[.6,500,2400,.16]:n==="big"?[.9,1200,200,.45]:[.6,1200,220,.3];
+  s.buffer=NB;fl.type="bandpass";fl.frequency.setValueAtTime(P[1],t);fl.frequency.exponentialRampToValueAtTime(P[2],t+P[0]);
+  g.gain.setValueAtTime(P[3],t);g.gain.exponentialRampToValueAtTime(0.001,t+P[0]);
+  s.connect(fl);fl.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+P[0]+.05);
+}catch(e){}}
+function size(){if(!cv)return;const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height),d=Math.min(2,window.devicePixelRatio||1);
+  if(!w||!h)return;
+  if(w===W&&h===H&&d===DPR&&cv.width===Math.round(w*d))return;
+  W=w;H=h;DPR=d;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);BG=null;}
 function bg(){
-  if(!stars){stars=document.createElement("canvas");stars.width=cv.width;stars.height=cv.height;const s=stars.getContext("2d");s.setTransform(DPR,0,0,DPR,0,0);
+  if(!BG){BG=document.createElement("canvas");BG.width=cv.width;BG.height=cv.height;const s=BG.getContext("2d");s.setTransform(DPR,0,0,DPR,0,0);
     const g=s.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050b22");g.addColorStop(.7,"#12205a");g.addColorStop(1,"#1d2b63");s.fillStyle=g;s.fillRect(0,0,W,H);
     const r=rng(7);for(let i=0;i<70;i++){s.fillStyle=i%4?"rgba(255,255,255,.75)":"#f6dc8c";const z=.6+r()*1.4;s.beginPath();s.arc(r()*W,r()*H*.8,z,0,7);s.fill();}
-    s.fillStyle="#0a1230";s.beginPath();s.moveTo(0,H);const roof=[[0,.93],[.08,.93],[.08,.9],[.16,.9],[.16,.94],[.24,.94],[.27,.86],[.3,.94],[.42,.94],[.42,.89],[.47,.84],[.52,.89],[.52,.94],[.62,.94],[.62,.91],[.7,.91],[.7,.95],[.8,.95],[.83,.88],[.86,.95],[1,.95],[1,1]];
-    roof.forEach(p=>s.lineTo(p[0]*W,p[1]*H));s.lineTo(0,H);s.fill();}
-  cx.drawImage(stars,0,0,W,H);
+    s.fillStyle="#0a1230";s.beginPath();s.moveTo(0,H);ROOF.forEach(p=>s.lineTo(p[0]*W,p[1]*H));s.lineTo(0,H);s.fill();}
+  cx.drawImage(BG,0,0,W,H);
 }
-function rocket(x,y,vy,fall){
+function txt(s,x,y,size,col,wt){size=Math.max(12,Math.round(size));cx.font=(wt||700)+" "+size+"px Figtree,system-ui,sans-serif";
+  while(size>12&&cx.measureText(s).width>W*.92){size--;cx.font=(wt||700)+" "+size+"px Figtree,system-ui,sans-serif";}
+  cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=Math.max(3,size/4);cx.strokeStyle="rgba(5,11,34,.9)";cx.strokeText(s,x,y);cx.fillStyle=col;cx.fillText(s,x,y);}
+function rocket(S,x,y,up,fall){
   const s=W/360*1.35;cx.save();cx.translate(x,y);
   cx.fillStyle="#b07a3e";cx.fillRect(-1.2*s,10*s,2.4*s,22*s);
-  cx.fillStyle=fall?"#8a2030":"#d62839";cx.beginPath();cx.roundRect?cx.roundRect(-6*s,-8*s,12*s,20*s,2*s):cx.rect(-6*s,-8*s,12*s,20*s);cx.fill();
+  cx.fillStyle=fall?"#8a2030":"#d62839";cx.beginPath();if(cx.roundRect)cx.roundRect(-6*s,-8*s,12*s,20*s,2*s);else cx.rect(-6*s,-8*s,12*s,20*s);cx.fill();
   cx.fillStyle="#ffc93c";cx.fillRect(-6*s,-4*s,12*s,2*s);cx.fillRect(-6*s,7*s,12*s,2*s);
   cx.fillStyle="#ffe066";cx.beginPath();cx.moveTo(-7*s,-8*s);cx.lineTo(0,-18*s);cx.lineTo(7*s,-8*s);cx.closePath();cx.fill();
   cx.restore();
-  if(!fall&&vy<0){for(let k=0;k<2;k++)trail.push({x:x+(Math.random()-.5)*3*s,y:y+12*s,vx:(Math.random()-.5)*.4,vy:.6+Math.random()*.8,l:1});}
+  if(S&&up&&fxAllowed())for(let k=0;k<2;k++)S.trail.push({x:x+(Math.random()-.5)*3*s,y:y+12*s,vx:(Math.random()-.5)*.4,vy:.6+Math.random()*.8,l:1});
 }
-let fpsN=0,fpsT=0;const showFps=location.hash==="#fps";if(showFps)$("#fps").hidden=false;
-function frame(now){
-  requestAnimationFrame(frame);if(!W)return;
+/* ---------- Ablauf ---------- */
+function next(S,now){S.i++;S.trail=[];S.mk=null;S.say=null;if(S.i>=N){S.rp="end";return;}S.rp="wait";S.t1=now;}
+function burst(S,t,now){
+  const rk=S.T[S.i],d=Math.round(t-rk.T),p=rkPoints(d),c=COLS[rk.c],x=rk.x*W,y=yAt(rk,Math.max(0,t)),big=p>=90;
+  S.res[S.i]={d:d,pts:p};S.sc+=p;S.rp="show";S.shown=now;
+  if(fxAllowed()){const k=W/360,n=big?64:Math.max(18,Math.round(18+p*.4));
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.2,v=(big?2.6:1.6)*(0.55+Math.random()*.6)*k;S.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c[0]:c[1],r:big?2.6:2});}
+    if(big)for(let i=0;i<24;i++){const a=i/24*Math.PI*2;S.parts.push({x:x,y:y,vx:Math.cos(a)*1.1*k,vy:Math.sin(a)*1.1*k,l:1,c:"#fff",r:1.6});}}
+  S.mk={x:rk.x,ay:yAt(rk,rk.T)/H,hy:y/H,c:c[0]};
+  S.say=[label(d,p)+(p?" +"+p:""),sub(d),p];snd(big?"big":"pop");
+}
+function miss(S,now){S.res[S.i]={d:null,pts:0};S.rp="show";S.shown=now;S.mk=null;S.say=["Verpasst","nicht getippt",0];}
+function hud(S){
+  const row=S.T?S.T.map((_,i)=>{const r=S.res&&S.res[i];return r?'<span class="'+(r.pts===100?"p100":"")+'">'+r.pts+'</span>':'<span class="'+(i===S.i&&S.rp!=="end"?"on":"")+'">'+(i===S.i&&S.rp!=="end"?"▲":"○")+'</span>';}).join(""):"";
+  const sc=S.sc||0,k=sc+"|"+row;if(k===lastHud)return;lastHud=k;
+  const a=el("raksc"),b=el("rakrow");if(a)a.textContent=sc+(sc===1?" Punkt":" Punkte");if(b)b.innerHTML=row;
+}
+function draw(S,now,dt){
   bg();
-  if(phase==="wait"&&now-t0>=sched[idx].wait)launch(now);
-  if(phase==="fly"){const rk=sched[idx],t=now-t0;if(t>rk.T+MISS)miss(now);else{const y=yAt(rk,t),y2=yAt(rk,t+16);rocket(rk.x*W,y,y2-y,t>rk.T);}}
-  if(phase==="show"&&now-shown>1100){say("");next();}
-  /* Funkenspur */
+  const rk=S.T[S.i];
+  if(S.rp==="fly"&&rk){const t=now-S.t1;rocket(S,rk.x*W,yAt(rk,t),t<rk.T,t>rk.T);}
   cx.globalCompositeOperation="lighter";
-  trail=trail.filter(p=>(p.l-=.045)>0);trail.forEach(p=>{p.x+=p.vx;p.y+=p.vy;cx.fillStyle="rgba(255,200,90,"+p.l.toFixed(2)+")";cx.fillRect(p.x,p.y,2,2);});
-  parts=parts.filter(p=>(p.l-=.016)>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.vx*=.985;p.vy*=.985;cx.globalAlpha=Math.min(1,p.l*1.4);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
+  S.trail=S.trail.filter(p=>(p.l-=.045*dt)>0);S.trail.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;cx.fillStyle="rgba(255,200,90,"+p.l.toFixed(2)+")";cx.fillRect(p.x,p.y,2,2);});
+  const fr=Math.pow(.985,dt);
+  S.parts=S.parts.filter(p=>(p.l-=.016*dt)>0);S.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.02*dt;p.vx*=fr;p.vy*=fr;cx.globalAlpha=Math.min(1,p.l*1.4);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
   cx.globalAlpha=1;cx.globalCompositeOperation="source-over";
-  if(marks&&phase==="show"){cx.setLineDash([6,6]);cx.strokeStyle="rgba(240,201,90,.9)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(W*.06,marks.apex);cx.lineTo(W*.94,marks.apex);cx.stroke();cx.setLineDash([]);
-    cx.fillStyle="#f0c95a";cx.font="700 "+Math.round(12*W/360)+"px Figtree,sans-serif";cx.fillText("Gipfel",W*.06,marks.apex-6);
-    if(Math.abs(marks.hit-marks.apex)>1.5){cx.strokeStyle="rgba(255,255,255,.7)";cx.beginPath();cx.moveTo(marks.x-14,marks.hit);cx.lineTo(marks.x+14,marks.hit);cx.stroke();}}
-  if(showFps){fpsN++;if(now-fpsT>1000){$("#fps").textContent=fpsN+" fps";fpsN=0;fpsT=now;}}
+  if(S.rp==="show"&&S.mk){const m=S.mk,ay=m.ay*H,hy=m.hy*H,x=m.x*W;
+    cx.setLineDash([6,6]);cx.strokeStyle="rgba(240,201,90,.9)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(W*.06,ay);cx.lineTo(W*.94,ay);cx.stroke();cx.setLineDash([]);
+    cx.font="700 "+Math.max(12,Math.round(12*W/360))+"px Figtree,system-ui,sans-serif";cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillStyle="#f0c95a";cx.fillText("Gipfel",W*.06,ay-6);
+    if(Math.abs(hy-ay)>1.5){cx.strokeStyle="rgba(255,255,255,.8)";cx.lineWidth=2;cx.beginPath();cx.moveTo(x-14,hy);cx.lineTo(x+14,hy);cx.stroke();}
+    if(!fxAllowed()){cx.strokeStyle=m.c;cx.lineWidth=3;cx.beginPath();cx.arc(x,hy,10+16*Math.min(1,(now-S.shown)/400),0,7);cx.stroke();}}
+  if(S.rp==="show"&&S.say){txt(S.say[0],W/2,H*.075,W/12,S.say[2]>=90?"#f0c95a":"#fff",800);txt(S.say[1],W/2,H*.145,W/24,"#c4cced",600);}
+  else if(S.rp!=="show"&&(S.i===0||(S.i===1&&S.res[0]&&S.res[0].pts<50))){txt("Tippe, wenn die Rakete",W/2,H*.075,W/19,"#fff",800);txt("ganz oben ist!",W/2,H*.135,W/19,"#f0c95a",800);}
+  if(S.note&&now-S.note.t<1200)txt(S.note.s,W/2,H*.2,W/24,"#fff",700);
 }
-window.addEventListener("resize",size);size();hud();say("Bereit?","Tippe, wenn die Rakete ganz oben ist");
-requestAnimationFrame(frame);
-window.__rk={state:()=>({phase,idx,t0,res,seed,sched}),rkSchedule,rkPoints};
+/* Vorschau vor dem Start: eine Rakete zeigt, wann getippt wird */
+function drawIdle(now){
+  bg();
+  txt("Tippe, wenn die Rakete",W/2,H*.06,W/18,"#fff",800);
+  txt("ganz oben ist!",W/2,H*.115,W/18,"#f0c95a",800);
+  txt("5 Raketen, oben werden sie langsamer.",W/2,H*.17,W/25,"#c4cced",600);
+  txt("Genau am Gipfel: 100 Punkte",W/2,H*.212,W/25,"#c4cced",600);
+  const rk={T:1000,H:.45,x:.5},CY=2600,ay=yAt(rk,rk.T),x=rk.x*W,anim=fxAllowed(),t=anim?(now%CY)-300:rk.T+100;
+  cx.fillStyle="rgba(240,201,90,.55)";for(let k=0;k<=8;k++){cx.beginPath();cx.arc(x+W*.12,yAt(rk,k/8*rk.T),2.2,0,7);cx.fill();}
+  cx.setLineDash([6,6]);cx.strokeStyle="rgba(240,201,90,.8)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(W*.18,ay);cx.lineTo(W*.82,ay);cx.stroke();cx.setLineDash([]);
+  cx.font="700 "+Math.max(12,Math.round(12*W/360))+"px Figtree,system-ui,sans-serif";cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillStyle="#f0c95a";cx.fillText("Gipfel",W*.18,ay-6);
+  if(t>=0&&t<=rk.T+150)rocket(null,x,yAt(rk,Math.min(t,rk.T)),t<rk.T,false);
+  if(t>=rk.T-60&&t<rk.T+900){const k=anim?Math.min(1,(t-rk.T+60)/350):1;cx.strokeStyle="rgba(255,243,196,"+(1-k*.6).toFixed(2)+")";cx.lineWidth=3;cx.beginPath();cx.arc(x,ay,8+22*k,0,7);cx.stroke();txt("Jetzt tippen!",x,ay-H*.075,W/17,"#f0c95a",800);}
+}
+function demo(){demoRaf=0;const S=SK;if(!cv||!cv.isConnected||!W||S.g!=="rak"||S.ph!=="idle")return;drawIdle(performance.now());if(fxAllowed())demoRaf=requestAnimationFrame(demo);}
+function stopDemo(){if(demoRaf){cancelAnimationFrame(demoRaf);demoRaf=0;}}
+function canTap(){const st=step();return !!(G&&G.phase==="play"&&st&&st.t==="skill"&&st.g==="rak"&&!G.reveal&&inGame()&&getAns(ME,G.idx)===null&&!expired(ME)&&SK.key===qKey()&&SK.ph==="run");}
+function onDown(e){if(!canTap())return;e.preventDefault();unlockAudio();
+  const S=SK,now=performance.now(),ts=(e.timeStamp&&Math.abs(e.timeStamp-now)<1000)?e.timeStamp:now;
+  if(S.rp==="fly"){const t=ts-S.t1,rk=S.T[S.i];if(t-rk.T>MISS)miss(S,now);else burst(S,t,now);}
+  else if(S.rp==="wait")S.note={s:"Warte, bis die Rakete steigt",t:now};
+}
+window.addEventListener("resize",()=>{if(!cv||!cv.isConnected)return;size();if(SK.g==="rak"&&SK.ph==="idle"&&!demoRaf)demo();});
+return {
+  schedule:rkSchedule,points:rkPoints,N:N,MISS:MISS,
+  /* nach jedem Neuzeichnen der Seite: Spielfeld neu verbinden, Zustand liegt in SK */
+  bind:function(st,S){const c=el("rakcv");if(!c)return;if(c!==cv){cv=c;cx=c.getContext("2d");W=0;H=0;BG=null;c.addEventListener("pointerdown",onDown,{passive:false});}
+    lastHud="";size();if(!W)return;if(S.ph==="idle"){stopDemo();demo();}else if(S.ph==="run"&&S.T){hud(S);draw(S,performance.now(),0);}},
+  start:function(S,st,now){stopDemo();S.ph="run";S.t0=now;S.lt=now;S.T=rkSchedule(st.seed);S.res=[];S.sc=0;S.parts=[];S.trail=[];S.mk=null;S.say=null;S.note=null;S.i=-1;next(S,now);lastHud="";
+    setTimeout(()=>{const b=document.querySelector(".rakst");if(b&&b.getBoundingClientRect().bottom>window.innerHeight)try{b.scrollIntoView({block:"end",behavior:"auto"});}catch(e){}},60);},
+  /* ein Bild; true = alle Raketen fertig */
+  tick:function(S,now){const dt=Math.min(50,Math.max(0,now-(S.lt||now)))/16.67;S.lt=now;
+    if(S.rp==="wait"&&now-S.t1>=S.T[S.i].wait){S.rp="fly";S.t1=now;snd("up");}
+    if(S.rp==="fly"&&now-S.t1>S.T[S.i].T+MISS)miss(S,now);
+    if(S.rp==="show"&&now-S.shown>SHOW)next(S,now);
+    if(S.rp==="end")return true;
+    if(cv&&cv.isConnected&&W){draw(S,now,dt);hud(S);}
+    return false;},
+  /* nur für Tests */
+  tapNow:function(){if(!cv)return;const r=cv.getBoundingClientRect();onDown({clientX:r.left+r.width/2,clientY:r.top+r.height/2,timeStamp:performance.now(),preventDefault(){}});},
+  size:()=>({W:W,H:H})
+};
+})();
+/* ---------- Ablauf wie im Spiel: Start, Bild für Bild, Ende ---------- */
+{
+const $=id=>document.getElementById(id);
+function reset(newSeed){if(newSeed)seed=Math.floor(Math.random()*1e9);SK={key:"t"+(++runs),g:"rak",ph:"idle"};$("res").hidden=true;$("skb").classList.remove("skhide");$("raksc").textContent="0 Punkte";$("rakrow").innerHTML="";RAK.bind(step(),SK);}
+function loop(){if(SK.ph!=="run")return;if(RAK.tick(SK,performance.now())){done();return;}requestAnimationFrame(loop);}
+function done(){SK.ph="done";const f=d=>(d>0?"+":d<0?"−":"±")+(Math.abs(d)/1000).toFixed(2).replace(".",",");
+  $("tot").textContent=SK.sc+" von 500 Punkten";
+  $("line").textContent="Gipfelrakete "+seed+": "+SK.sc+" Punkte ("+SK.res.map(x=>x.d===null?"verpasst":f(x.d)).join(" / ")+")";
+  $("res").hidden=false;}
+$("skb").addEventListener("pointerdown",e=>{e.preventDefault();if(SK.ph!=="idle")return;unlockAudio();RAK.start(SK,step(),performance.now());$("skb").classList.add("skhide");requestAnimationFrame(loop);});
+$("again").addEventListener("click",()=>reset(false));
+$("fresh").addEventListener("click",()=>reset(true));
+$("snd").addEventListener("click",e=>{soundOn=!soundOn;e.currentTarget.textContent="Ton: "+(soundOn?"an":"aus");});
+$("cp").addEventListener("click",e=>{const b=e.currentTarget,t=$("line").textContent,sel=()=>{const r=document.createRange();r.selectNodeContents($("line"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Markiert – jetzt kopieren";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{b.textContent="Kopiert ✓";setTimeout(()=>b.textContent="Ergebnis kopieren",1800);}).catch(sel);else sel();});
+reset(false);
+window.__rk={state:()=>SK,seed:()=>seed};
 }
 </script>
 </body>

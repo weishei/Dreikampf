@@ -168,21 +168,36 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   Entwürfe und Vorschau: `docs/neujahr-avatare-entwurf.js`, `docs/neujahr-avatar-vorschau.html`. Nicht gebaut: Glücksschwein (gibt es als `ferkel`),
   Glückszylinder (Hut `zylinder` gibt es). Geprüft: Garderobe (Figuren im Rad, Glücksklee/Marienkäfer ohne Schloss bei 0 Spielen), alle 15 Stufen
   gezeichnet, fremde Hüte verdecken den eigenen Zylinder, Jubel läuft und räumt sich nach ~5 s auf, bei „Bewegung reduzieren“ kein Jubel, keine Fehler.
-  Raketen-Minispiel: siehe „Gipfelrakete“.
+  Raketen-Minispiel: siehe „Gipfelrakete“ (eingebaut 28.12.2026).
 
-## Gipfelrakete (Raketen-Minispiel, Testseite seit 28.12.2026, Basti: „Go“)
-- Testseite `docs/raketen-test.html` (Arbeitstitel „Gipfelrakete“), noch **nicht** im Spiel. Erst Bastis Rückmeldung abwarten
-  (verstanden, Schwierigkeit, flüssig auf dem iPhone, Länge, Name), dann Freigabe, dann Einbau.
+## Gipfelrakete (Geschick-Spiel, eingebaut 28.12.2026, Basti: „Passt – so einbauen“, „Schnellere Raketen“)
+- Testrunde Basti (alte Testseite, langsamere Raketen): 238 Punkte, „Erst nach 1–2 Raketen“ verstanden, „Zu leicht“, „Läuft flüssig“.
+  Daraufhin: Raketen schneller (Gipfel nach 0,7–1,3 s statt 0,9–1,7 s), Wertung unverändert, Erklärung als bewegte Vorschau im Spielfeld.
 - Regeln: 5 Raketen steigen nacheinander auf, Höhe `y/H = 1-(1-t/T)²` (bremst bis zum Gipfel bei `T`, fällt dann zurück).
   Tippen ins Feld zündet. Punkte je Rakete nach Abstand zum Gipfel `d` in ms (`rkPoints`): bis 30 ms 100, sonst
   `round(100·max(0,1-d/450)^1.3)` (100 ms ≈ 72, 200 ms ≈ 47, ab 450 ms 0). Nicht getippt bis 600 ms nach dem Gipfel = verpasst (0).
-  Höchstens 500 Punkte, mehr = besser. Dauer etwa 15–19 s.
-- Gleiche Raketen für alle über die Startzahl (`rkSchedule(seed)`, PRNG mulberry32): je Rakete Wartezeit 450–1400 ms, `T` 900–1700 ms,
-  Höhe 52–86 %, Position, Farbe. Tippen nutzt `e.timeStamp` (Bildrate verfälscht die Wertung kaum, gemessen +1 bis +16 ms).
-- Computer-Gegner geschätzt `[200,310,420]` (leicht, mittel, Profi), nach echten Ergebnissen anpassen. Die Testseite zeigt eine Ergebniszeile zum Kopieren.
-- Für den Einbau geplant (laut Bastis Vorgaben): Geschick-Spiel wie `phx` (Schlüssel z. B. `rak` in `SKILLS`/`SKG`, `BOT_SK`, `skMetric` Standardzweig),
-  bis 20.1.2027 doppelt so häufig (`nyOn()`), muss auf 375×667 passen. Geprüft auf der Testseite: Feld passt auf 375×667 und 393×852 ohne Scrollen,
-  automatische Läufe mit 0 / +100 / −200 ms Versatz ergeben 500 / 346 / 246 Punkte, ohne Tippen 0, keine Fehler.
+  Höchstens 500 Punkte, mehr = besser (Standardzweig in `skMetric`, 0 Punkte = nicht platziert). Dauer etwa 14–19 s.
+- Gleiche Raketen für alle über `st.seed` (`rkSchedule(seed)`, PRNG mulberry32): je Rakete Wartezeit 450–1400 ms, `T` 700–1300 ms,
+  Höhe 52–86 %, Position, Farbe. Tippen nutzt `e.timeStamp`. Tippen vor dem Start der Rakete zählt nicht (Hinweis „Warte, bis die Rakete steigt“).
+- Code: Block `const RAK=(function(){…})();` direkt vor `/* ========== Ende GESCHICK ========== */`. Zustand in `SK` (`rp` = wait/fly/show/end,
+  `i`, `T`, `res`, `sc`). Anbindung: `SKILLS`/`SKG` (`rak`), `skStage` (Canvas `#rakcv`, Start `#skb` bei 25 % Höhe), `skTap` (`RAK.start`),
+  `skTick` (`RAK.tick`, Ende → `skFinish(sc)`), `skAfter` (`RAK.bind`), `skDeadline` (bisherige Punkte), `skFmt`, `urgentTick` (kein Ticken),
+  `BOT_SK.rak=[180,280,380]` (**geschätzt**, nach echten Ergebnissen anpassen).
+- Hinweis „Tippe, wenn die Rakete ganz oben ist!“ bei Rakete 1 (und bei Rakete 2, wenn Rakete 1 unter 50 Punkte hatte). Nach jeder Rakete:
+  Gipfel-Linie, „Perfekt!/Super!/Gut/Knapp/Daneben“ und Abstand in s. Funken nur mit `fxAllowed()`, sonst ein Ring.
+  Regeltext (`.skrule`) ausgeblendet wie bei Phönixflug (`#main:has(.rakbox)`), Erklärung steht im Spielfeld. Feldbreite per CSS
+  `max-width: … (100svh - 310px)·0,75`.
+- Häufigkeit: bis 20.1.2027 (`nyOn()`) doppelt (`pick(used, SKILLS.concat(["rak"]), …)`), danach wie die anderen 12.
+  Rahmen „jedes Geschicklichkeitsspiel mindestens einmal gespielt“ (`fr_allround`) verlangt die Gipfelrakete nicht, damit niemand ihn verliert.
+- Testseite `docs/raketen-test.html` erzeugt `python3 -I tools/raketen-testseite.py` aus genau dem Spielcode: oben ein kleiner Ersatz
+  für das Spiel (`SK`, `step`, `G` …), dann der RAK-Block und das RAK-CSS wörtlich, dann Start/Ende. Nach Änderungen am RAK-Block neu erzeugen.
+  Diese Datei hat Basti am 28.12.2026 für einen Design-Feinschliff mit Gemini bekommen. Rückläufer: nur Aussehen übernehmen,
+  `rkSchedule`, `rkPoints`, `MISS`, `SHOW`, `N`, Ablauf und Wertung nicht.
+- Geprüft (28.12.2026, Hook-Kopie, Playwright): 6.500 Spiele heute: Gipfelrakete 14,0 % der Geschick-Runden (erwartet 2/14), danach 7,8 % (1/13);
+  feste Folge: 4 von 28 bzw. 2 von 26. Automatisch getippt mit 0 / +100 / −200 ms Versatz: 500 / 351 / 242 Punkte, ohne Tippen 0, Antwort wird
+  gespeichert, Neuzeichnen mitten im Flug stört nicht, „Bewegung reduzieren“ geht. 375×667: Feld 296–655 px, Start sichtbar, kein seitliches Scrollen;
+  393×852: Feld 296–780 px. Neujahrs-Test wiederholt, unverändert. Keine Fehler. Datei +13 KB (gzip +5 KB), Ladezeit nicht neu gemessen.
+- Offen: Test mit Freunden auf echten Handys (Schwierigkeit, Verständnis, iPhone-Ton), Computer-Gegner nachstellen.
 
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
@@ -201,7 +216,7 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Ton-Problem auf manchen Handys: Ursache noch offen, Details von Basti abwarten.
 
 ## Phönixflug (Geschick-Minispiel, früher „Dohlen-Schützenfest“)
-**Im Spiel (seit 12.11.2026):** Schlüssel `phx` in `SKILLS`/`SKG`, kommt so oft dran wie die anderen 11 Geschick-Spiele.
+**Im Spiel (seit 12.11.2026):** Schlüssel `phx` in `SKILLS`/`SKG`, kommt so oft dran wie die anderen Geschick-Spiele (bis 20.1.2027 kommt die Gipfelrakete doppelt so oft).
 Code-Block `const PHX=(function(){…})();` direkt vor `/* ========== Ende GESCHICK ========== */`, darin die
 `dh…`-Funktionen wörtlich aus dem Prototyp. Anbindung: `skStage` (Spielfeld), `skTap` (Start, `data-sk="rl"` = Nachladen),
 `skTick` (`PHX.tick`, nach 25 s `skFinish(Punkte)`), `skAfter` (`PHX.bind` nach jedem Neuzeichnen), `skDeadline`,
