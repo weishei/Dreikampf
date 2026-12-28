@@ -4870,8 +4870,12 @@ function myRef(){return (SOLO?LDB:DB).doc("players/"+ME);}
 /* ===== SPIELRÄUME ===== */
 let ROOM=null,ROOMS={},roomUnsub=null,META_USED=null;
 const ROOM_NAMES=["🔥 Phönix-Arena","🥨 Brezn-Stüberl","🦁 Löwengrube","🧠 Denkerstube","🎲 Glückskeller","🏔️ Gipfelrunde","🎡 Riesenrad-Duell","🌶️ Feuerprobe","🦉 Eulennest","🚀 Raketenstart","🎯 Volltreffer-Bar","🐉 Drachenhöhle","🍀 Glücksklee-Ecke","⚡ Blitzrunde","🎪 Zirkuszelt","🏰 Ritterburg"];
+/* Neujahrsspecial: bis 20.1.2027 nur diese Vorschläge, die Silvester-Namen nur bis 1.1. */
+const ROOM_NY=["🎆 Feuerwerk-Arena","🍀 Glücksklee-Ecke","🥳 Neujahrsrunde","🧹 Schornsteinfeger","🐞 Marienkäfer-Club","🌟 Neustart 2027","🎇 Funkenregen","📜 Gute Vorsätze","🐷 Glücksschweinchen","🚀 Raketenstart","❄️ Neujahrsspringen","🎊 Konfetti-Keller"],
+ ROOM_SV=["🕛 Kurz vor Zwölf","🎉 Silvesterparty","⏳ Countdown-Club","🔮 Silvester-Orakel"];
+function roomNames(){if(!nyOn())return ROOM_NAMES;return Date.now()<+new Date(2027,0,2)?ROOM_SV.concat(ROOM_NY):ROOM_NY;}
 function roomCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c;do{c="";for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];}while(ROOMS[c]);return c;}
-function roomName(){const used=Object.values(ROOMS).filter(roomLive).map(r=>r.name);const free=ROOM_NAMES.filter(n=>used.indexOf(n)<0);const pool=free.length?free:ROOM_NAMES;return pool[Math.floor(Math.random()*pool.length)];}
+function roomName(){const used=Object.values(ROOMS).filter(roomLive).map(r=>r.name);const all=roomNames(),free=all.filter(n=>used.indexOf(n)<0);const pool=free.length?free:all;return pool[Math.floor(Math.random()*pool.length)];}
 function roomLive(r){return !!(r&&(r.phase==="lobby"||r.phase==="play")&&Date.now()-(r.at||0)<6*36e5);}
 /* In der Liste nur Räume mit Leuten: wartend mit mindestens einer aktiven Person, laufend mit Bewegung in den letzten 30 Min. */
 function roomShown(r){if(!roomLive(r))return false;if(r.phase==="lobby")return roomCount(r)>0;return Date.now()-(r.at||0)<30*60000;}
@@ -4882,7 +4886,7 @@ function gRef(){
   const r=DB.doc("rooms/"+(ROOM||"_none"));
   return {onSnapshot:(a,b)=>r.onSnapshot(a,b),
     update:d=>r.update(Object.assign({},d,{at:Date.now()})),
-    set:d=>{const keep={code:ROOM,name:(G&&G.name)||L.newRoomName||ROOM_NAMES[0],open:G?G.open!==false:true};if(G&&G.createdAt)keep.createdAt=G.createdAt;if(G&&G.startedAt)keep.startedAt=G.startedAt;if(d.phase==="play"&&!keep.startedAt)keep.startedAt=Date.now();return r.set(Object.assign(keep,d,{at:Date.now()}));}};
+    set:d=>{const keep={code:ROOM,name:(G&&G.name)||L.newRoomName||roomNames()[0],open:G?G.open!==false:true};if(G&&G.createdAt)keep.createdAt=G.createdAt;if(G&&G.startedAt)keep.startedAt=G.startedAt;if(d.phase==="play"&&!keep.startedAt)keep.startedAt=Date.now();return r.set(Object.assign(keep,d,{at:Date.now()}));}};
 }
 function subRoom(){
   if(roomUnsub){try{roomUnsub();}catch(e){}roomUnsub=null;}
@@ -7094,7 +7098,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798452115";
+const BUILD_ID="1798452545";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){
