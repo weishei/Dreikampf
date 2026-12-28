@@ -141,6 +141,17 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
+## Gemini-Feinschliff (Paket an Basti am 28.12.2026, noch nichts eingebaut)
+- Basti will das Design des ganzen Spiels von Gemini überarbeiten lassen. Schwerpunkte (seine Wahl): Gesamtlook, Start & Lobby,
+  Ergebnisse & Profil. Er nutzt Gemini am iPhone (nur Datei-Upload, kein GitHub-Import).
+- Paket (außerhalb des Projekts erzeugt, nicht im Repo): PDF mit 13 Bildschirmen (393×852, erfundene Namen, Saison-Effekte aus,
+  Testdaten mit Pseudonymen) und Textdatei mit beiden CSS-Blöcken plus HTML-Gerüst dieser Bildschirme (SVG gekürzt).
+- Auftrag an Gemini: genau EIN CSS-Block zum Anhängen nach der Design-Schicht, nur überschreiben, Regelwerk der Design-Schicht einhalten,
+  Avatare (svg), Minispiel-Felder (canvas) und Saison-Looks (`body.xmas`, `body.ny`) nicht anfassen.
+- Rückläufer: als eigene Schicht `/* ===== Gemini-Feinschliff … */` nach der Design-Schicht in einer Kopie einbauen, messen wie am 26.12.
+  (abgeschnittener Text, Tippflächen, Kontrast, 375×667 und 393×852, seitliches Scrollen), auch Weihnachts- und Neujahrs-Look prüfen,
+  vorher/nachher zeigen, erst nach Bastis „Freigabe“ veröffentlichen.
+
 ## Neujahrsspecial und Jahresrückblick 2026 (eingebaut 27.12.2026, Basti: „Freigabe“)
 - Zeitraum `nyOn()`: 27.12.2026 bis 20.1.2027. Thema-Schlüssel `neujahr`, Kategorie `rb26`. Name „Neujahr 2027“ (Symbol 🎆), ab 21.1.2027
   „Jahresrückblick 2026“ (🗓️) ohne Spaßrunden. Der Name wird beim Laden berechnet. Im Themen-Rad bis 20.1. an Platz 2 (vor Weihnachten), danach am Ende.
