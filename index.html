@@ -6044,7 +6044,7 @@ function xmasIntro(force){
   setTimeout(()=>{if(!gone&&v.readyState<2)close();},7000);
 }
 
-const FBCFG={"apiKey": "AIzaSyDIfUg-nA3cpvNb7M0wQDweZOyP8c4oU7o", "authDomain": "dreikampf.firebaseapp.com", "projectId": "dreikampf", "storageBucket": "dreikampf.firebasestorage.app", "messagingSenderId": "935345118817", "appId": "1:935345118817:web:f47952457635a074bb1420"},FOUNDER_KEY="phx-7Qm2vK9x";
+const FBCFG={"apiKey": "AIzaSyDIfUg-nA3cpvNb7M0wQDweZOyP8c4oU7o", "authDomain": "dreikampf.firebaseapp.com", "projectId": "dreikampf", "storageBucket": "dreikampf.firebasestorage.app", "messagingSenderId": "935345118817", "appId": "1:935345118817:web:f47952457635a074bb1420"};
 /* Firebase lädt nachrangig (defer): erst warten, bis die drei Dateien da sind */
 function fbReady(){return window.firebase?Promise.resolve():new Promise(res=>{if(document.readyState!=="loading"){setTimeout(res,0);return;}document.addEventListener("DOMContentLoaded",()=>res(),{once:true});});}
 async function fbInit(){
@@ -6078,12 +6078,11 @@ async function fbInit(){
   return [D,{id:async()=>gid}];
 }
 function founderWatch(){
-  DB.doc("config/founder").onSnapshot(s=>{const f=s.exists?s.data().u:null;if(f!==FOUNDER){FOUNDER=f;progVer++;profVer++;renderAll(true);}
-    if(!s.exists&&new URLSearchParams(location.search).get("gruender")===FOUNDER_KEY)DB.doc("config/founder").set({u:ME,at:Date.now()}).catch(()=>{});},()=>{});
+  DB.doc("config/founder").onSnapshot(s=>{const f=s.exists?s.data().u:null;if(f!==FOUNDER){FOUNDER=f;progVer++;profVer++;renderAll(true);}},()=>{});
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798450845";
+const BUILD_ID="1798451103";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){
