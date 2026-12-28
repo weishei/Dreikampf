@@ -29,7 +29,8 @@ h1{font:800 26px/1.1 Unbounded,Figtree,sans-serif;margin:4px 0 2px}
 .bots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:14px}.bots span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}.bots .me{background:var(--gold);color:#0d1636;font-weight:800}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.btns button{flex:1 1 140px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#22307a;color:var(--fg);font:700 15px Figtree,sans-serif}
 .btns button.pri{background:var(--gold);color:#0d1636;border:0}
-#line{width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:0;padding:0 10px;background:#0d1636;color:#fff;font:600 13px Figtree,sans-serif}
+#line{margin-top:8px;border-radius:10px;padding:10px 12px;background:#0d1636;color:#fff;font:600 14px/1.4 Figtree,sans-serif;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+#cp{width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:#22307a;color:var(--fg);font:700 15px Figtree,sans-serif}
 .box{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15px}.box h3{margin:0 0 4px;font-size:16px}.box ul{margin:4px 0;padding-left:20px}.box li{margin:3px 0}
 #fps{position:absolute;right:8px;bottom:6px;font:600 12px monospace;color:#9fe}
 [hidden]{display:none!important}
@@ -52,13 +53,14 @@ h1{font:800 26px/1.1 Unbounded,Figtree,sans-serif;margin:4px 0 2px}
   <table id="tab"></table>
   <div class="bots" id="bots"></div>
   <div class="btns"><button class="pri" id="again" type="button">Nochmal, gleiche Raketen</button><button id="fresh" type="button">Neue Raketen</button></div>
-  <input id="line" readonly aria-label="Ergebnis zum Kopieren">
+  <div id="line" aria-label="Ergebnis zum Kopieren"></div>
+  <button id="cp" type="button">Ergebnis kopieren</button>
 </section>
 <div class="box"><h3>Bitte ausprobieren und kurz zurückmelden</h3><ul>
 <li>Ohne Erklärung verstanden?</li>
 <li>Zu leicht, passend oder zu schwer? Dein Ergebnis aus der Zeile unter der Tabelle hilft mir, die Computer-Gegner einzustellen.</li>
 <li>Läuft es flüssig auf deinem Handy (vor allem iPhone)?</li>
-<li>Länge (etwa 20 Sekunden) okay?</li>
+<li>Länge (etwa 15–20 Sekunden) okay?</li>
 <li>Name: Arbeitstitel „Gipfelrakete“. Passt das?</li>
 </ul><p style="margin:6px 0 0;color:var(--mu);font-size:14px">Wertung: Abstand zum höchsten Punkt in Sekunden. Bis 0,03 s gibt es 100 Punkte, bei 0,1 s etwa 72, bei 0,2 s etwa 47, ab 0,45 s nichts. Wer gar nicht tippt, bekommt 0. Alle Spieler bekommen über die Startzahl dieselben Raketen. Die Computer-Werte sind geschätzt.</p></div>
 </div>
@@ -102,7 +104,7 @@ function done(){phase="done";hud();say("");const tot=res.reduce((s,r)=>s+r.pts,0
   $("#tab").innerHTML=res.map((r,i)=>"<tr><td>Rakete "+(i+1)+"</td><td>"+(r.d===null?"verpasst":Math.abs(r.d)<=30?"genau am Gipfel":(Math.abs(r.d)/1000).toFixed(2).replace(".",",")+" s "+(r.d<0?"zu früh":"zu spät"))+"</td><td>"+r.pts+"</td></tr>").join("");
   const rows=[["Computer leicht",BOT[0]],["mittel",BOT[1]],["Profi",BOT[2]],["Du",tot]].sort((a,b)=>a[1]-b[1]);
   $("#bots").innerHTML=rows.map(r=>'<span class="'+(r[0]==="Du"?"me":"")+'">'+r[0]+" "+r[1]+"</span>").join("");
-  $("#line").value="Gipfelrakete "+seed+": "+tot+" Punkte ("+res.map(r=>r.d===null?"verpasst":(r.d>0?"+":"")+(r.d/1000).toFixed(2)).join(" / ")+")";
+  $("#line").textContent="Gipfelrakete "+seed+": "+tot+" Punkte ("+res.map(r=>r.d===null?"verpasst":(r.d>0?"+":r.d<0?"−":"±")+(Math.abs(r.d)/1000).toFixed(2).replace(".",",")).join(" / ")+")";
   $("#res").hidden=false;$("#go").hidden=false;$("#go").textContent="Nochmal";}
 /* ---------- Tippen ---------- */
 field.addEventListener("pointerdown",e=>{
@@ -114,6 +116,8 @@ field.addEventListener("pointerdown",e=>{
 $("#go").addEventListener("click",()=>start(false));
 $("#again").addEventListener("click",()=>start(false));
 $("#fresh").addEventListener("click",()=>start(true));
+$("#cp").addEventListener("click",e=>{const b=e.currentTarget,t=$("#line").textContent,sel=()=>{const r=document.createRange();r.selectNodeContents($("#line"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Markiert – jetzt kopieren";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{b.textContent="Kopiert ✓";setTimeout(()=>b.textContent="Ergebnis kopieren",1800);}).catch(sel);else sel();});
 $("#snd").addEventListener("click",e=>{sound=!sound;e.currentTarget.textContent="Ton: "+(sound?"an":"aus");});
 /* ---------- Zeichnen ---------- */
 function bg(){
