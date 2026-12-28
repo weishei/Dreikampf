@@ -141,10 +141,12 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
-## Gemini-Feinschliff (Paket an Basti am 28.12.2026, noch nichts eingebaut)
+## Gemini-Feinschliff (eingebaut 28.12.2026, Basti: „Freigabe“)
 - **Stand 28.12.2026:** Geminis CSS (2 Teile) kam zurück, Basti: „Ja“ zum Korrigieren. Korrigierte Fassung: `docs/gemini-feinschliff.css`
-  (Spielerleiste, Zeitstrahl, Zuordnen, Tasten, Brezn-Jagd, Figur-Entwicklung so niedrig wie vorher). Noch **nicht** im Spiel, wartet auf Bastis
-  „Freigabe“ nach der Vorschau. Einbau: Inhalt ans Ende des Haupt-`<style>` nach der Design-Schicht, dann neue Version.
+  (Spielerleiste, Zeitstrahl, Zuordnen, Tasten, Brezn-Jagd, Figur-Entwicklung so niedrig wie vorher). **Im Spiel** als Block
+  `/* ===== Gemini-Feinschliff … */` am Ende des Haupt-`<style>`, nach der Design-Schicht. Zurücknehmen: diesen Block löschen, neue Version.
+  Gemessen (214 Bildschirme): Schrift < 12 px 60 → 0, abgeschnitten 2 → 0, Kontrast 161 → 132, kleine Tippflächen 329 → 298; auf 375×667 sind
+  Startseite, Lobby, Endstand, Solo 23–43 px länger, Garderobe 67. Auf echtem iPhone ungeprüft.
 - Weihnachtsvideo (`xmasIntro`) startet nicht, solange `nyOn()`; im Menü dann nur noch für den Gründer. Gründer-Eintrag per Link entfernt (28.12.2026).
 - Basti will das Design des ganzen Spiels von Gemini überarbeiten lassen. Schwerpunkte (seine Wahl): Gesamtlook, Start & Lobby,
   Ergebnisse & Profil. Er nutzt Gemini am iPhone (nur Datei-Upload, kein GitHub-Import).
