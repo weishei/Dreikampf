@@ -1904,6 +1904,10 @@ button.row.brow:nth-child(3) .rank{color:#e09f6d}
 .d4 .top,.d4 .scores{padding-bottom:0}
 #main[style*="zoom"] .rpt,#main[style*="zoom"] .linkbtn,#main[style*="zoom"] .jk{min-height:46px}
 #main[style*="zoom"] .opts:not(.bl) .opt,#main[style*="zoom"] .opts .opt{min-height:46px}
+.mhows{display:flex;gap:8px;flex-shrink:0}
+/* PIN-Seite: „PIN festlegen“ steht oben und ist die Hauptsache (nur auf Startseite und Lobby unten) */
+#main:has(> .card [data-act="devcopy"]) > .card:has(#pinset){order:0;background:linear-gradient(180deg,var(--sheen) 0%,rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--hair)}
+#app #main:has(> .card [data-act="devcopy"]) > .card:has(#pinset) .btn[data-act="pinsave"]{background:linear-gradient(180deg,#ffda6d 0%,#ffb72b 100%);color:var(--ink);border:0}
 /* Neujahrs-Karte auf der Startseite */
 #main .nycard{border-color:rgba(240,201,90,.6);background:linear-gradient(90deg,rgba(240,201,90,.2),rgba(111,134,224,.12)),var(--panel)}
 </style>
@@ -5140,17 +5144,21 @@ function vLoad(){
   else{const pr=progOf(k.u);o+='<div class="row" style="margin:8px 0">'+avHtml(k.u,48)+'<span class="who">'+h(k.n||"Profil")+'<br><span class="muted" style="font-weight:600;font-size:13px">Level '+pr.lvl+'</span></span></div><p>Dieses Profil auf dieses Handy holen? Name, Level und Freischaltungen kommen mit.</p><button class="btn" data-act="loadyes">Ja, Profil holen</button><button class="btn alt" data-act="devload">Anderen Code eingeben</button>';}
   return o+'</div><button class="btn alt" data-act="boardclose">Zurück</button>';
 }
-function howtoVideo(){
+function howtoVideo(src,ton){
   if(document.getElementById("xintro"))return;
   const o=document.createElement("div");o.id="xintro";
-  o.innerHTML='<video playsinline webkit-playsinline muted autoplay preload="auto" src="profil-mitnehmen.mp4"></video><div class="xi-b"><button type="button" class="xi-snd">↺ Nochmal</button><button type="button" class="xi-skip">Schließen ✕</button></div>';
-  const v=o.querySelector("video");let gone=false;o.style.background=v.style.background="#17133a";
+  o.innerHTML='<video playsinline webkit-playsinline preload="auto" src="'+(src||"profil-mitnehmen.mp4")+'"></video><div class="xi-b">'+(ton?'<button type="button" class="xi-snd"></button>':'')+'<button type="button" class="xi-re" aria-label="Nochmal von vorn">'+(ton?'↺':'↺ Nochmal')+'</button><button type="button" class="xi-skip">Schließen ✕</button></div>';
+  const v=o.querySelector("video"),sb=o.querySelector(".xi-snd");let gone=false;o.style.background=v.style.background="#17133a";
   const close=()=>{if(gone)return;gone=true;try{v.pause();}catch(e){}o.remove();};
-  v.addEventListener("error",close);
+  const lab=()=>{if(sb)sb.textContent=v.muted?"🔊 Ton an":"🔇 Ton aus";};
+  /* Startet durch das Antippen gleich mit Ton. Lässt das Handy das nicht zu, läuft es stumm. */
+  const play=()=>{try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{if(!gone&&!v.muted){v.muted=true;lab();play();}});}catch(e){close();}};
+  v.muted=!ton||!soundOn;lab();
+  v.addEventListener("error",()=>{close();if(ton)showToast("Das Video lädt gerade nicht. Bitte später nochmal versuchen.");});
   o.querySelector(".xi-skip").addEventListener("click",close);
-  o.querySelector(".xi-snd").addEventListener("click",()=>{try{v.currentTime=0;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}});
-  document.body.appendChild(o);
-  try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){close();}
+  o.querySelector(".xi-re").addEventListener("click",()=>{try{v.currentTime=0;}catch(e){}play();});
+  if(sb)sb.addEventListener("click",()=>{v.muted=!v.muted;lab();if(!v.ended)play();});
+  document.body.appendChild(o);play();
 }
 function waitNote(t){return '<p class="center muted wait">'+t+'</p>';}
 function hostBtn(label,act){return amHost()?'<button class="btn stick" data-act="'+act+'">'+label+'</button>':waitNote('Warten auf '+hostName()+' …');}
@@ -5493,7 +5501,7 @@ function vMenu(){
   if(ROOM&&!SOLO&&G&&(G.phase==="lobby"||G.phase==="play")){const c=L.confirm==="roomleave",nx=c?nextHost():null;b+=B("roomleave",c&&nx?'Leitung an '+nm(nx)+' geben und gehen? Nochmal tippen':'🏠 Raum verlassen'+((G.phase==="play"&&inGame()&&!atEnd())?' (Spiel läuft ohne dich weiter)':''));}
   b+='<div class="mduo">'+B("board","🏆 Siegerboard")+B("avatar","🎨 Avatar")+'</div>';
   b+='<div class="mduo">'+B("guide","📖 Anleitung")+B("custom","✍️ Eigene Frage")+'</div>';
-  if(canSwitch())b+='<div class="msec mhead"><span>Mein Profil</span><button class="mhow" data-act="howto">▶️ So geht’s</button></div><div class="mtri">'+B("pinview","🔐 PIN")+B("devcopy","📲 Code")+B("devmail","✉️ Mail")+B("devload","📥 Laden")+'</div>';
+  if(canSwitch())b+='<div class="msec mhead"><span>Mein Profil</span><span class="mhows"><button class="mhow" data-act="howto">▶️ So geht’s</button><button class="mhow" data-act="howtory">▶️ Zur Rallye</button></span></div><div class="mtri">'+B("pinview","🔐 PIN")+B("devcopy","📲 Code")+B("devmail","✉️ Mail")+B("devload","📥 Laden")+'</div>';
   if(xmasOn()&&!nyOn())b+=B("xspot","🎬 Weihnachtsspot ansehen");
   if(ME===FOUNDER){const n=REPS.length;b+='<div class="msec">Nur für dich</div><div class="mduo">'+B("reports","🚩 Meldungen"+(n?' ('+n+')':''))+B("merge","🔗 Profile")+'</div>'+B("stats","📊 Statistik")+(xmasOn()&&!nyOn()?'':B("xspot","🎬 Weihnachtsspot"));}
   return '<div class="overlay"><div class="card"><h3 class="rtitle" style="font-size:26px">Menü</h3>'+(G&&G.host?'<p class="muted">Spielleitung: '+hostName()+'</p>':'')+''+b+'</div></div>';
@@ -5700,6 +5708,7 @@ case "roomswitch":if(d.r){const c=String(d.r);logEv("raum_gewechselt");leaveRoom
     case "waitjoin":if(G&&G.phase==="play"&&!inGame()){const n=saveName();if(n){logEv("angemeldet_naechstes_spiel",{via:L.roomVia||"unbekannt"});}if(n)meWrite(()=>myRef().set({name:n,g:"",wait:G.v,waitRoom:ROOM||"",t:Date.now(),seen:Date.now(),ans:{}}));}break;
     case "devmail":if(ME){const url=location.origin+location.pathname,sub="Mein Dreikampf-Profil-Code",body="Mein Profil-Code für Dreikampf:\n\n"+ME+"\n\nSo holst du dein Profil auf ein anderes Handy:\n1. Dreikampf öffnen: "+url+"\n2. Menü → „📥 Laden“\n3. Diesen Code einfügen\n\nWichtig: Code nicht weitergeben. Wer ihn hat, kann dein Profil übernehmen.";logEv("code_mail");location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}break;
     case "howto":L.menu=false;renderAll();logEv("video_profil");howtoVideo();break;
+    case "howtory":L.menu=false;renderAll();logEv("video_rallye");howtoVideo("profil-rallye.mp4",true);break;
     case "loadgo":{const c=((document.getElementById("loadin")||{}).value||"").trim();L.loadOk=null;
       if(!/^[A-Za-z0-9_-]{10,40}$/.test(c))L.loadErr="Das ist kein gültiger Code. Er besteht aus Buchstaben und Zahlen, ohne Leerzeichen.";
       else if(c===ME)L.loadErr="Das ist schon dein Profil auf diesem Handy.";
@@ -7112,7 +7121,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798534025";
+const BUILD_ID="1798536590";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){

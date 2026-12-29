@@ -220,6 +220,15 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   393×852: Feld 296–780 px. Neujahrs-Test wiederholt, unverändert. Keine Fehler. Datei +13 KB (gzip +5 KB), Ladezeit nicht neu gemessen.
 - Offen: Test mit Freunden auf echten Handys (Schwierigkeit, Verständnis, iPhone-Ton), Computer-Gegner nachstellen.
 
+## Erklärvideo „Profil zwischen den Spielen“ (eingebaut 29.12.2026, Basti: „Freigabe für den Einbau und beide Apps“)
+- `profil-rallye.mp4` (720×1280, 61 s, mit Ton: eigene Musik und Tipp-Töne, keine Stimme, Basti will keine). Liegt nur hier, die Rallye lädt dieselbe
+  Datei über `/Dreikampf/profil-rallye.mp4`. Nicht umbenennen oder löschen, ohne die Rallye anzupassen (dort `film`).
+- Öffnen: Menü → „Mein Profil“ → „▶️ Zur Rallye“ (`howtory`, Ereignis `video_rallye`). `howtoVideo(datei, ton)`: startet mit Ton, wenn Sound im Spiel an ist;
+  lässt das Handy das nicht zu, stumm mit „🔊 Ton an“. Das alte Video bleibt „▶️ So geht’s“.
+- Ändern sich PIN-Seite, Menü oder die Anmeldung in der Rallye sichtbar, passt das Video nicht mehr. Bilder: erfundenes Profil „Alex“, PIN 1234.
+- PIN-Seite repariert: „PIN festlegen“ war seit dem Gemini-Feinschliff unter „Zurück“ gerutscht und grau.
+- Geprüft auf 393×852 und 375×667 mit nachgebauter Datenbank. Auf echtem iPhone ungeprüft (vor allem Ton beim Start).
+
 ## Rallye-Belohnungen im Quiz (eingebaut 29.12.2026, Basti: „Freigabe“)
 - Rallye-Belohnungen kommen aus `/Rallye/belohnung.js` (Block `RY`). Werden Freischalt-Regeln (`UNLOCKS`, `LEVEL_ITEMS`, `BADGE_ITEMS`, `FIG_LOCK`,
   `buildProg`) geändert oder neue Gegenstände ergänzt, muss die Rallye nachziehen: dort `tools/dreikampf-regeln.mjs` ausführen und neue Gegenstände
