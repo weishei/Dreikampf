@@ -220,6 +220,15 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
   393×852: Feld 296–780 px. Neujahrs-Test wiederholt, unverändert. Keine Fehler. Datei +13 KB (gzip +5 KB), Ladezeit nicht neu gemessen.
 - Offen: Test mit Freunden auf echten Handys (Schwierigkeit, Verständnis, iPhone-Ton), Computer-Gegner nachstellen.
 
+## Rallye-Belohnungen im Quiz (eingebaut 29.12.2026, Basti: „Freigabe“)
+- Rallye-Belohnungen kommen aus `/Rallye/belohnung.js` (Block `RY`). Werden Freischalt-Regeln (`UNLOCKS`, `LEVEL_ITEMS`, `BADGE_ITEMS`, `FIG_LOCK`,
+  `buildProg`) geändert oder neue Gegenstände ergänzt, muss die Rallye nachziehen: dort `tools/dreikampf-regeln.mjs` ausführen und neue Gegenstände
+  in `DK` eintragen.
+- 13 Belohnungen, nur Aussehen. Zahlen aus der Realtime Database `rallye/board` (nur lesen). Fehlt die Datei oder die Verbindung, läuft das Quiz wie bisher.
+  Die Datei wird vor dem Hauptskript geladen: Antwortet sie langsam, startet das Quiz später.
+- Geprüft (Kopie, 18 Testprofile): Level, XP, Siege, Abzeichen, Liga gleich; `UNLOCKS` 97 → 110, `ITEMS` 166 → 179; ohne Datei und bei
+  Zugriffsfehler (401) keine Fehler. Echte Datenbank vom Quiz aus noch ungeprüft.
+
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
   Neue Bereiche in der Datenbank brauchen ab dann eine eigene Regel, sonst wird das Schreiben abgelehnt.

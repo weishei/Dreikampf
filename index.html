@@ -1910,6 +1910,7 @@ button.row.brow:nth-child(3) .rank{color:#e09f6d}
 
 <div id="app"><div id="top"></div><div id="main"></div><div id="status"></div></div>
 
+<script src="/Rallye/belohnung.js"></script>
 <script>
 (function(){
 "use strict";
@@ -3078,6 +3079,13 @@ return {F:F,hand:hand,pet:pet,ITEMS:{gklee:{s:"hand",n:"Glücksklee"},kaefer:{s:
 {const _d=handSvg,_p=petSvg;handSvg=(i,x,y)=>NYAV.hand(i,x,y)||_d(i,x,y);petSvg=i=>NYAV.pet(i)||_p(i);}
 Object.assign(ITEMS,NYAV.ITEMS);Object.assign(FIGS,NYAV.F);FIG_IDS.push("feger","rakete","klee");
 const NY_FREE={gklee:1,kaefer:1};Object.keys(NY_FREE).forEach(i=>{UNLOCKS[i]=["für alle (Neujahr 2027)",()=>true];});
+/* ========== Rallye-Belohnungen: Zeichnungen, Bedingungen und Rechnung stehen in /Rallye/belohnung.js. Fehlt die Datei, läuft das Quiz unverändert ========== */
+const RY=window.RALLYE||null;
+if(RY){const _h=hatSvg,_g=glSvg,_d=handSvg,_n=neckSvg,_f=fxSvg,_r=frameSvg,_c=cheerFx;
+ hatSvg=(i,x,y)=>RY.Z.hut(i,x,y)||_h(i,x,y);glSvg=(i,a,b,y)=>RY.Z.brille(i,a,b,y)||_g(i,a,b,y);handSvg=(i,x,y)=>RY.Z.hand(i,x,y)||_d(i,x,y);
+ neckSvg=(i,x,y)=>RY.Z.hals(i,x,y)||_n(i,x,y);fxSvg=(i,f,x,y)=>RY.Z.fx(i,f)||_f(i,f,x,y);frameSvg=(i,q)=>RY.Z.rahmen(i,q)||_r(i,q);
+ cheerFx=id=>{const c=id||profOf(ME).eq.cheer;if(RY.JUBEL[c])fxParticles(RY.JUBEL[c]);else _c(id);};
+ Object.assign(BGX,RY.BG);Object.assign(ITEMS,RY.ITEMS);Object.keys(RY.ITEMS).forEach(i=>{UNLOCKS[i]=[RY.text(i),a=>RY.frei(i,a.u,ME)];});}
 /* Weihnachtsspiele: nur Spiele im Thema Weihnachten mit Datum 1.12.–6.1., Solo zählt halb */
 function xmG(a){return (a.xmG||0)+Math.floor((a.xmS||0)/2);}
 function xmW(a){return (a.xmW||0)+Math.floor((a.xmWS||0)/2);}
@@ -3200,7 +3208,7 @@ function buildProg(results,skipV){
   });
   return M;
 }
-function emptyProg(u){return {u:u,name:"",xp:0,lvl:1,games:0,wins:0,badges:{},unlocked:Object.assign({},NY_FREE),nemesis:null,last:null};}
+function emptyProg(u){return {u:u,name:"",xp:0,lvl:1,games:0,wins:0,badges:{},unlocked:Object.assign({},NY_FREE,RY?RY.offen(u,ME):{}),nemesis:null,last:null};}
 function levelTitle(l){return LEVELS[Math.max(0,Math.min(LEVELS.length-1,l-1))][1];}
 function levelSpan(xp){const l=levelOf(xp);const cur=LEVELS[l-1][0],nxt=l<LEVELS.length?LEVELS[l][0]:null;return {l:l,cur:cur,nxt:nxt,pct:nxt?Math.round((xp-cur)/(nxt-cur)*100):100};}
 
@@ -6029,7 +6037,7 @@ function edIcon(cat,o){
   if(cat==="fig")return sp(avatarSVG({fig:o.v,col:L.ed.col,lvl:pr.lvl,eq:{}}));
   if(cat==="col")return '<span class="wic" style="background:'+o.v+'"></span>';
   if(cat==="title")return '<span class="wic emo">🏷️</span>';
-  if(cat==="cheer")return '<span class="wic emo">'+(CHEER_ICON[o.v]||"🚫")+'</span>';
+  if(cat==="cheer")return '<span class="wic emo">'+(CHEER_ICON[o.v]||(RY&&RY.ICON[o.v])||"🚫")+'</span>';
   const eq=edEq();if(o.v==="none")delete eq[cat];else eq[cat]=o.v;
   return sp(avatarSVG({fig:L.ed.fig,col:L.ed.col,lvl:pr.lvl,eq:eq,bg:cat==="bg"}),cat==="bg");
 }
@@ -7104,7 +7112,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798491476";
+const BUILD_ID="1798534025";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){
@@ -7125,6 +7133,7 @@ setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if
   DB.collection("results").onSnapshot(s=>{const r=s.docs.filter(d=>d.exists).map(d=>d.data()),sig=JSON.stringify(r);if(sig===resSig)return;resSig=sig;RAW.res=r;applyAlias();},()=>{});
   DB.collection("pins").onSnapshot(s=>{const m={};s.docs.forEach(d=>{if(d.exists&&d.data()&&d.data().h)m[d.id]=d.data();});PINS=m;renderAll();},()=>{});
   DB.collection("alias").onSnapshot(s=>{const m={};s.docs.forEach(d=>{if(d.exists&&d.data()&&typeof d.data().to==="string"&&d.data().to)m[d.id]=d.data().to;});const nm2=normAlias(m);if(ME===FOUNDER)nm2.fix.forEach(f=>{meWrite(()=>DB.doc("alias/"+f[0]).set({to:"",at:Date.now()}));meWrite(()=>DB.doc("alias/"+f[1]).set({to:f[2],at:Date.now(),fixed:1}));});if(JSON.stringify(nm2.m)===JSON.stringify(ALIAS))return;ALIAS=nm2.m;applyAlias();},()=>{});
+  if(RY)setTimeout(()=>RY.start({token:()=>firebase.auth().currentUser.getIdToken(),ich:()=>ME,alias:()=>ALIAS,neu:()=>applyAlias()}),3000);
   DB.collection("profiles").onSnapshot(s=>{const m={};s.docs.forEach(d=>{if(d.exists)m[d.id]=cln(d.data());});const sig=JSON.stringify(m);if(sig===profSig)return;profSig=sig;PROFS=m;profVer++;renderAll();},()=>{});
   DB.collection("solo").onSnapshot(s=>{RAW.solo=s.docs.filter(d=>d.exists).map(d=>d.data());applyAlias();},()=>{});
   DB.collection("daily").onSnapshot(s=>{RAW.daily=s.docs.filter(d=>d.exists).map(d=>d.data());applyAlias();},()=>{});
