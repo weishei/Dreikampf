@@ -238,6 +238,25 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Geprüft (Kopie, 18 Testprofile): Level, XP, Siege, Abzeichen, Liga gleich; `UNLOCKS` 97 → 110, `ITEMS` 166 → 179; ohne Datei und bei
   Zugriffsfehler (401) keine Fehler. Echte Datenbank vom Quiz aus noch ungeprüft.
 
+## Offen für den 4.1.2027
+**Erklärvideo `profil-rallye.mp4` prüfen, aktualisieren und austauschen** (Auftrag von Basti, eingetragen 31.12.2026). Nicht vor dem 4.1.2027 anfangen.
+1. `git pull`, diese Datei lesen. Aktuelle Rallye holen (`github.com/weishei/Rallye`): dort nur lesen, nichts ändern.
+2. Basti fragen, ob die Rallye an diesem Tag schon fertig geändert ist (die Startseite ändert sich wohl noch einmal). Erst danach anfangen.
+3. Grundlage ist Bastis angehängte Datei (2.893.933 Bytes, 61,2 s, 720×1280, 30 Bilder/s), **nicht** das Video im Projekt (2.528.438 Bytes):
+   Nur in der angehängten Datei ist die neue Anmeldung schon drin. Stimmt die Größe nicht: stopp und Basti Bescheid sagen.
+   Die Datei liegt nicht im Projekt und kam am 31.12.2026 nicht in der Sitzung an: Basti muss sie am 4.1. neu anhängen.
+4. Das ganze Video Bild für Bild mit aktueller Rallye und aktuellem Dreikampf vergleichen, Basti alles nennen, was nicht mehr stimmt.
+   Schon bekannt: Startseite der Rallye veraltet („Losfahren“, „Umziehen“), Sekunde 0 bis 3,4 und 41,4 bis 44,7.
+5. Nur die veralteten Stellen ersetzen. Neue Bilder aus dem echten Spiel (393×852), erfundenes Profil „Alex“, Faultier im Marienkäfer.
+   Nie echte Namen oder PINs zeigen. Beide Stellen sind stehende Bilder: erste x 380 bis 671, y 355 bis 984; zweite x 151 bis 567, y 309 bis 1213.
+   Runde Ecken und Überblendungen beibehalten.
+6. Länge, Ton, Musik und Texte sonst unverändert lassen.
+7. Basti das fertige Video zeigen und auf seine Freigabe warten.
+8. Erst nach der Freigabe `profil-rallye.mp4` austauschen, Name bleibt gleich (die Rallye lädt es von dort). `BUILD_ID` und `version.json` hochzählen.
+9. Prüfen, dass es unter „Mein Profil“ bei „Zur Rallye“ startet, hochladen, kurz berichten.
+10. Diese Aufgabe hier als erledigt eintragen.
+Sonst nichts ändern: kein Quiz, keine Punkte, keine Liga, kein anderes Video.
+
 ## Offene Punkte
 - **Sicherheit:** Stufe A (strengere Datenbank-Regeln, 17.11.2026) im Nachbau getestet, seit 17.11.2026 in Firebase aktiv.
   Neue Bereiche in der Datenbank brauchen ab dann eine eigene Regel, sonst wird das Schreiben abgelehnt.
