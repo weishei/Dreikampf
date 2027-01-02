@@ -141,6 +141,19 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
+## Startseite, Menü und Lobby neu geordnet (2.1.2027, Basti: „Go“ zum Plan, Veröffentlichung erst nach „Freigabe“)
+- CSS-Block `/* ===== Startseite, Menü, Lobby … */` ganz am Ende des Haupt-`<style>`. Gilt nur für diese drei Bildschirme.
+- Symbole: `ICN` (gefüllte Zeichnungen, 24er-Raster, Klasse `b` = zweiter Ton), `IC(name)`, mit Kachel `ICB(name,ton)`, Zuordnung `THEME_IC`, `MODE_IC`,
+  `CHAMP_IC`. Auf den drei Bildschirmen keine Emojis, außer in Raumnamen (die vergeben die Spieler). **Neues Thema oder neuer Modus: dort eintragen.**
+  `THEME_ICON`/`MODE_ICON` (Emojis) gelten weiter im Rest des Spiels.
+- Menü-Knopf: auf Startseite und Lobby im Kopf (`headMenu`, `lobbyBar`), das CSS blendet dann `#top` aus. `menu` und `showopts` stehen in `FAST_ACTS`,
+  sonst schluckt der Doppeltipp-Schutz sie kurz nach einem Bildwechsel.
+- Startseite: offener Raum (`roomsOpen`) kommt über die Profilkarte, aber nur mit gespeichertem Namen (`nameKnown`). Neujahrsspecial steht in der Raum-Karte.
+- Menü: Siegerboard und Avatar nur, wenn man nicht auf der Startseite ist. Aufklapper `L.menuAcc` („konto“, „leitung“). Der Gründer-Eintrag „Weihnachtsspot“ ist weg,
+  der für alle (20.11. bis 26.12.) bleibt. „So geht’s“ (Video) ist etwas anderes als „Anleitung“ (Regeln), nicht zusammenlegen.
+- Lobby: feste Leiste `hostBar` nur für die Leitung, Hinweise (`#toasts`, `#upd`) rücken darüber. „Weitere Optionen“ = `L.showOpts`.
+- Die beiden Profil-Videos zeigen noch das alte Menü.
+
 ## Gemini-Feinschliff (eingebaut 28.12.2026, Basti: „Freigabe“)
 - **Stand 28.12.2026:** Geminis CSS (2 Teile) kam zurück, Basti: „Ja“ zum Korrigieren. Korrigierte Fassung: `docs/gemini-feinschliff.css`
   (Spielerleiste, Zeitstrahl, Zuordnen, Tasten, Brezn-Jagd, Figur-Entwicklung so niedrig wie vorher). **Im Spiel** als Block

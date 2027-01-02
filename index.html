@@ -1910,6 +1910,118 @@ button.row.brow:nth-child(3) .rank{color:#e09f6d}
 #app #main:has(> .card [data-act="devcopy"]) > .card:has(#pinset) .btn[data-act="pinsave"]{background:linear-gradient(180deg,#ffda6d 0%,#ffb72b 100%);color:var(--ink);border:0}
 /* Neujahrs-Karte auf der Startseite */
 #main .nycard{border-color:rgba(240,201,90,.6);background:linear-gradient(90deg,rgba(240,201,90,.2),rgba(111,134,224,.12)),var(--panel)}
+
+/* ===== Startseite, Menü, Lobby (2.1.2027, Basti: „Go“) =====
+   Gilt nur für diese drei Bildschirme. Knöpfe in drei Stufen: Gold (Hauptsache), Dunkelblau mit Kontur, gedämpft (Leitung/Gründer). */
+.ic{width:20px;height:20px;fill:currentColor;display:inline-block;vertical-align:-4px;flex:none}
+.ic .b{opacity:.58}
+.icb{position:relative;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;overflow:hidden}
+.icb::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.15}
+.icb .ic{position:relative}
+.t1{color:#ffc93c}.t2{color:#8cc8ff}.t3{color:#4fdcc8}.t4{color:#ff9d80}
+.champ .ic{width:14px;height:14px;vertical-align:-2px}.champ.c4 .ic{color:#ffc93c}
+/* Kopf: Menü sitzt mit in der Zeile, keine eigene leere Zeile mehr */
+#app:has(#main .hdmenu) #top{display:none}
+#app .hdmenu{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:var(--bg2);color:var(--fg);font-weight:800;font-size:var(--fs2);flex:none}
+#app .hdmenu .ic{color:#ffc93c}
+#main .hdr .mq-in{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;padding:16px 12px 12px 16px;gap:10px}
+#main .hdr .logo.one{font-size:clamp(23px,7.4vw,31px)}
+#main .hdr .tag.small{display:flex;align-items:center;gap:5px;margin-top:5px}
+#main .hdr .tag .ic{width:16px;height:16px;color:#ffc93c}
+.lbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-2px}
+.lbar .rback{margin:0;text-align:left;justify-content:flex-start;gap:4px;padding:0 8px 0 0;min-width:0}
+.lbar .rback .ic{color:#ffc93c}
+#app #main .lhd .mq-in{padding:14px 14px 10px;gap:3px}
+#app #main:has(.lbar) .lhd .logo.one{font-size:16px!important;letter-spacing:.06em}
+#app #main .lhd .rnm{margin:0;font-size:22px;line-height:1.2}
+.lhd .rpen .ic{width:15px;height:15px}
+/* Profilkarte kompakter */
+#app #main > .card.mycard{padding:12px 14px;gap:9px}
+.mycard .mc-row{gap:12px}
+.mycard .mc-t{gap:3px}
+.mycard .mc-name{min-height:44px;margin:-6px 0 0;padding-block:6px 0}
+.mc-note{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.mc-note .ic{width:15px;height:15px;color:#ffc93c}
+.mc-ed .ic{width:13px;height:13px;vertical-align:0}
+.mycard .mc-nx{gap:9px;padding:4px 10px;font-size:13.5px}
+.mc-nx > .ic{width:18px;height:18px;color:#ffc93c}
+.mc-nx b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mc-nx .nxr{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);padding-left:10px;border-left:1px solid rgba(255,255,255,.2);font-size:13px}
+.mc-nx .chev{margin-left:0}
+/* Räume und Neujahrsspecial in einer Karte */
+.eyebrow .ic{width:17px;height:17px;vertical-align:-3px;margin-right:5px;color:#ffc93c}
+#app #main > .card.rooms{gap:10px;padding:14px}
+.rooms .btn{margin-top:0!important}
+.rchip .ic{width:13px;height:13px;vertical-align:-2px}
+.btn .ic{vertical-align:-4px;margin-right:7px}
+#app .nyrow{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:8px 12px;text-align:left;border-radius:14px;border:1.5px solid #e9bd4b;background:linear-gradient(100deg,#0d1a52,#16297a);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.nyrow:active{filter:brightness(1.15)}
+.nyrow .mt small,.mrow .mt small{line-height:1.25}
+.nyrow .mt{flex:1;min-width:0;font-weight:800}
+.nyrow .mt small{display:block;font-weight:600;font-size:13px;color:#d5dcf7}
+.nyrow .chev{color:#e9bd4b}
+#main .card.menu .mrow{padding:10px 14px}
+/* Knöpfe zweiter Stufe */
+#app:has(.hdmenu) #main .btn.alt,#app .hbar .btn.alt,#app .overlay .btn.alt{background:var(--bg2);border:1.5px solid rgba(255,255,255,.22);color:var(--fg)}
+/* Menü */
+#app .overlay > .card{gap:10px;padding:16px 14px}
+.mttl{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mttl .rtitle{margin:0;font-size:24px}
+.mttl .muted{font-size:13px;margin:0;text-align:right}
+.mlist{display:flex;flex-direction:column;gap:7px}
+#app .mi{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;box-sizing:border-box;padding:6px 12px 6px 8px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:var(--bg2);color:var(--fg);font-family:var(--body);font-weight:700;font-size:15px;line-height:1.25;text-align:left}
+.mi:active{background:rgba(255,255,255,.1)}
+.mi .mt{flex:1;min-width:0;font-weight:700;font-size:15px}
+.mi .mt small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:1px}
+.mi .chev{flex:none}
+.mi .chev.up,.mrow2 .chev.up{transform:rotate(90deg)}
+#app .mi.warn{border-color:var(--bad)}
+.msub{display:flex;flex-direction:column;gap:7px;padding-left:12px;border-left:2px solid rgba(255,255,255,.16)}
+#app .mi.adm{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.1);color:var(--muted)}
+.mi.adm .icb{color:var(--muted)}
+.mbad{min-width:24px;height:24px;box-sizing:border-box;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:#ffc93c;color:#1a1442;font-size:13px;font-weight:800;flex:none}
+.mtg .ic{color:#ffc93c;margin-right:6px}
+/* Lobby */
+#app #main .lst{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:10px 14px;border-radius:14px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.1);font-weight:700;font-size:15px;text-align:center}
+.lst i{width:10px;height:10px;border-radius:50%;background:var(--good);flex:none;animation:lstp 1.6s ease-in-out infinite}
+@keyframes lstp{50%{opacity:.35;transform:scale(.75)}}
+.slot{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.32);color:var(--muted);font-size:var(--fs2);line-height:1.35}
+.lsum{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-weight:800;font-size:15px}
+.lsum .ic{color:#ffc93c}
+.lsum span + span::before{content:"·";margin-right:8px;color:var(--muted)}
+.flow i .ic{width:19px;height:19px}
+.flow i{background:var(--bg2)}
+.flow span{white-space:nowrap;color:var(--fg);font-size:var(--fs1)}
+#app .hitem{position:relative;isolation:isolate}
+.hitem::before{content:"";position:absolute;inset:3px 4px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:var(--bg2);z-index:-1}
+.hitem .emo .ic{width:24px;height:24px;vertical-align:middle}
+.mtile .emo .ic{width:22px;height:22px;vertical-align:middle}
+#app .mrow2.opt2{min-height:54px;padding:8px 12px 8px 9px;gap:11px;background:var(--bg2);border:1.5px solid rgba(255,255,255,.16)}
+.opt2 .mt{flex:1;min-width:0;font-weight:800;font-size:15px}
+.opt2 .mt small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+#app .opt2 .icb{flex:none;width:34px}
+.optbox{display:flex;flex-direction:column;gap:10px}
+#main:has(.lbar) .rows .row{padding:6px 10px 6px 14px;gap:10px}
+#main:has(.lbar) .rows .row .av{width:40px!important;height:40px!important}
+#main:has(.lbar) .rows .row .who{font-size:var(--fs3);line-height:1.3}
+#main:has(.lbar) .rows .row .who small{font-size:var(--fs1)}
+#main:has(.lbar) .rows .row .pts{font-family:var(--body);font-weight:800;font-size:13px}
+#main .teamcard{margin:0}
+/* Feste Leiste unten für die Leitung */
+.hbar{position:fixed;left:0;right:0;bottom:0;z-index:15;border-top:1px solid rgba(255,255,255,.16);background:rgba(13,12,38,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(16px,env(safe-area-inset-left,0px))}
+.hbar > div{display:flex;gap:9px;max-width:448px;margin:0 auto}
+#app .hbar .btn{min-height:54px;margin:0;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.15;font-size:15px;width:auto}
+#app .hbar .btn .ic{margin:0}
+#app .hbar .btn.main{flex:1.35 1 0;min-width:0}
+#app .hbar .btn.side{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;font-size:14px}
+#app .hbar .btn.side small{font:700 12px/1.2 var(--body);color:var(--muted)}
+#app .hbar .btn.mini{flex:0 0 92px;flex-direction:column;gap:2px;font:800 12px/1.2 var(--body)}
+#app .hbar .btn.mini .ic{color:#ffc93c}
+#app .hbar .btn:disabled{opacity:1;color:#9aa3cf!important;border-style:dashed!important;filter:none}
+#app:has(.hbar){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important}
+body:has(.hbar) #toasts,body:has(.hbar) #upd{bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
+@media (max-width:380px){#app .hbar .btn.main{font-size:14px;padding-inline:8px}#app .hbar .btn.side{font-size:13px;padding-inline:6px}#app #main .lst{font-size:14px;padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){.lst i{animation:none}}
 </style>
 
 <div id="app"><div id="top"></div><div id="main"></div><div id="status"></div></div>
@@ -3472,25 +3584,26 @@ function offModes(){
 const MIN3={lun:1,maj:1,kz:1,lach:1},SOLO_NO={bluff:1,know:1,maj:1,lun:1,kz:1,lach:1};
 const MODE_ICON={size:"📏",est:"🔢",time:"⏳",pct:"🎚️",match:"🔗",odd:"🙃",who:"🕵️",hl:"⚖️",bluff:"🤥",iq:"🧩",maj:"🗳️",know:"🤝",lun:"🔟",kz:"✏️",lach:"😂"};
 const MODE_SHORT={size:"Größenwahn",est:"Schätzen",time:"Zeitstrahl",pct:"Prozent",match:"Zuordnen",odd:"Außenseiter",who:"Wer bin ich?",hl:"Mehr/Weniger",bluff:"Bluff",iq:"Köpfchen",maj:"Mehrheit",know:"Kennst du …?",lun:"Kleinste Zahl",kz:"Kritzel-Raten",lach:"Lacher der Runde"};
-function flowHtml(LN,th){th=th||(typeof themeOf==="function"&&G?themeOf():"");const sp=th==="iq"||th==="baby";return '<div class="flow">'+(sp?[["❓",LN.mc+" Fragen"],[th==="iq"?"🧩":"👶",LN.m+"× Themenrunde"],["🏆","Finale"]]:[["❓",LN.mc+" Fragen"],["🎲",LN.m+"× Überraschung"],["🎯","Geschick"],["🏆","Finale"]]).map(x=>'<span><i>'+x[0]+'</i>'+x[1]+'</span>').join('')+'</div>';}
+function flowHtml(LN,th){th=th||(typeof themeOf==="function"&&G?themeOf():"");const sp=th==="iq"||th==="baby";return '<div class="flow">'+(sp?[["quest",1,LN.mc+" Fragen"],[th==="iq"?"puzzle":"baby",3,LN.m+"× Thema"],["trophy",1,"Finale"]]:[["quest",1,LN.mc+" Fragen"],["star",4,LN.m+"× Spezial"],["target",3,"Geschick"],["trophy",1,"Finale"]]).map(x=>'<span><i class="t'+x[1]+'">'+IC(x[0])+'</i>'+x[2]+'</span>').join('')+'</div>';}
 function lobbyShow(){
   const ln=lenOf(),LN=LENS[ln],host=amHost(),off=offModes(),on=POOL_MODES.length-off.length;
   const rows=[["Alle gegen alle",LN.mc+" Fragen","1"]];
   for(let k=0;k<LN.m;k++)rows.push(["Überraschungsrunde","zufällig gezogen",String(k+2)]);
   rows.push(["Geschicklichkeitsspiel","1 Spiel","🎯"],["Finale: Alles oder nichts","1 Frage",String(LN.m+2)]);
-  if(!host){const th0=themeOf();return '<div class="card"><div class="eyebrow">Einstellungen · legt '+hostName()+' fest</div><div class="sumrow"><span class="thb on">⏱ '+LN.t+'</span><span class="thb on">'+THEME_ICON[th0]+' '+h(THEMES[th0][0])+'</span>'+(teamsOn()&&lobbyPlayers().length>=4?'<span class="thb on">🔴🔵 Teams</span>':'')+'</div>'+flowHtml(LN)+'</div>';}
+  if(!host){const th0=themeOf();return '<div class="card"><div class="eyebrow">Das wird gespielt</div><div class="lsum"><span>'+LN.t+'</span><span>'+LN.d+'</span><span>'+IC(THEME_IC[th0][0])+' '+h(THEMES[th0][0])+'</span>'+(teamsOn()&&lobbyPlayers().length>=4?'<span>'+IC("team")+' Teams</span>':'')+'</div>'+flowHtml(LN)+'</div>';}
   const LK=Object.keys(LENS);
-  let o='<div class="card"><div class="eyebrow">Einstellungen · Spiellänge</div><div class="hwbox"><div class="hwsel"></div><div class="hwheel" id="lnwheel"><div class="hpad"></div>'+LK.map((l,i)=>'<div class="hitem" data-wi="'+i+'"><span class="emo">'+({kurz:"⚡",normal:"⏱️",lang:"🍿"})[l]+'</span><b>'+LENS[l].t+'</b><small>'+LENS[l].d+'</small></div>').join('')+'<div class="hpad"></div></div></div>'+flowHtml(LN);
-  o+='<button class="mrow2" data-act="showmodes"><span>🎲 <b>Überraschungsrunden</b></span><span class="muted" style="white-space:nowrap">'+on+'/'+POOL_MODES.length+'</span><span class="chev'+(L.showModes?' up':'')+'">›</span></button>'+(L.showModes?modeGrid():'');
+  let o='<div class="card"><div class="eyebrow">Einstellungen · Spiellänge</div><div class="hwbox"><div class="hwsel"></div><div class="hwheel" id="lnwheel"><div class="hpad"></div>'+LK.map((l,i)=>'<div class="hitem" data-wi="'+i+'"><span class="emo '+({kurz:"t4",normal:"t2",lang:"t1"})[l]+'">'+IC(({kurz:"bolt",normal:"clock",lang:"popcorn"})[l])+'</span><b>'+LENS[l].t+'</b><small>'+LENS[l].d+'</small></div>').join('')+'<div class="hpad"></div></div></div>'+flowHtml(LN);
   const th=themeOf();
   const TK=lobbyThemes(),cnt=t=>{if(t==="ki")return KI_MC.length;if(t==="iq")return IQ.length;if(t==="baby")return BABY.length;const c=THEMES[t][1];return c?THEME_MC.filter(x=>c.indexOf(x)>=0).length:THEME_MC.filter(x=>x!=="xmas").length;};
-  o+='<div class="eyebrow" style="margin-top:8px">Thema für Runde 1 und Finale</div>'+(host?'<div class="hwbox"><div class="hwsel"></div><div class="hwheel" id="thwheel"><div class="hpad"></div>'+TK.map((t,i)=>'<div class="hitem" data-wi="'+i+'"><span class="emo">'+(t==="ki"?"🧠":THEME_ICON[t])+'</span><b>'+(t==="ki"?"Google KI-Prüfung":h(THEMES[t][0]))+'</b><small>'+(t==="ki"?"nur solo, nur du":cnt(t)+' Fragen')+'</small></div>').join('')+'<div class="hpad"></div></div></div>'+(lobbyKI()?'<p class="muted small" style="margin:0">Nur Prüfungsfragen wie im Test „Generative AI Leader“. Starte mit „🤖 Solo spielen“.</p>':''):'<span class="thb on">'+THEME_ICON[th]+' '+h(THEMES[th][0])+'</span>');
+  o+='<div class="eyebrow" style="margin-top:8px">Thema für Runde 1 und Finale</div>'+(host?'<div class="hwbox"><div class="hwsel"></div><div class="hwheel" id="thwheel"><div class="hpad"></div>'+TK.map((t,i)=>'<div class="hitem" data-wi="'+i+'"><span class="emo t'+THEME_IC[t][1]+'">'+IC(THEME_IC[t][0])+'</span><b>'+(t==="ki"?"Google KI-Prüfung":h(THEMES[t][0]))+'</b><small>'+(t==="ki"?"nur solo, nur du":cnt(t)+' Fragen')+'</small></div>').join('')+'<div class="hpad"></div></div></div>'+(lobbyKI()?'<p class="muted small" style="margin:0">Nur Prüfungsfragen wie im Test „Generative AI Leader“. Starte mit „🤖 Solo spielen“.</p>':''):'<span class="thb on">'+THEME_ICON[th]+' '+h(THEMES[th][0])+'</span>');
   const np=lobbyPlayers().length,tOn=teamsOn();
-  return o+roomOpenRow()+'</div>';
+  /* Seltener gebraucht: Überraschungsrunden und Zuschauen, der Stand steht im Kopf */
+  o+='<button class="mrow2 opt2" data-act="showopts" aria-expanded="'+!!L.showOpts+'">'+ICB("slid",2)+'<span class="mt">Weitere Optionen<small>'+on+' von '+POOL_MODES.length+' Überraschungsrunden'+(ROOM&&!SOLO?' · Zuschauen '+(G.open!==false?'an':'aus'):'')+'</small></span><span class="chev'+(L.showOpts?' up':'')+'">›</span></button>'+(L.showOpts?'<div class="optbox"><div class="eyebrow">Überraschungsrunden · '+on+' von '+POOL_MODES.length+'</div>'+modeGrid()+roomOpenRow()+'</div>':'');
+  return o+'</div>';
 }
 function modeGrid(){
   const off=offModes();
-  return '<div class="mgrid">'+POOL_MODES.map(m=>{const a=off.indexOf(m)<0;return '<button class="mtile'+(a?' on':'')+'" data-act="modetog" data-m="'+m+'" aria-pressed="'+a+'"><span class="emo">'+(MODE_ICON[m]||"🎲")+'</span><span>'+h(MODE_SHORT[m]||MODES[m].t)+'</span>'+(MIN3[m]?'<small class="m3">ab 3</small>':'')+'</button>';}).join('')+'</div><p class="muted small" style="margin:0">'+(L.err?'<strong style="color:var(--bad)">'+h(L.err)+'</strong> ':'')+'Antippen zum An- und Abwählen. Mindestens 2 bleiben an.</p>';
+  return '<div class="mgrid">'+POOL_MODES.map(m=>{const a=off.indexOf(m)<0;return '<button class="mtile'+(a?' on':'')+'" data-act="modetog" data-m="'+m+'" aria-pressed="'+a+'"><span class="emo t'+(MODE_IC[m]||["star",1])[1]+'">'+IC((MODE_IC[m]||["star"])[0])+'</span><span>'+h(MODE_SHORT[m]||MODES[m].t)+'</span>'+(MIN3[m]?'<small class="m3">ab 3</small>':'')+'</button>';}).join('')+'</div><p class="muted small" style="margin:0">'+(L.err?'<strong style="color:var(--bad)">'+h(L.err)+'</strong> ':'')+'Antippen zum An- und Abwählen. Mindestens 2 bleiben an.</p>';
 }
 function modeChips(){
   const off=offModes(),host=amHost(),on=POOL_MODES.length-off.length;
@@ -3896,7 +4009,7 @@ function teamRow(){
   const np=lobbyPlayers().length,tOn=teamsOn(),host=amHost();
   if(np<4||!host)return '';
   let o='';
-  o+='<div class="tgrow"><span class="tgl"><b>🔴🔵 Team-Modus</b> <button class="infob" data-act="teaminfo" aria-label="Team-Modus erklären">i</button><small>'+(np>=4?'Rot gegen Blau, fair gemischt':tOn?'Ist an, gilt aber erst ab 4 Leuten. Jetzt spielt jeder für sich.':'ab 4 Leuten')+'</small></span>'+(host?'<button class="tsw'+(tOn?' on':'')+(np<4?' wait':'')+'" data-act="teamtog" role="switch" aria-checked="'+tOn+'" aria-label="Team-Modus"><i></i></button>':'<span class="tsw'+(tOn?' on':'')+'"><i></i></span>')+'</div>'+(L.teamInfo?'<div class="infobox">Ab 4 Leuten. Beim Start werden zwei Teams gebildet, 🔴 Rot und 🔵 Blau, fair gemischt nach Level. Jeder spielt wie immer am eigenen Handy, die Punkte im Team werden zusammengezählt. Ist ein Team kleiner (z. B. 3 gegen 2), wird es hochgerechnet. Das Team mit mehr Punkten gewinnt. Für Level, Abzeichen und Liga zählt weiter deine eigene Platzierung.</div>':'');
+  o+='<div class="tgrow"><span class="tgl"><b>'+IC("team")+' Team-Modus</b> <button class="infob" data-act="teaminfo" aria-label="Team-Modus erklären">i</button><small>'+(np>=4?'Rot gegen Blau, fair gemischt':tOn?'Ist an, gilt aber erst ab 4 Leuten. Jetzt spielt jeder für sich.':'ab 4 Leuten')+'</small></span>'+(host?'<button class="tsw'+(tOn?' on':'')+(np<4?' wait':'')+'" data-act="teamtog" role="switch" aria-checked="'+tOn+'" aria-label="Team-Modus"><i></i></button>':'<span class="tsw'+(tOn?' on':'')+'"><i></i></span>')+'</div>'+(L.teamInfo?'<div class="infobox">Ab 4 Leuten. Beim Start werden zwei Teams gebildet, 🔴 Rot und 🔵 Blau, fair gemischt nach Level. Jeder spielt wie immer am eigenen Handy, die Punkte im Team werden zusammengezählt. Ist ein Team kleiner (z. B. 3 gegen 2), wird es hochgerechnet. Das Team mit mehr Punkten gewinnt. Für Level, Abzeichen und Liga zählt weiter deine eigene Platzierung.</div>':'');
   return '<div class="card tight teamcard'+(tOn?' on':'')+'">'+o+'</div>';
 }
 function vEvcard(){
@@ -4973,27 +5086,29 @@ async function statsExport(){
 }
 function sameRoom(u){if(!G||!P[u])return false;return P[u].g===G.v||roster().indexOf(u)>=0||P[u].wait===G.v;}
 function roomCount(r){if(!r)return 0;if(r.phase==="play")return Array.isArray(r.roster)?r.roster.length:0;return Object.keys(P).filter(u=>P[u]&&P[u].g===r.v&&isActive(u)).length;}
-function roomOpenRow(){if(SOLO||!G||!ROOM||!amHost())return '';const on=G.open!==false;return '<div class="tgrow" style="margin-top:10px"><span class="tgl"><b>👀 Andere dürfen zuschauen</b><small>Gilt für laufende Spiele. Für die nächste Runde anmelden geht immer.</small></span><button class="tsw'+(on?' on':'')+'" data-act="roomopen" role="switch" aria-checked="'+on+'" aria-label="Zuschauen erlauben"><i></i></button></div>';}
+function roomOpenRow(){if(SOLO||!G||!ROOM||!amHost())return '';const on=G.open!==false;return '<div class="tgrow" style="margin-top:10px"><span class="tgl"><b>Andere dürfen zuschauen</b><small>Gilt für laufende Spiele. Für die nächste Runde anmelden geht immer.</small></span><button class="tsw'+(on?' on':'')+'" data-act="roomopen" role="switch" aria-checked="'+on+'" aria-label="Zuschauen erlauben"><i></i></button></div>';}
 function roomsSig(){return (L.roomPick||"")+"|"+Object.values(ROOMS).filter(roomShown).map(r=>r.code+r.phase+r.name+(r.open!==false)+roomCount(r)+(r.host||"")).join(",");}
+function roomsOpen(){return Object.values(ROOMS).filter(roomShown).filter(r=>r.code!==ROOM||!G||(G.phase!=="lobby"&&G.phase!=="play")).sort((a,b)=>(b.at||0)-(a.at||0));}
+/* Ohne gespeicherten Namen bleibt die Profilkarte oben, dort muss er zuerst hinein */
+function nameKnown(){try{return !!(localStorage.getItem("dk_name")||"").trim();}catch(e){return !!(L.name||"").trim();}}
 function vRooms(){
-  const list=Object.values(ROOMS).filter(roomShown).filter(r=>r.code!==ROOM||!G||(G.phase!=="lobby"&&G.phase!=="play")).sort((a,b)=>(b.at||0)-(a.at||0));
-  let o='<div class="card"><div class="eyebrow">👥 Mit anderen spielen</div>';
+  const list=roomsOpen();
+  let o='<div class="card rooms"><div class="eyebrow">'+IC("people")+'Mit anderen spielen</div>';
   if(list.length)o+='<div class="rows" style="margin-top:8px">'+list.map(r=>{const n=roomCount(r),host=r.host?nm(r.host):"?",pl=r.phase==="play",pick=L.roomPick===r.code;
-    const chip=pl?(r.open===false?'<span class="rchip lock">Spiel läuft · 🔒</span>':'<span class="rchip play">Spiel läuft · 👀</span>'):'<span class="rchip wait">wartet auf Start</span>';
+    const chip=pl?(r.open===false?'<span class="rchip lock">'+IC("lock")+' Spiel läuft</span>':'<span class="rchip play">'+IC("eye")+' Spiel läuft</span>'):'<span class="rchip wait">wartet auf Start</span>';
     let x='<button class="row roomrow" data-act="'+(pl?'roompick':'roomjoin')+'" data-r="'+h(r.code)+'"><span class="who">'+h(r.name||r.code)+'<br><span class="muted rmeta">'+host+' leitet · '+n+' dabei</span><br>'+chip+'</span><span class="ract'+(pl?' alt':'')+'">'+(pl?(pick?'▲':'Anmelden'):'Beitreten')+'</span></button>';
-    if(pl&&pick)x+='<div class="rpick"><button class="btn" data-act="roomwait" data-r="'+h(r.code)+'">🙋 Für nächste Runde anmelden</button>'+(r.open===false?'<p class="muted small center" style="margin:0">🔒 Zuschauen ist in diesem Raum aus.</p>':'<button class="btn alt" data-act="roomwatch" data-r="'+h(r.code)+'">👀 Zuschauen</button>')+'</div>';
+    if(pl&&pick)x+='<div class="rpick"><button class="btn" data-act="roomwait" data-r="'+h(r.code)+'">'+IC("hand")+'Für nächste Runde anmelden</button>'+(r.open===false?'<p class="muted small center" style="margin:0">'+IC("lock")+' Zuschauen ist in diesem Raum aus.</p>':'<button class="btn alt" data-act="roomwatch" data-r="'+h(r.code)+'">'+IC("eye")+'Zuschauen</button>')+'</div>';
     return x;}).join('')+'</div>';
   else o+='<p class="muted small" style="margin:6px 0 0">Gerade ist kein Raum offen.</p>';
   const fr=L.newGuard?Object.values(ROOMS).find(r=>r.code===L.newGuard&&r.phase==="lobby"):null;
   if(fr)return o+'<div class="waitbar" style="margin-top:12px">'+h(fr.host?nameOf(fr.host):"Jemand")+' hat gerade „'+h(fr.name||fr.code)+'“ eröffnet.</div><button class="btn" data-act="roomjoin" data-r="'+h(fr.code)+'">Dort beitreten</button><button class="btn alt" data-act="newlobby" data-f="1">Trotzdem eigenen Raum eröffnen</button></div>';
-  return o+'<button class="btn" data-act="newlobby" style="margin-top:12px">Neuen Raum eröffnen</button></div>';
+  return o+'<button class="btn" data-act="newlobby">Neuen Raum eröffnen</button>'+nyCard()+'</div>';
 }
 /* Raum, den jemand anderes gerade erst eröffnet hat (wartet noch auf Start) */
 function freshRoom(){return Object.values(ROOMS).filter(r=>r&&r.phase==="lobby"&&r.code!==ROOM&&r.host!==ME&&roomShown(r)&&Date.now()-(r.createdAt||0)<180000).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]||null;}
 /* Zwei haben gleichzeitig eröffnet: der später eröffnete Raum bekommt den Vorschlag zu wechseln */
 function twinRoom(){if(SOLO||!G||G.phase!=="lobby"||!amHost()||lobbyPlayers().length>1||!G.createdAt)return null;return Object.values(ROOMS).find(r=>r&&r.phase==="lobby"&&r.code!==ROOM&&r.host!==ME&&roomShown(r)&&Math.abs((r.createdAt||0)-G.createdAt)<30000&&((r.createdAt||0)<G.createdAt||((r.createdAt||0)===G.createdAt&&r.code<ROOM)))||null;}
 function twinBanner(){const r=twinRoom();if(!r)return '';return '<div class="card center fade"><b>'+h(r.host?nameOf(r.host):"Jemand")+' hat gleichzeitig „'+h(r.name||r.code)+'“ eröffnet.</b><p class="muted small" style="margin:4px 0 0">Spielt lieber zusammen in einem Raum.</p><button class="btn" data-act="roomswitch" data-r="'+h(r.code)+'">Dorthin wechseln</button></div>';}
-function vSoloCard(){return '<div class="card menu fade"><div class="eyebrow" style="padding:6px 8px 0">🤖 Allein spielen</div><button class="mrow" data-act="solo"><span class="mic">🤖</span><span class="mt">Gegen den Computer<small>Leicht, mittel oder Profi · ohne Raum</small></span><span class="chev">›</span></button></div>';}
 function cleanRooms(){const now=Date.now();Object.values(ROOMS).forEach(r=>{if(r&&r.code&&r.phase!=="gone"&&now-(r.at||0)>24*36e5&&r.code!==ROOM&&!cleanRooms.d[r.code]){cleanRooms.d[r.code]=1;const a={code:r.code,name:r.name||"",phase:"gone",v:"gone",at:r.at||0,createdAt:r.createdAt||0,startedAt:r.startedAt||0};meWrite(()=>DB.doc("rooms/"+r.code).set(a));}});}
 cleanRooms.d={};
 function saveMetaUsed(u){if(SOLO||!u)return;const x={};Object.keys(u).forEach(k=>{if(Array.isArray(u[k])&&k!=="off"&&k!=="lastModes")x[k]=u[k];});META_USED=x;meWrite(()=>DB.doc("meta/used").set({used:x,at:Date.now()}));}
@@ -5137,9 +5252,12 @@ function nameField(){
   return '<div class="field" style="--c:var(--p2)"><label for="myname">Dein Name</label><input id="myname" maxlength="14" autocomplete="off" placeholder="Name eingeben" value="'+h(L.name)+'"></div>';
 }
 function errBox(){return L.err?'<div class="msg">'+h(L.err)+'</div>':'';}
+/* Menü-Knopf im Kopf von Startseite und Lobby. Solange er da ist, blendet das CSS die obere Zeile (#top) aus. */
+function headMenu(){return (G||ME)?'<button class="hdmenu" data-act="menu">'+IC("menu")+'Menü</button>':'';}
+function lobbyBar(){const c=L.confirm==="roomleave",nx=c?nextHost():null;return '<div class="lbar"><button class="linkbtn rback'+(c?' warn':'')+'" data-act="roomleave">'+(c&&nx?'Leitung an '+nm(nx)+' geben und gehen? Nochmal tippen':IC("back")+'Alle Räume')+'</button>'+headMenu()+'</div>';}
 function backBtn(){const c=L.confirm==="roomleave",nx=c?nextHost():null;return '<button class="linkbtn rback'+(c?' warn':'')+'" data-act="roomleave">'+(c&&nx?'Leitung an '+nm(nx)+' geben und gehen? Nochmal tippen':'← Alle Räume')+'</button>';}
 function vLoad(){
-  const k=L.loadOk;let o='<div class="marquee fade"><div class="mq-in"><div class="eyebrow">Mein Profil</div><h2 class="rtitle">📥 Profil laden</h2></div></div><div class="card"><p style="margin-top:0">Füge hier den Code von deinem anderen Handy ein. Du findest ihn dort unter Menü → „📲 Code“ oder in deiner Code-Mail.</p>';
+  const k=L.loadOk;let o='<div class="marquee fade"><div class="mq-in"><div class="eyebrow">Mein Profil</div><h2 class="rtitle">📥 Profil laden</h2></div></div><div class="card"><p style="margin-top:0">Füge hier den Code von deinem anderen Handy ein. Du findest ihn dort unter Menü → Konto & Geräte → „Profil-Code kopieren“ oder in deiner Code-Mail.</p>';
   if(!k)o+='<input id="loadin" class="gq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code einfügen" style="font-size:16px">'+(L.loadErr?'<p style="color:var(--bad);font-weight:700">'+h(L.loadErr)+'</p>':'')+'<button class="btn" data-act="loadgo">Profil suchen</button>';
   else{const pr=progOf(k.u);o+='<div class="row" style="margin:8px 0">'+avHtml(k.u,48)+'<span class="who">'+h(k.n||"Profil")+'<br><span class="muted" style="font-weight:600;font-size:13px">Level '+pr.lvl+'</span></span></div><p>Dieses Profil auf dieses Handy holen? Name, Level und Freischaltungen kommen mit.</p><button class="btn" data-act="loadyes">Ja, Profil holen</button><button class="btn alt" data-act="devload">Anderen Code eingeben</button>';}
   return o+'</div><button class="btn alt" data-act="boardclose">Zurück</button>';
@@ -5181,18 +5299,19 @@ function vMain(){
   if(dbState==="loading")return '<div class="card center"><p class="muted">Verbinde mit dem Spiel …</p></div>';
   if(dbState==="nodb")return '<div class="marquee"><div class="mq-in"><div class="logo">DREI<br>KAMPF</div></div></div><div class="card"><p>Keine Verbindung zum Spielstand. Prüf dein Internet und lade die Seite neu.</p></div>';
   if(!G||(G.phase!=="lobby"&&G.phase!=="play")||leftGame()){
-    return '<div class="marquee fade"><div class="mq-in"><div class="logo one">DREIKAMPF</div><p class="tag small">'+(nyOn()?(nyNew()?"🎆 Frohes neues Jahr!":"🎆 Guten Rutsch!"):"Jeder am eigenen Handy")+'</p></div></div>'+
-      vMyCard(true)+errBox()+nyCard()+(ROOM&&G&&(G.phase==="done"||G.phase==="gone")&&L.roomVia==="link"&&G.host!==ME?'<div class="msg">Der Raum aus dem Link ist schon geschlossen. Tritt unten einem offenen Raum bei oder eröffne einen neuen.</div>':'')+pinSetCard()+vRooms()+vSoloCard()+vHome();
+    const top=roomsOpen().length>0&&nameKnown();
+    return '<div class="marquee hdr fade"><div class="mq-in"><div><div class="logo one">DREIKAMPF</div><p class="tag small">'+(nyOn()?IC("fire")+(nyNew()?"Frohes neues Jahr!":"Guten Rutsch!"):"Jeder am eigenen Handy")+'</p></div>'+headMenu()+'</div></div>'+
+      (top?vRooms():'')+vMyCard(true)+errBox()+(ROOM&&G&&(G.phase==="done"||G.phase==="gone")&&L.roomVia==="link"&&G.host!==ME?'<div class="msg">Der Raum aus dem Link ist schon geschlossen. Tritt unten einem offenen Raum bei oder eröffne einen neuen.</div>':'')+pinSetCard()+(top?'':vRooms())+vHome();
   }
   if(G.phase==="lobby"){
     const joined=P[ME]&&P[ME].g===G.v,host=amHost(),np=lobbyPlayers().length;
-    let out='<div class="rtop">'+backBtn()+'</div><div class="marquee fade"><div class="mq-in"><div class="logo one">DREIKAMPF</div><p class="rnm">'+h(G.name||"Raum")+(host?'<button class="rpen" data-act="roomname" aria-label="Raum umbenennen">✏️</button>':'')+'</p><p class="tag small">Wartet auf Start · '+(host?'Du leitest':hostName()+' leitet')+'</p></div></div>';
+    let out=lobbyBar()+'<div class="marquee lhd fade"><div class="mq-in"><div class="logo one">DREIKAMPF</div><p class="rnm">'+h(G.name||"Raum")+(host?'<button class="rpen" data-act="roomname" aria-label="Raum umbenennen">'+IC("pen")+'</button>':'')+'</p><p class="tag small">'+(host?'Du leitest':hostName()+' leitet')+'</p></div></div>';
     if(!joined){
       out+=(P[ME]&&P[ME].kicked===G.v?'<div class="msg">'+h(hostName())+' hat dich aus dem Raum genommen. Du kannst wieder beitreten.</div>':'')+vMyCard(true)+errBox()+(np>=MAXP?'<div class="msg">Der Raum ist voll ('+MAXP+' Leute). Warte auf die nächste Runde oder eröffne einen eigenen Raum.</div>':'<button class="btn" data-act="join">Beitreten</button>');
     }else if(host){
-      out+=twinBanner()+errBox()+(np<2?'<div class="card center"><b>Noch niemand da</b><p class="muted small" style="margin:4px 0 0">Wer die Startseite öffnet, sieht deinen Raum. Schneller geht es mit einem Link.</p></div><button class="btn" data-act="invite">📣 Leute einladen</button>':'<div class="strow"><button class="btn" id="startbtn" data-act="start">Spiel starten ('+np+' dabei)</button><button class="btn alt invb" data-act="invite" aria-label="Leute einladen">📣<small>Einladen</small></button></div>')+teamRow();
+      out+=twinBanner()+errBox()+teamRow()+hostBar(np);
     }else{
-      out+=errBox()+waitNote('✓ Du bist dabei. Warten, bis '+hostName()+' startet …');
+      out+=errBox()+'<p class="lst"><i></i><span>Du bist dabei. Wartet auf Start durch '+hostName()+'</span></p>';
     }
     out+=lobbyPlayersCard()+(joined?pinSetCard():'')+lobbyShow();
     return out;
@@ -5470,11 +5589,17 @@ function vEnd(){
   return '<div class="marquee fade"><div class="mq-in"><div class="eyebrow">Endstand</div><h2 class="rtitle">'+head+'</h2><p class="tag">'+(tops.length>1?'Das Stechen findet am Küchentisch statt.':(nyGame()?(nyNew()?'Das neue Jahr fängt gut an!':'Mit diesem Schwung ins neue Jahr!'):'Applaus, Applaus. Bitte verbeugen.'))+'</p></div></div>'+rows+(tw?vTeamBar():'')+btns+'<p class="muted center">Der Sieger trägt bis zum nächsten Spiel die Krone, der Letzte die Eselsohren.</p>'+vRecap()+vXpCard()+vShot();
 }
 
+/* Feste Leiste unten, nur für die Leitung: allein ist Einladen die Hauptsache, ab 2 Leuten Starten */
+function hostBar(np){
+  return '<div class="hbar"><div>'+(np<2?'<button class="btn main" data-act="invite">'+IC("invite")+'Leute einladen</button><button class="btn alt side" id="startbtn" data-act="start" disabled>Spiel starten<small>Ab 2 Spielern</small></button>':
+    '<button class="btn main" id="startbtn" data-act="start"><span class="sbt">Spiel starten ('+np+' dabei)</span></button><button class="btn alt mini" data-act="invite" aria-label="Leute einladen">'+IC("invite")+'Einladen</button>')+'</div></div>';
+}
 function lobbyPlayersCard(){
   let out='';
   const lp=lobbyPlayers();
     out+='<div class="card"><div class="eyebrow">Dabei ('+lp.length+')</div>';
-    out+=lp.length?'<div class="rows">'+lp.map(u=>{const pr=progOf(u);return '<div class="row'+(champTier(u)>=3?' ch'+champTier(u):'')+'" '+cv(u)+'>'+avHtml(u,48)+'<span class="who">'+nm(u)+(u===ME?' <small class="muted">(du)</small>':'')+'<br><span class="muted" style="font-weight:600;font-size:13px">Lvl '+pr.lvl+' · '+h(titleOf(u))+champTag(u)+(hcPreview(u)>=1?' · 🎯 Gejagt':'')+'</span></span>'+(u===G.host?'<span class="pts zero">Leitung</span>':(amHost()&&u!==ME?'<button class="kickb" data-act="kick" data-u="'+h(u)+'" aria-label="Entfernen">'+(L.confirm==="kick"+u?'Raus?':'✕')+'</button>':''))+'</div>';}).join('')+'</div>':'<p class="muted">Noch niemand.</p>';
+    out+=lp.length?'<div class="rows">'+lp.map(u=>{const pr=progOf(u);return '<div class="row'+(champTier(u)>=3?' ch'+champTier(u):'')+'" '+cv(u)+'>'+avHtml(u,48)+'<span class="who">'+nm(u)+(u===ME?' <small class="muted">(du)</small>':'')+'<br><span class="muted" style="font-weight:600;font-size:13px">Lvl '+pr.lvl+' · '+h(titleOf(u))+champTag(u,true)+(hcPreview(u)>=1?' · <span class="champ c2">'+IC("target")+' Gejagt</span>':'')+'</span></span>'+(u===G.host?'<span class="pts zero">Leitung</span>':(amHost()&&u!==ME?'<button class="kickb" data-act="kick" data-u="'+h(u)+'" aria-label="Entfernen">'+(L.confirm==="kick"+u?'Raus?':'✕')+'</button>':''))+'</div>';}).join('')+'</div>':'<p class="muted">Noch niemand.</p>';
+    if(lp.length===1&&amHost())out+='<div class="slot">'+ICB("plus",2)+'<span>Wer die Startseite öffnet, sieht deinen Raum. Schneller geht es mit einem Link.</span></div>';
     out+='</div>';
   return out;
 }
@@ -5487,24 +5612,37 @@ function vStatus(){
   return out;
 }
 function vMenu(){
-  const B=(a,t)=>'<button class="btn alt" data-act="'+a+'">'+t+'</button>';
+  const M=(a,ic,t,sub,tone,cls)=>'<button class="mi'+(cls||'')+'" data-act="'+a+'">'+ICB(ic,tone)+'<span class="mt">'+t+(sub?'<small>'+sub+'</small>':'')+'</span></button>';
+  const ask=(k,q,t)=>L.confirm===k?q:t,w=k=>L.confirm===k?' warn':'';
+  /* Aufklapper: L.menuAcc merkt sich, welcher offen ist („konto“ oder „leitung“) */
+  const acc=(k,ic,t,sub,body,cls,bad)=>{const on=L.menuAcc===k;return '<button class="mi'+(cls||'')+'" data-act="menuacc" data-x="'+k+'" aria-expanded="'+on+'">'+ICB(ic,2)+'<span class="mt">'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+(bad?'<span class="mbad" aria-label="'+bad+' offen">'+bad+'</span>':'')+'<span class="chev'+(on?' up':'')+'">›</span></button>'+(on?'<div class="msub">'+body+'</div>':'');};
+  const home=!SOLO&&(!G||(G.phase!=="lobby"&&G.phase!=="play")||leftGame())&&!L.view;
   let b='<button class="btn" data-act="menuclose">Weiter</button>';
-  b+='<div class="mtog"><button class="mtg" data-act="sound"><span>🔊 Sound</span><span class="tsw'+(soundOn?' on':'')+'"><i></i></span></button><button class="mtg" data-act="fxtoggle"><span>✨ Effekte</span><span class="tsw'+(fxOn?' on':'')+'"><i></i></span></button></div>';
+  b+='<div class="mtog"><button class="mtg" data-act="sound"><span>'+IC("sound")+'Sound</span><span class="tsw'+(soundOn?' on':'')+'"><i></i></span></button><button class="mtg" data-act="fxtoggle"><span>'+IC("spark")+'Effekte</span><span class="tsw'+(fxOn?' on':'')+'"><i></i></span></button></div><div class="mlist">';
   if(!SOLO&&G&&G.phase==="play"&&inGame()&&!amHost()){
     if(hasQuit(ME))b+='<p class="center muted">Du bist ausgestiegen und schaust nur noch zu.</p>';
-    else{b+=isOut(ME)?B("outundo","↩️ Doch weiterspielen"):B("outnext","🚪 Nach diesem Spiel aufhören");
-      b+=B("quitnow",L.confirm==="quitnow"?'Wirklich sofort raus? Nochmal tippen':'⏹ Sofort aussteigen');}
+    else{b+=isOut(ME)?M("outundo","undo","Doch weiterspielen"):M("outnext","door","Nach diesem Spiel aufhören");
+      b+=M("quitnow","stop",ask("quitnow",'Wirklich sofort raus? Nochmal tippen','Sofort aussteigen'),'',4,w("quitnow"));}
   }
-  if(!amHost()&&G&&(G.phase==="lobby"||G.phase==="play")&&hostAway()&&(inGame()||(P[ME]&&P[ME].g===G.v)))b+=B("takeover",L.confirm==="takeover"?'Sicher? Nochmal tippen':'Spielleitung übernehmen');
-  if(atEnd()&&!SOLO&&!leftGame()&&amHost())b+=B("endgame",L.confirm==="endgame"?'Raum für alle schließen? Nochmal tippen':'🔒 Raum schließen');
-  else if(amHost()&&G.phase==="play"&&!atEnd())b+=B("abort",L.confirm==="abort"?'Wirklich abbrechen? Nochmal tippen':'Spiel abbrechen (zurück zum Warten)');
-  if(ROOM&&!SOLO&&G&&(G.phase==="lobby"||G.phase==="play")){const c=L.confirm==="roomleave",nx=c?nextHost():null;b+=B("roomleave",c&&nx?'Leitung an '+nm(nx)+' geben und gehen? Nochmal tippen':'🏠 Raum verlassen'+((G.phase==="play"&&inGame()&&!atEnd())?' (Spiel läuft ohne dich weiter)':''));}
-  b+='<div class="mduo">'+B("board","🏆 Siegerboard")+B("avatar","🎨 Avatar")+'</div>';
-  b+='<div class="mduo">'+B("guide","📖 Anleitung")+B("custom","✍️ Eigene Frage")+'</div>';
-  if(canSwitch())b+='<div class="msec mhead"><span>Mein Profil</span><span class="mhows"><button class="mhow" data-act="howto">▶️ So geht’s</button><button class="mhow" data-act="howtory">▶️ Zur Rallye</button></span></div><div class="mtri">'+B("pinview","🔐 PIN")+B("devcopy","📲 Code")+B("devmail","✉️ Mail")+B("devload","📥 Laden")+'</div>';
-  if(xmasOn()&&!nyOn())b+=B("xspot","🎬 Weihnachtsspot ansehen");
-  if(ME===FOUNDER){const n=REPS.length;b+='<div class="msec">Nur für dich</div><div class="mduo">'+B("reports","🚩 Meldungen"+(n?' ('+n+')':''))+B("merge","🔗 Profile")+'</div>'+B("stats","📊 Statistik")+(xmasOn()&&!nyOn()?'':B("xspot","🎬 Weihnachtsspot"));}
-  return '<div class="overlay"><div class="card"><h3 class="rtitle" style="font-size:26px">Menü</h3>'+(G&&G.host?'<p class="muted">Spielleitung: '+hostName()+'</p>':'')+''+b+'</div></div>';
+  if(!amHost()&&G&&(G.phase==="lobby"||G.phase==="play")&&hostAway()&&(inGame()||(P[ME]&&P[ME].g===G.v)))b+=M("takeover","crown",ask("takeover",'Sicher? Nochmal tippen','Spielleitung übernehmen'),'',1,w("takeover"));
+  if(atEnd()&&!SOLO&&!leftGame()&&amHost())b+=M("endgame","lock",ask("endgame",'Raum für alle schließen? Nochmal tippen','Raum schließen'),'',4,w("endgame"));
+  else if(amHost()&&G.phase==="play"&&!atEnd())b+=M("abort","stop",ask("abort",'Wirklich abbrechen? Nochmal tippen','Spiel abbrechen'),L.confirm==="abort"?'':'Zurück zum Warten',4,w("abort"));
+  if(ROOM&&!SOLO&&G&&(G.phase==="lobby"||G.phase==="play")){const c=L.confirm==="roomleave",nx=c?nextHost():null;b+=M("roomleave","door",c&&nx?'Leitung an '+nm(nx)+' geben und gehen? Nochmal tippen':'Raum verlassen',(G.phase==="play"&&inGame()&&!atEnd())?'Das Spiel läuft ohne dich weiter':'',4,c?' warn':'');}
+  /* Siegerboard und Avatar stehen auf der Startseite schon im Bild */
+  if(!home)b+=M("board","trophy","Siegerboard")+M("avatar","pen","Avatar ändern");
+  b+=M("guide","book","Anleitung",'So läuft ein Spiel',2)+M("custom","quest","Eigene Frage schreiben",'',2);
+  if(xmasOn()&&!nyOn())b+=M("xspot","film","Weihnachtsspot ansehen",'',3);
+  if(canSwitch()){
+    b+=M("howtory","car","Mit deinem Profil in die Rallye",'Video, 1 Minute',3);
+    b+=acc("konto","sync","Konto &amp; Geräte","PIN, Code und Profil holen",
+      M("pinview","key",PINS&&PINS[ME]?"PIN ändern":"PIN festlegen","Name und PIN genügen dann auf jedem Handy")+
+      M("devload","down","Profil auf dieses Handy holen","Mit dem Code von deinem anderen Handy",2)+
+      M("devcopy","copy","Profil-Code kopieren","Nur für dich, nicht weitergeben",2)+
+      M("devmail","mail","Code per Mail schicken","Öffnet eine Mail an dich selbst",2)+
+      M("howto","film","So geht’s","Video: Profil mitnehmen",3));
+  }
+  if(ME===FOUNDER){const n=REPS.length;b+=acc("leitung","shield","Nur für dich",'',M("reports","flag","Meldungen"+(n?' ('+n+')':''),'',1,' adm')+M("merge","link","Profile zusammenführen",'',1,' adm')+M("stats","chart","Statistik",'',1,' adm'),' adm',n);}
+  return '<div class="overlay"><div class="card"><div class="mttl"><h3 class="rtitle">Menü</h3>'+(G&&G.host&&!home?'<p class="muted">Spielleitung: '+hostName()+'</p>':'')+'</div>'+b+'</div></div></div>';
 }
 
 /* ---------- Rendern ---------- */
@@ -5515,7 +5653,7 @@ function mainKey(){
   if(!G)return "nogame"+viewKey();
   const st=step(),i=G.idx;
   const ansSig=G.reveal?roster().map(u=>JSON.stringify(getAns(u,i))).join(","):"";
-  return [viewKey(),ansSig,G.phase==="play"?waiters().join()+"|"+amWaiting()+"|"+roster().filter(isOut).join()+hasQuit(ME)+"|"+roster().filter(u=>P[u]&&P[u].again===G.v).join():"",G.phase==="play"?(expired(ME)+"|"+jokerOf(ME,i)+"|"+jokerUsed(ME)):"",G.v,G.phase,i,G.reveal,G.host===ME,P[ME]&&P[ME].g===G.v,inGame(),getAns(ME,i)!==null,L.finLocked,L.err,KR.viewKey(),(G.phase==="lobby")?(lobbyPlayers().length>=2)+JSON.stringify(offModes())+lenOf()+L.showModes+(amHost()?"":themeOf())+teamsOn()+lobbyPlayers().map(u=>u+nameOf(u)).join()+profVer+L.teamInfo+lobbyKI()+L.confirm+(P[ME]&&P[ME].kicked):0,st&&st.t].join("|");
+  return [viewKey(),ansSig,G.phase==="play"?waiters().join()+"|"+amWaiting()+"|"+roster().filter(isOut).join()+hasQuit(ME)+"|"+roster().filter(u=>P[u]&&P[u].again===G.v).join():"",G.phase==="play"?(expired(ME)+"|"+jokerOf(ME,i)+"|"+jokerUsed(ME)):"",G.v,G.phase,i,G.reveal,G.host===ME,P[ME]&&P[ME].g===G.v,inGame(),getAns(ME,i)!==null,L.finLocked,L.err,KR.viewKey(),(G.phase==="lobby")?(lobbyPlayers().length>=2)+JSON.stringify(offModes())+lenOf()+L.showOpts+(G.open!==false)+(amHost()?"":themeOf())+teamsOn()+lobbyPlayers().map(u=>u+nameOf(u)).join()+profVer+L.teamInfo+lobbyKI()+L.confirm+(P[ME]&&P[ME].kicked):0,st&&st.t].join("|");
 }
 const STEP_T={kz:1,lw:1,lv:1,intro:1,maj:1,know:1,lun:1,evcard:1,skill:1,mc:1,odd:1,hl:1,who:1,time:1,pct:1,match:1,bluffw:1,bluffv:1,size:1,est:1,stand:1,event:1,fin:1,end:1,wichtel:1,tuer:1};
 function saneGame(g){
@@ -5591,8 +5729,10 @@ function renderAll0(force){
     afterMain();
   }
   const sb=document.getElementById("startbtn");
-  if(sb){const n=lobbyPlayers().length;sb.disabled=n<2;sb.textContent="Spiel starten ("+n+" dabei)";}
+  if(sb){const n=lobbyPlayers().length;sb.disabled=n<2;const t=sb.querySelector(".sbt");if(t)t.textContent="Spiel starten ("+n+" dabei)";}
+  const ov0=statusEl.querySelector(".overlay"),ovY=ov0?ov0.scrollTop:0;
   statusEl.innerHTML=vStatus();
+  if(ovY){const ov1=statusEl.querySelector(".overlay");if(ov1)ov1.scrollTop=ovY;}
   const fsg=topEl.offsetHeight+"|"+window.innerHeight+"|"+(G?G.phase+G.idx+G.reveal:"")+"|"+(L.view||"");if(fsg!==renderAll.fsg){renderAll.fsg=fsg;try{fitLayout();if(mainEl.querySelector("#stage"))fitZoom();}catch(e){}}
 }
 function fitStage(){
@@ -5706,7 +5846,7 @@ case "roomswitch":if(d.r){const c=String(d.r);logEv("raum_gewechselt");leaveRoom
     case "pindel":if(ME===FOUNDER&&L.mA){const u=L.mA;delete PINS[u];meWrite(()=>DB.doc("pins/"+u).set({h:"",at:Date.now()}));L.mA=null;renderAll(true);}break;
     case "join":if(G&&G.phase==="lobby"&&lobbyPlayers().length>=MAXP&&!(P[ME]&&P[ME].g===G.v)){renderAll(true);break;}join(G.v);break;
     case "waitjoin":if(G&&G.phase==="play"&&!inGame()){const n=saveName();if(n){logEv("angemeldet_naechstes_spiel",{via:L.roomVia||"unbekannt"});}if(n)meWrite(()=>myRef().set({name:n,g:"",wait:G.v,waitRoom:ROOM||"",t:Date.now(),seen:Date.now(),ans:{}}));}break;
-    case "devmail":if(ME){const url=location.origin+location.pathname,sub="Mein Dreikampf-Profil-Code",body="Mein Profil-Code für Dreikampf:\n\n"+ME+"\n\nSo holst du dein Profil auf ein anderes Handy:\n1. Dreikampf öffnen: "+url+"\n2. Menü → „📥 Laden“\n3. Diesen Code einfügen\n\nWichtig: Code nicht weitergeben. Wer ihn hat, kann dein Profil übernehmen.";logEv("code_mail");location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}break;
+    case "devmail":if(ME){const url=location.origin+location.pathname,sub="Mein Dreikampf-Profil-Code",body="Mein Profil-Code für Dreikampf:\n\n"+ME+"\n\nSo holst du dein Profil auf ein anderes Handy:\n1. Dreikampf öffnen: "+url+"\n2. Menü → Konto & Geräte → „Profil auf dieses Handy holen“\n3. Diesen Code einfügen\n\nWichtig: Code nicht weitergeben. Wer ihn hat, kann dein Profil übernehmen.";logEv("code_mail");location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}break;
     case "howto":L.menu=false;renderAll();logEv("video_profil");howtoVideo();break;
     case "howtory":L.menu=false;renderAll();logEv("video_rallye");howtoVideo("profil-rallye.mp4",true);break;
     case "loadgo":{const c=((document.getElementById("loadin")||{}).value||"").trim();L.loadOk=null;
@@ -5731,7 +5871,9 @@ case "roomswitch":if(d.r){const c=String(d.r);logEv("raum_gewechselt");leaveRoom
 case "again":if(G&&atEnd()&&!SOLO&&inGame()&&!amHost()&&!(P[ME]&&P[ME].again===G.v)){meFlag({again:G.v});sfx.pop();logEv("nochmal_signal");renderAll(true);}break;
     case "endgame":if(atEnd()&&!SOLO&&amHost()&&L.confirm!=="endgame"){L.confirm="endgame";renderAll(true);setTimeout(()=>{if(L.confirm==="endgame"){L.confirm=null;renderAll(true);}},5000);break;}L.confirm=null;if(atEnd()&&!SOLO){L.menu=false;L.view=null;if(amHost()){endGame();logEv("raum_geschlossen");}else leaveRoom();window.scrollTo(0,0);}break;
     case "tolobby":if(SOLO)soloExit();else if(amHost())toLobby();break;
-    case "menu":L.menu=true;renderAll();break;
+    case "menu":L.menu=true;L.menuAcc=null;renderAll();break;
+    case "menuacc":L.menuAcc=L.menuAcc===d.x?null:d.x;renderAll();break;
+    case "showopts":L.showOpts=!L.showOpts;renderAll(true);break;
     case "themeset":if(amHost()&&G&&G.phase==="lobby"&&themeKeys().indexOf(d.x)>=0){themeLocal={v:G.v,x:d.x,t:Date.now()};sfx.pop();renderAll(true);const used=Object.assign({},G.used||{},{theme:d.x});gWrite(()=>gRef().update({used:used}));}break;
     case "teaminfo":L.teamInfo=!L.teamInfo;renderAll(true);break;
     case "teamtog":if(amHost()&&G&&G.phase==="lobby"){const x=!teamsOn();teamLocal={v:G.v,x:x,t:Date.now()};sfx.pop();renderAll(true);const used=Object.assign({},G.used||{},{teams:x});gWrite(()=>gRef().update({used:used}));}break;
@@ -5845,7 +5987,7 @@ function setBet(v){
   L.bet=v;const r=document.getElementById("bet"),o=document.getElementById("betv");
   if(r)r.value=v;if(o)o.textContent=fmt(v);
 }
-const FAST_ACTS={joker:1,modetog:1,lenset:1,themeset:1,teamtog:1,tlup:1,tldn:1,zm:1,key:1,kdel:1,kclr:1,pctm:1,pctp:1,whomore:1,betq:1};
+const FAST_ACTS={menu:1,showopts:1,joker:1,modetog:1,lenset:1,themeset:1,teamtog:1,tlup:1,tldn:1,zm:1,key:1,kdel:1,kclr:1,pctm:1,pctp:1,whomore:1,betq:1};
 document.addEventListener("click",e=>{
   const el=e.target.closest&&e.target.closest("[data-act]");
   if(!el||el.disabled||!document.getElementById("app").contains(el))return;
@@ -5990,18 +6132,19 @@ function moodOf(u){
   if(Date.now()-qStartLocal[key]>60000)return "sleep";
   return "";
 }
-function badgeNote(u){const l=progOf(u).last;return l==="esel"?'<div class="muted small">🫏 Eselsohren bis zum nächsten Spiel (letzter Platz)</div>':l==="krone"?'<div class="muted small">👑 Krone bis zum nächsten Spiel (Sieg)</div>':'';}
+function badgeNote(u){const l=progOf(u).last;return l==="esel"?'<div class="mc-note">'+IC("esel")+'Eselsohren bis zum nächsten Spiel</div>':l==="krone"?'<div class="mc-note">'+IC("crown")+'Krone bis zum nächsten Spiel</div>':'';}
 function vMyCard(withName){
   if(!ME)return withName?'<div class="card">'+nameField()+'</div>':'';
   const pr=progOf(ME),r=nextReward(ME);
-  return '<div class="card mycard"><div class="mc-row"><button class="mc-av" data-act="avatar" aria-label="Avatar bearbeiten">'+avHtml(ME,76,{bg:true})+'<span class="mc-ed">✏️</span></button><div class="mc-t">'+(withName?'<input id="myname" class="mc-name" maxlength="14" autocomplete="off" placeholder="Dein Name" value="'+h(L.name)+'">':'')+'<div class="eyebrow">Level '+pr.lvl+' · '+h(titleOf(ME))+'</div>'+xpBar(pr.xp)+badgeNote(ME)+'</div></div>'+(r?'<button class="mc-nx" data-act="avatar">🎁 <b>'+h(r.n)+'</b> <span class="muted">'+h(r.t)+'</span><span class="chev">›</span></button>':'')+'</div>';
+  return '<div class="card mycard"><div class="mc-row"><button class="mc-av" data-act="avatar" aria-label="Avatar bearbeiten">'+avHtml(ME,60,{bg:true})+'<span class="mc-ed">'+IC("pen")+'</span></button><div class="mc-t">'+(withName?'<input id="myname" class="mc-name" maxlength="14" autocomplete="off" placeholder="Dein Name" value="'+h(L.name)+'">':'')+'<div class="eyebrow">Level '+pr.lvl+' · '+h(titleOf(ME))+'</div>'+xpBar(pr.xp)+badgeNote(ME)+'</div></div>'+(r?'<button class="mc-nx" data-act="avatar">'+IC("gift")+'<b>'+h(r.n)+'</b><span class="nxr">'+h(r.t)+'</span><span class="chev">›</span></button>':'')+'</div>';
 }
 function vHome(){
-  if(!ME)return '';
+  const solo='<button class="mrow" data-act="solo">'+ICB("robot",2)+'<span class="mt">Allein spielen<small>Gegen den Computer: leicht, mittel oder Profi</small></span><span class="chev">›</span></button>';
+  if(!ME)return '<div class="card menu fade">'+solo+'</div>';
   const L2=leagueOf(monthKey()),pi=L2.findIndex(a=>a.u===ME),nc=CUST.filter(c=>c.u===ME&&!c.del).length;
-  const row=(act,ic,t,sub,right)=>'<button class="mrow" data-act="'+act+'"><span class="mic">'+ic+'</span><span class="mt">'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+right+'</button>';
-  let o='<div class="card menu fade">';
-  o+=row("board","🏆","Liga & Siegerboard",monthName(monthKey()).split(" ")[0]+": "+(pi>=0?"Platz "+(pi+1)+" · "+L2[pi].pts+" Pkt":"noch keine Punkte"),'<span class="chev">›</span>');
+  const row=(act,ic,t,sub,right)=>'<button class="mrow" data-act="'+act+'">'+ICB(ic,1)+'<span class="mt">'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+right+'</button>';
+  let o='<div class="card menu fade">'+solo;
+  o+=row("board","trophy","Liga & Siegerboard",monthName(monthKey()).split(" ")[0]+": "+(pi>=0?"Platz "+(pi+1)+" · "+L2[pi].pts+" Pkt":"noch keine Punkte"),'<span class="chev">›</span>');
   return o+'</div>';
 }
 function unlockHint(i){
@@ -6367,7 +6510,7 @@ let badUntil={},lobbySeen={};
 /* Champion-Auftritt nach Siegquote (ab 10 Gruppenspielen) */
 const CHAMP=[null,{n:"Favorit",e:"🎺",fx:"confetti",q:40},{n:"Champion",e:"👑",fx:"emo:👑✨",q:50},{n:"Legende",e:"🏆",fx:"emo:🎆🏆✨",q:60},{n:"Quizgott",e:"⚡",fx:"emo:⚡👑🏆✨",q:80}];
 function champTier(u){const a=progOf(u);if(!a||(a.games||0)<10)return 0;const q=a.wins/a.games;return q>=0.8?4:q>=0.6?3:q>=0.5?2:q>=0.4?1:0;}
-function champTag(u){const t=champTier(u);if(!t)return '';const a=progOf(u);return ' · <span class="champ c'+t+'">'+CHAMP[t].e+' '+CHAMP[t].n+' '+Math.round(a.wins/a.games*100)+' %</span>';}
+function champTag(u,ic){const t=champTier(u);if(!t)return '';const a=progOf(u);return ' · <span class="champ c'+t+'">'+(ic?IC(CHAMP_IC[t]):CHAMP[t].e)+' '+CHAMP[t].n+' '+Math.round(a.wins/a.games*100)+' %</span>';}
 function figLobbyFx(){
   if(!G||G.phase!=="lobby")return;
   const seen=lobbySeen[G.v]||(lobbySeen[G.v]={});
@@ -6532,7 +6675,7 @@ function vPinAsk(){
 function pinSetCard(force){
   if(!canSwitch()||!ME||!(force||(!PINS[ME]&&(progOf(ME).games>0||(P[ME]&&typeof P[ME].name==="string"&&P[ME].name.trim())))))return '';
   if(!force){let t=0;try{t=Number(localStorage.getItem("dk_pinlater"))||0;}catch(e){}if(Date.now()-t<3*864e5)return '';}
-  return '<div class="card"><div class="eyebrow">🔐 '+(PINS[ME]?'PIN ändern':'PIN festlegen')+'</div><p class="small" style="margin-top:4px">Damit findest du dein Profil auf einem anderen Handy oder Browser wieder: einfach deinen Namen und die PIN eingeben.</p><input id="pinset" class="gq" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 Ziffern" style="text-align:center;letter-spacing:8px;font-size:22px">'+(L.pinMsg?'<p class="center"><b>'+h(L.pinMsg)+'</b></p>':'')+'<button class="btn" data-act="pinsave">PIN speichern</button>'+(force?'':'<button class="linkbtn" style="display:block;margin:4px auto 0" data-act="pinlater">Später</button>')+'</div>';
+  return '<div class="card"><div class="eyebrow">'+IC("key")+(PINS[ME]?'PIN ändern':'PIN festlegen')+'</div><p class="small" style="margin-top:4px">Damit findest du dein Profil auf einem anderen Handy oder Browser wieder: einfach deinen Namen und die PIN eingeben.</p><input id="pinset" class="gq" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 Ziffern" style="text-align:center;letter-spacing:8px;font-size:22px">'+(L.pinMsg?'<p class="center"><b>'+h(L.pinMsg)+'</b></p>':'')+'<button class="btn" data-act="pinsave">PIN speichern</button>'+(force?'':'<button class="linkbtn" style="display:block;margin:4px auto 0" data-act="pinlater">Später</button>')+'</div>';
 }
 function doAuto(){
   Object.keys(ALIAS).forEach(k=>meWrite(()=>DB.doc("alias/"+k).set({to:"",at:Date.now()})));ALIAS={};
@@ -6675,6 +6818,88 @@ function custAdd(){
   meWrite(()=>DB.doc("custom/"+id).set(doc));renderAll(true);
 }
 
+/* ---------- Eigene gefüllte Symbole (Startseite, Menü, Lobby). Klasse b = zweiter, hellerer Ton. Keine Schriftzeichen, nichts nachgeladen. ---------- */
+const ICN={
+menu:'<rect x="3" y="4.5" width="18" height="3.6" rx="1.8"/><rect x="3" y="10.2" width="18" height="3.6" rx="1.8" class="b"/><rect x="3" y="15.9" width="18" height="3.6" rx="1.8"/>',
+back:'<path d="M14.6 4.3a1.8 1.8 0 0 1 2.5 2.6L12 12l5.1 5.1a1.8 1.8 0 0 1-2.5 2.6l-6.4-6.4a1.8 1.8 0 0 1 0-2.6z"/>',
+pen:'<path d="M4 15.5 14.5 5l4.5 4.5L8.5 20H4z"/><path class="b" d="m15.8 3.7 1-1a2 2 0 0 1 2.9 0l1.6 1.600a2 2 0 0 1 0 2.900l-1 1z"/>',
+gift:'<path class="b" d="M4 12h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M3 7.500h18V12H3zM10.4 7.500h3.200V21h-3.200z"/><path d="M12 7.500C9 7.5 6.5 6.5 6.5 4.500S10.5 2 12 7.500c1.5-5.5 5.5-5 5.5-3S15 7.5 12 7.500z"/>',
+people:'<circle cx="9" cy="8" r="4"/><path d="M1.5 20a7.5 7.5 0 0 1 15 0z"/><g class="b"><circle cx="17" cy="8.5" r="3.2"/><path d="M15.5 13.300A6.2 6.2 0 0 1 22.8 19H18.300a9.3 9.3 0 0 0-2.8-5.700z"/></g>',
+robot:'<path class="b" d="M1.5 11.500h2.500v5H1.500zM20 11.500h2.500v5H20zM11 2.500h2V7h-2z"/><path fill-rule="evenodd" d="M7 6.500h10a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9.500a3 3 0 0 1 3-3zm2 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.400zm6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.400zM8.5 16v1.600h7V16z"/><circle cx="12" cy="3" r="1.8"/>',
+trophy:'<path class="b" d="M3 4.500h4v2H5c0 2.5.8 3.8 2.8 4.300l.4 2C4.7 12.2 3 9.5 3 4.500zM21 4.500h-4v2h2c0 2.5-.8 3.8-2.8 4.300l-.4 2c3.5-.6 5.2-3.3 5.2-8.300z"/><path d="M6.5 3h11v6.500a5.5 5.5 0 0 1-4.2 5.300V18H16a1.5 1.5 0 0 1 1.5 1.500V21h-11v-1.500A1.5 1.5 0 0 1 8 18h2.700v-3.200a5.5 5.5 0 0 1-4.2-5.300z"/>',
+sound:'<path d="M3 9h4l5.5-4.500v15L7 15H3z"/><path class="b" d="M15 8.300a5 5 0 0 1 0 7.400l1.4 1.500a7 7 0 0 0 0-10.400zM17.8 5.500a9 9 0 0 1 0 13l1.4 1.500a11 11 0 0 0 0-16z"/>',
+spark:'<path d="M10 3.5 12.2 9l5.8 2.2-5.8 2.300L10 19.500l-2.2-6L2 11.2 7.8 9z"/><path class="b" d="m18.5 2.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.500L15 6l2.5-1zM18.5 15l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+book:'<path d="M3 4.500C6 3.3 9 3.5 11.2 5v15.500C9 19 6 18.8 3 20z"/><path class="b" d="M21 4.500c-3-1.2-6-1-8.2.500v15.500c2.2-1.5 5.2-1.7 8.2-.500z"/>',
+car:'<path class="b" d="M7.5 5.500h7L18 11H5z"/><path d="M3.5 10.500h17A1.5 1.5 0 0 1 22 12v4.500h-2.200a2.9 2.9 0 0 0-5.6 0H9.800a2.9 2.9 0 0 0-5.6 0H2V12a1.5 1.5 0 0 1 1.5-1.500z"/><circle cx="7" cy="17.3" r="2"/><circle cx="17" cy="17.3" r="2"/>',
+sync:'<path fill-rule="evenodd" d="M4 2.500h7A1.5 1.5 0 0 1 12.5 4v16a1.5 1.5 0 0 1-1.5 1.500H4A1.5 1.5 0 0 1 2.5 20V4A1.5 1.5 0 0 1 4 2.500zM6 17.500v1.500h3v-1.500z"/><path class="b" d="M14 6h3.500A3.5 3.5 0 0 1 21 9.500V13h2l-3.2 4-3.2-4h2V9.500A1.2 1.2 0 0 0 17.5 8.400H14z"/>',
+key:'<path fill-rule="evenodd" d="M8 7a5 5 0 1 1 0 10A5 5 0 0 1 8 7zm0 3.200a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.600z"/><path class="b" d="M12.7 10.500H22v6h-2.600v-3h-1.800v2.500H15v-2.500h-2.300z"/>',
+copy:'<path class="b" d="M5 2.500h9A2.5 2.5 0 0 1 16.5 5v1H10a4 4 0 0 0-4 4v7.500H5A2.5 2.5 0 0 1 2.5 15V5A2.5 2.5 0 0 1 5 2.500z"/><rect x="7.8" y="7.8" width="13.7" height="13.7" rx="2.5"/>',
+mail:'<path class="b" d="M2.5 8.5 12 14.700l9.5-6.200V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path d="M4.5 4h15a2 2 0 0 1 2 2v.400L12 12.5 2.5 6.400V6a2 2 0 0 1 2-2z"/>',
+down:'<path d="M10 2.500h4V10h4l-6 6.500L6 10h4z"/><path class="b" d="M2.5 15.500h3.300V18h12.400v-2.500h3.300V19a2.5 2.5 0 0 1-2.5 2.500H5A2.5 2.5 0 0 1 2.5 19z"/>',
+film:'<rect class="b" x="2" y="4.5" width="20" height="15" rx="3"/><path d="M9.5 8v8l7-4z"/>',
+flag:'<path class="b" d="M4 2.500h2.600v19H4z"/><path d="M7.5 3.500c4-1.5 7 2 12.5 0v10c-5.5 2-8.5-1.5-12.5 0z"/>',
+link:'<circle cx="7.5" cy="8" r="4"/><path d="M1 19.500a6.5 6.5 0 0 1 11.5-4.100L12 19.500z"/><path class="b" d="M14 6.500h4V3.500L22.5 8 18 12.500v-3h-4zM20 14h3v5.500h-8.500l.3-2.500H20z"/>',
+chart:'<rect class="b" x="3" y="12" width="4.6" height="9" rx="1.3"/><rect x="9.7" y="7" width="4.6" height="14" rx="1.3"/><rect class="b" x="16.4" y="3" width="4.6" height="18" rx="1.3"/>',
+shield:'<path class="b" d="M12 2 3.5 5v6c0 5.5 3.5 9 8.5 11z"/><path d="M12 2l8.5 3v6c0 5.5-3.5 9-8.5 11z"/>',
+door:'<path class="b" d="M4 2.500h10V7h-2.500v10H14v4.500H4z"/><path d="M13 10.200h4V7l5 5-5 5v-3.200h-4z"/>',
+stop:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM8.5 8.500v7h7v-7z"/>',
+undo:'<path d="M9.5 3v4.300H14a6.7 6.7 0 0 1 0 13.400H7v-3.400h7a3.3 3.3 0 0 0 0-6.600H9.500V15L2.5 9z"/>',
+lock:'<path class="b" d="M7 11V8a5 5 0 0 1 10 0v3h-2.800V8a2.2 2.2 0 0 0-4.4 0v3z"/><rect x="4" y="10.5" width="16" height="11" rx="2.5"/>',
+crown:'<path d="M2.5 7 7.5 11 12 4l4.5 7 5-4-1.8 10H4.300z"/><rect class="b" x="4.3" y="18" width="15.4" height="3" rx="1.2"/>',
+invite:'<path d="M3 9.500h4L16.5 4v15L7 14.500H3z"/><path class="b" d="M5 15.800h3.300l1.2 5H6.500zM18.3 7.500a4.5 4.5 0 0 1 0 8z"/>',
+eye:'<path class="b" d="M12 5c5 0 8.5 3.5 10.5 7-2 3.5-5.5 7-10.5 7S3.5 15.5 1.5 12C3.5 8.5 7 5 12 5z"/><circle cx="12" cy="12" r="4"/>',
+slid:'<rect class="b" x="2.5" y="6" width="19" height="3" rx="1.5"/><rect class="b" x="2.5" y="15" width="19" height="3" rx="1.5"/><circle cx="15.5" cy="7.5" r="3.8"/><circle cx="8" cy="16.5" r="3.8"/>',
+quest:'<path d="M12 2.800c-3.9 0-6.3 2.3-6.5 5.700h3.900c.1-1.4 1-2.3 2.5-2.3 1.4 0 2.3.8 2.3 1.9 0 1.2-.7 1.8-2 2.6-1.6 1-2.3 2-2.2 4.100h3.700c0-1.2.5-1.7 1.9-2.5 1.7-1 2.7-2.3 2.7-4.3 0-3.2-2.6-5.2-6.3-5.200z"/><circle cx="11.9" cy="19" r="2.3"/>',
+star:'<path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.800L12 17.200z"/><path class="b" d="m12 2-2.9 6.3-6.9.8 5.1 4.7-1.4 6.8 6.1-3.400z"/>',
+target:'<path class="b" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 3.600a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.800z"/><circle cx="12" cy="12" r="4"/>',
+esel:'<path d="M7 1.500c2.5 1 3.7 4 3.7 7h2.600c0-3 1.2-6 3.7-7 1.7 3 1.2 6.5-.5 9 .7 3-.3 4.5-.7 6.5-.4 3-1.6 5-3.8 5s-3.4-2-3.8-5c-.4-2-1.4-3.5-.7-6.5-1.7-2.5-2.2-6-.5-9z"/><path class="b" d="M8.8 16h6.400c-.3 4-1.2 6-3.2 6s-2.9-2-3.2-6z"/>',
+bolt:'<path d="M14 2 4.5 13.500H11L9.5 22 19.5 10H13z"/>',
+clock:'<circle class="b" cx="12" cy="13" r="9"/><path d="M10.6 7.500h2.800v4.900l3.4 2.3-1.5 2.3-4.7-3.200zM9 1.500h6V4H9z"/>',
+popcorn:'<path d="M5 10h14l-1.8 11.500H6.800z"/><g class="b"><circle cx="7" cy="7.5" r="3.2"/><circle cx="12" cy="5" r="3.5"/><circle cx="17" cy="7.5" r="3.2"/></g>',
+team:'<path fill="#ff6b81" d="M2.5 4.500h8.300v15L2.5 16z"/><path fill="#6cb8ff" d="M13.2 4.500h8.300V16l-8.3 3.500z"/>',
+check:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.7 6.100L10.6 14l-2.9-2.8-2 2 4.9 4.8 8.1-7.900z"/>',
+hand:'<path d="M6 11V6a1.4 1.4 0 0 1 2.8 0v4h.700V3.700a1.4 1.4 0 0 1 2.8 0V10h.700V4.700a1.4 1.4 0 0 1 2.8 0V11h.700V7.300a1.4 1.4 0 0 1 2.8 0V15c0 4-2.8 7-6.6 7-3 0-4.7-1.3-6-3.600L3.5 13.700c-.6-1.5 1.2-2.3 2.1-1.200z"/>',
+plus:'<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/>',
+fire:'<path class="b" d="M11 1.500h2v5h-2zM11 17.500h2v5h-2zM1.5 11h5v2h-5zM17.5 11h5v2h-5z"/><path d="m4.2 5.6 1.4-1.400L9 7.6 7.6 9zM15 16.400l1.4-1.4 3.4 3.4-1.4 1.400zM18.4 4.200l1.4 1.400L16.4 9 15 7.600zM7.6 15 9 16.400l-3.4 3.4-1.4-1.400z"/><circle cx="12" cy="12" r="3"/>',
+mix:'<path d="M2.5 5.500h4.700l8.3 10H18V12.500l4.5 4.700L18 22v-3.200h-4l-8.3-10H2.500z"/><path class="b" d="M18 2v3.200h-4L11.2 8.600l2.2 2.6 2.1-2.600H18v3.100l4.5-4.800zM2.5 15.500h3.200l2-2.4 2.2 2.6-2.6 3.100H2.500z"/>',
+brezn:'<path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M8 19.500C3.5 16 2.5 11 4.8 7.6 7 4.5 11 6 12 9.500c1-3.5 5-5 7.2-1.9 2.3 3.4 1.3 8.4-3.2 11.900M7 18.800c5-1 8-4 9.5-8M17 18.800c-5-1-8-4-9.5-8"/>',
+ball:'<circle class="b" cx="12" cy="12" r="10"/><path d="m12 7.5 4.3 3.1-1.7 5H9.400l-1.7-5zM9 2.500h6L12 5zM2.3 10.5 4.5 9l.7 3.5-2.3 3zM21.7 10.5 19.5 9l-.7 3.5 2.3 3zM7 20.500l.8-2.8 3 1.8-.3 2.400zM17 20.500l-.8-2.8-3 1.8.3 2.400z"/>',
+medal:'<path class="b" d="M5 2h5l2.5 6.5-3.8 2zM19 2h-5l-2.5 6.5 3.8 2z"/><path fill-rule="evenodd" d="M12 8a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3-1.2 2.6-2.8.3 2.1 1.9-.6 2.800L12 17.200l2.5 1.4-.6-2.8 2.1-1.9-2.8-.300z"/>',
+globe:'<circle class="b" cx="12" cy="12" r="10"/><path d="M4 7c2-3 5-4.8 8-5 1 2-1 3-.5 4.5.5 1.3 2.3 1 2 3-.4 2-3 1.5-3.5 3.500s1.5 2.5 1 4.5-2 2-2.5 3.700C5 19.5 2 16 2 12c2 0 3.5 1 4.5-.500S5 8.5 4 7zM17 4c3 2 5 5 5 8.5-1.5 1-3.5 1.5-4.5 0S18.5 10 17.5 8.5 15.5 5.5 17 4zM15 16c1.5-1 3-.5 4.5.5-1 2-2.5 3.5-4.5 4.5-1-1.5-1-4 0-5z"/>',
+leaf:'<path class="b" d="M21 3c1 9-2 16-10 16-4 0-6.5-3-6.5-6.500C4.5 6 12 3.5 21 3z"/><path d="M3 21.500c1.5-6 5-10 11-12.5-4 3.5-7 7.5-8.3 13.300z"/>',
+clap:'<path d="M3 10h18v9.500a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="b" d="m2.5 6.8 17.3-4.6.9 3.300L3.4 10z"/>',
+food:'<path d="M5 2h1.800v6h1V2h1.800v6h1V2h1.700v7.500c0 1.7-.9 2.8-2.2 3.200V22H7.200v-9.300C5.9 12.3 5 11.2 5 9.500z"/><path class="b" d="M15 2c3 .5 4.5 4 4.5 8v3.500H18V22h-3z"/>',
+puzzle:'<path d="M3 8h5.300a3 3 0 1 1 5.4 0H19v5.300a3 3 0 1 0 0 5.400V22H3z"/>',
+tree:'<path d="M12 2 6.5 8.500H9l-4.5 5h3L3 19h18l-4.5-5.500h3l-4.5-5h2.500z"/><path class="b" d="M10.3 19h3.400v3.500h-3.400z"/>',
+baby:'<path class="b" d="M9 2.500a3 3 0 0 1 6 0V6H9z"/><path d="M7.5 5h9v3h-9zM6.5 9h11v10a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3z"/>',
+berg:'<path class="b" d="m15.5 7 7.5 13H10z"/><path d="M9 3.5 18 20H1z"/><path fill="#fff" d="m9 3.5 2.7 5-1.5 1.300L9 8.600l-1.3 1.2-1.4-1.300z"/>',
+dna:'<path d="M5 2h3.200c0 4 7.8 6 7.8 11.5 0 3-2 5-2.5 8.500h-3.200c.3-4 2.5-6 2.5-8.500C12.8 9.5 5 7.5 5 2z"/><path class="b" d="M19 2h-3.200c0 2-1.5 3.3-3.3 4.800l2.3 2.200C17 7.2 19 5.2 19 2zM11 11.800l-2.3-2C6.5 11.5 5 13.3 5 16c0 2.3 1 4 1.3 6h3.200c-.3-2.5-1.3-4-1.3-6s1.2-3 2.8-4.200z"/>',
+scroll:'<path d="M6 3h12a3 3 0 0 1 3 3v2h-4v10.500a2.5 2.5 0 0 1-2.5 2.500H6.300A2.3 2.3 0 0 0 8 18.700V6a3 3 0 0 0-2-3z"/><path class="b" d="M5.5 3A2.5 2.5 0 0 1 8 5.500V8H3V5.500A2.5 2.5 0 0 1 5.5 3zM2 17h11v1.500a2.5 2.5 0 0 0 2.3 2.500H5a3 3 0 0 1-3-3z"/>',
+brief:'<path d="M8 6.500V4.500a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2h-2.500V5h-3v1.500z"/><path class="b" d="M2.5 13.500h19V18a2.5 2.5 0 0 1-2.5 2.500H5A2.5 2.5 0 0 1 2.5 18z"/><path d="M5 6.500h14A2.5 2.5 0 0 1 21.5 9v3.500h-7.500v2h-4v-2H2.500V9A2.5 2.5 0 0 1 5 6.500z"/>',
+cal:'<path class="b" d="M3 9.500h18V19a2.5 2.5 0 0 1-2.5 2.500h-13A2.5 2.5 0 0 1 3 19z"/><path d="M5.5 4H7V2h2.500v2h5V2H17v2h1.500A2.5 2.5 0 0 1 21 6.500v2H3v-2A2.5 2.5 0 0 1 5.5 4z"/>',
+brain:'<path d="M11.3 3v18c-3 1-5-1-5.3-2.700C3.5 18 2 16 3 13.5 1.5 11.5 2 9 4 8c0-2.5 1.5-3.7 3.3-3.700C8 2.7 10 2 11.3 3z"/><path class="b" d="M12.7 3v18c3 1 5-1 5.3-2.7 2.5-.3 4-2.3 3-4.8 1.5-2 1-4.5-1-5.5 0-2.5-1.5-3.7-3.3-3.700C16 2.7 14 2 12.7 3z"/>',
+ruler:'<path fill-rule="evenodd" d="M2 7h20v10H2zm3 0v4.500h1.600V7zm4 0v3h1.600V7zm4 0v4.500h1.600V7zm4 0v3h1.600V7z"/>',
+num:'<rect class="b" x="2" y="4" width="20" height="16" rx="3.5"/><path d="M6 8h2.700v8H6.300v-5.500H5V9zM10.5 10.300C10.6 8.8 11.7 7.8 13.3 7.800c1.7 0 2.9 1 2.9 2.5 0 1.1-.6 1.9-1.7 2.800l-1 .900h2.800v2h-6v-1.700l2.6-2.300c.7-.6 1-1 1-1.500s-.3-.7-.7-.7-.7.3-.7.900z"/>',
+glass:'<path d="M5 2h14v2.800H5zM5 19.200h14V22H5z"/><path class="b" d="M6.5 5.500h11c0 4-4 5-4 6.500s4 2.5 4 6.500h-11c0-4 4-5 4-6.500s-4-2.5-4-6.500z"/>',
+pct:'<path class="b" d="M17 3.500h3.500L7 20.500H3.500z"/><path fill-rule="evenodd" d="M6.8 3a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.600zm0 2.600a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.400zM17.2 12.400a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.600zm0 2.600a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.400z"/>',
+pair:'<rect x="2" y="3.5" width="8" height="6.5" rx="2"/><rect class="b" x="14" y="3.5" width="8" height="6.5" rx="2"/><rect class="b" x="2" y="14" width="8" height="6.5" rx="2"/><rect x="14" y="14" width="8" height="6.5" rx="2"/><path d="M8 8.5 9.8 7l7 9L15 17.500z"/>',
+odd:'<circle class="b" cx="6.5" cy="6.5" r="4"/><circle class="b" cx="17.5" cy="6.5" r="4"/><circle class="b" cx="6.5" cy="17.5" r="4"/><path d="M17.5 12.5 23 22H12z"/>',
+mask:'<path d="M12 2a6 6 0 0 1 6 5.500h3V10H3V7.500h3A6 6 0 0 1 12 2z"/><path class="b" d="M5.5 11h13c0 4-.5 11-6.5 11S5.5 15 5.5 11z"/><path d="M7 13h4v2.500a2 2 0 0 1-4 0zM13 13h4v2.500a2 2 0 0 1-4 0z"/>',
+scale:'<path d="M7.5 3v9H11l-5.5 8L0 12h3.500V3z" transform="translate(.5)"/><path class="b" d="M16.5 21v-9H13l5.5-8L24 12h-3.500v9z" transform="translate(-.5)"/>',
+fib:'<path class="b" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10.5 5.500h3l-.5 6h-2zM10.3 12.700h3.400v2.300h-3.400z"/>',
+vote:'<path class="b" d="M7 2.500h10V12H7z"/><path d="M2.5 11H6v2.500h12V11h3.500v8.500a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2zM10.8 9.5 8.6 7.300l1.3-1.3.9.9 2.8-2.8 1.3 1.300z"/>',
+pals:'<circle cx="7" cy="7" r="3.7"/><circle class="b" cx="17" cy="7" r="3.7"/><path d="M1 20a6 6 0 0 1 12 0z"/><path class="b" d="M12.7 14.500A6 6 0 0 1 23 20h-8.200c0-2-.7-4-2.1-5.500z"/>',
+mini:'<path class="b" d="M2 20V9h4.500v11zM17.5 20V5H22v15z"/><path d="M9.7 20v-6.500h4.600V20zM12 11.8 8.8 8.300H11V3h2v5.300h2.200z"/>',
+laugh:'<circle class="b" cx="12" cy="12" r="10"/><path d="M6 12.500h12a6 6 0 0 1-12 0zM6 9.5 9.8 7v1.800H11v1.500H9.500L6 11zM18 9.5 14.2 7v1.800H13v1.500h1.500L18 11z"/>',
+horn:'<path d="M2 10h3l11-5v13L5 14H2z"/><path class="b" d="M17.5 4H20v15h-2.500zM7 15.500l7 2.500v1.500a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/>'
+};
+/* Zahlen in den Zeichnungen sind Koordinaten im 24er-Raster */
+function IC(n,c){return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICN[n]||ICN.star)+'</svg>';}
+function ICB(n,t){return '<span class="icb t'+(t||1)+'">'+IC(n)+'</span>';}
+const THEME_IC={xmas:["tree",3],mix:["mix",2],bayern:["brezn",1],sport:["ball",2],sportlerinnen:["medal",1],welt:["globe",2],natur:["leaf",3],kultur:["clap",4],alltag:["food",1],iq:["puzzle",3],baby:["baby",4],berge:["berg",2],bio:["dna",3],zeit:["scroll",1],wipo:["brief",4],kint:["robot",2],ki:["brain",4],neujahr:[nyOn()?"fire":"cal",1]};
+const MODE_IC={size:["ruler",1],est:["num",2],time:["glass",1],pct:["pct",3],match:["pair",2],odd:["odd",4],who:["mask",2],hl:["scale",3],bluff:["fib",4],iq:["puzzle",3],maj:["vote",1],know:["pals",2],lun:["mini",3],kz:["pen",1],lach:["laugh",1]};
+const CHAMP_IC=["","horn","crown","trophy","bolt"];
+
 /* ---------- Themenabend ---------- */
 const THEME_ICON={xmas:"🎄",mix:"🎲",bayern:"🥨",sport:"⚽",sportlerinnen:"🏅",welt:"🌍",natur:"🌿",kultur:"🎬",alltag:"🍽️",iq:"🧩",baby:"👶",berge:"⛰️",bio:"🧬",zeit:"📜",wipo:"💼",kint:"🤖",neujahr:(nyOn()?"🎆":"🗓️")};
 const H_IW=124;
@@ -6703,7 +6928,7 @@ function themeKeys(){const k=Object.keys(THEMES).filter(t=>t!=="xmas"&&(t!=="neu
 /* Neujahrsspecial an weiteren Stellen (Basti, 28.12.2026 „Freigabe 1-6“): Startseite, Karte, Voreinstellung, Einladung, Endstand, Siegerbild */
 function nyHome(){return nyOn()&&!SOLO&&(!G||(G.phase!=="lobby"&&G.phase!=="play")||leftGame());}
 function nyNew(){return new Date().getFullYear()>=2027;}
-function nyCard(){return nyOn()?'<div class="card menu fade nycard"><button class="mrow" data-act="newlobby"><span class="mic">🎆</span><span class="mt">Neujahrsspecial spielen<small>Raum mit Fragen zu 2026 eröffnen · bis 20.1.</small></span><span class="chev">›</span></button></div>':'';}
+function nyCard(){return nyOn()?'<button class="nyrow" data-act="newlobby">'+ICB("fire",1)+'<span class="mt">Neujahrsspecial spielen<small>Raum mit Fragen zu 2026 · bis 20.1.</small></span><span class="chev">›</span></button>':'';}
 /* Feuerwerk im Siegerbild: feste Plätze am Rand, damit nichts verdeckt wird */
 function nyShotFx(x,W){[[150,330,130,"#f0c95a"],[930,300,150,"#8fb0ff"],[105,620,95,"#ff8fa3"],[975,610,105,"#7ee0c3"]].forEach(b=>{
   for(let k=0;k<3;k++)for(let i=0;i<22;i++){const a=(i+k*.5)/22*Math.PI*2,q=b[2]*(1-k*.3);x.globalAlpha=.9-k*.2;x.strokeStyle=b[3];x.lineWidth=3;x.beginPath();x.moveTo(b[0]+Math.cos(a)*q*.72,b[1]+Math.sin(a)*q*.72);x.lineTo(b[0]+Math.cos(a)*q,b[1]+Math.sin(a)*q);x.stroke();x.fillStyle=k?b[3]:"#fff";x.beginPath();x.arc(b[0]+Math.cos(a)*q,b[1]+Math.sin(a)*q,4,0,7);x.fill();}});
