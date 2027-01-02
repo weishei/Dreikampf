@@ -5631,15 +5631,17 @@ function vMenu(){
   /* Siegerboard und Avatar stehen auf der Startseite schon im Bild */
   if(!home)b+=M("board","trophy","Siegerboard")+M("avatar","pen","Avatar ändern");
   b+=M("guide","book","Anleitung",'So läuft ein Spiel',2)+M("custom","quest","Eigene Frage schreiben",'',2);
+  /* Nur auf der Startseite, damit niemand aus Versehen aus Lobby oder Spiel fliegt */
+  if(home)b+=M("rallye","car","Dreikampf Rallye spielen",'Öffnet das Autorennen',3);
   if(xmasOn()&&!nyOn())b+=M("xspot","film","Weihnachtsspot ansehen",'',3);
   if(canSwitch()){
-    b+=M("howtory","car","Mit deinem Profil in die Rallye",'Video, 1 Minute',3);
     b+=acc("konto","sync","Konto &amp; Geräte","PIN, Code und Profil holen",
       M("pinview","key",PINS&&PINS[ME]?"PIN ändern":"PIN festlegen","Name und PIN genügen dann auf jedem Handy")+
       M("devload","down","Profil auf dieses Handy holen","Mit dem Code von deinem anderen Handy",2)+
       M("devcopy","copy","Profil-Code kopieren","Nur für dich, nicht weitergeben",2)+
       M("devmail","mail","Code per Mail schicken","Öffnet eine Mail an dich selbst",2)+
-      M("howto","film","So geht’s","Video: Profil mitnehmen",3));
+      M("howto","film","So geht’s","Video: Profil auf ein anderes Handy",3)+
+      M("howtory","film","Mit deinem Profil in die Rallye","Video, 1 Minute",3));
   }
   if(ME===FOUNDER){const n=REPS.length;b+=acc("leitung","shield","Nur für dich",'',M("reports","flag","Meldungen"+(n?' ('+n+')':''),'',1,' adm')+M("merge","link","Profile zusammenführen",'',1,' adm')+M("stats","chart","Statistik",'',1,' adm'),' adm',n);}
   return '<div class="overlay"><div class="card"><div class="mttl"><h3 class="rtitle">Menü</h3>'+(G&&G.host&&!home?'<p class="muted">Spielleitung: '+hostName()+'</p>':'')+'</div>'+b+'</div></div></div>';
@@ -5848,6 +5850,7 @@ case "roomswitch":if(d.r){const c=String(d.r);logEv("raum_gewechselt");leaveRoom
     case "waitjoin":if(G&&G.phase==="play"&&!inGame()){const n=saveName();if(n){logEv("angemeldet_naechstes_spiel",{via:L.roomVia||"unbekannt"});}if(n)meWrite(()=>myRef().set({name:n,g:"",wait:G.v,waitRoom:ROOM||"",t:Date.now(),seen:Date.now(),ans:{}}));}break;
     case "devmail":if(ME){const url=location.origin+location.pathname,sub="Mein Dreikampf-Profil-Code",body="Mein Profil-Code für Dreikampf:\n\n"+ME+"\n\nSo holst du dein Profil auf ein anderes Handy:\n1. Dreikampf öffnen: "+url+"\n2. Menü → Konto & Geräte → „Profil auf dieses Handy holen“\n3. Diesen Code einfügen\n\nWichtig: Code nicht weitergeben. Wer ihn hat, kann dein Profil übernehmen.";logEv("code_mail");location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}break;
     case "howto":L.menu=false;renderAll();logEv("video_profil");howtoVideo();break;
+    case "rallye":logEv("rallye_geoeffnet");location.href="/Rallye/";break;
     case "howtory":L.menu=false;renderAll();logEv("video_rallye");howtoVideo("profil-rallye.mp4",true);break;
     case "loadgo":{const c=((document.getElementById("loadin")||{}).value||"").trim();L.loadOk=null;
       if(!/^[A-Za-z0-9_-]{10,40}$/.test(c))L.loadErr="Das ist kein gültiger Code. Er besteht aus Buchstaben und Zahlen, ohne Leerzeichen.";
@@ -7346,7 +7349,7 @@ function founderWatch(){
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 function DK_SWITCH(id,n){try{localStorage.setItem("dk_id",id);if(n)localStorage.setItem("dk_name",n);}catch(e){}location.reload();}
-const BUILD_ID="1798536590";
+const BUILD_ID="1798881318";
 function verCheck(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==BUILD_ID&&!document.getElementById("upd")){const b=document.createElement("button");b.id="upd";b.textContent="✨ Neue Version da. Tippen zum Laden";b.onclick=()=>location.reload();document.body.appendChild(b);}}).catch(()=>{});}
 setInterval(verCheck,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});setTimeout(verCheck,5000);
 (async function boot(){

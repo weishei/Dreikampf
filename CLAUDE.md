@@ -141,7 +141,7 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Grenzen: Auf 375×667 sind Auflösungen 4–9 px zu hoch (kurzes Scrollen), Phönixflug-Feld dort schmaler (253 statt 343 px).
   Garderobe, Statistik, Solo-Einstellungen noch nicht nach Regelwerk. Befund und Vorschau liegen als private Seiten bei Basti (Namen im Bild).
 
-## Startseite, Menü und Lobby neu geordnet (2.1.2027, Basti: „Go“ zum Plan, Veröffentlichung erst nach „Freigabe“)
+## Startseite, Menü und Lobby neu geordnet (2.1.2027, Basti: „Go“ zum Plan, danach Freigabe samt Rallye-Knopf)
 - CSS-Block `/* ===== Startseite, Menü, Lobby … */` ganz am Ende des Haupt-`<style>`. Gilt nur für diese drei Bildschirme.
 - Symbole: `ICN` (gefüllte Zeichnungen, 24er-Raster, Klasse `b` = zweiter Ton), `IC(name)`, mit Kachel `ICB(name,ton)`, Zuordnung `THEME_IC`, `MODE_IC`,
   `CHAMP_IC`. Auf den drei Bildschirmen keine Emojis, außer in Raumnamen (die vergeben die Spieler). **Neues Thema oder neuer Modus: dort eintragen.**
@@ -151,6 +151,7 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 - Startseite: offener Raum (`roomsOpen`) kommt über die Profilkarte, aber nur mit gespeichertem Namen (`nameKnown`). Neujahrsspecial steht in der Raum-Karte.
 - Menü: Siegerboard und Avatar nur, wenn man nicht auf der Startseite ist. Aufklapper `L.menuAcc` („konto“, „leitung“). Der Gründer-Eintrag „Weihnachtsspot“ ist weg,
   der für alle (20.11. bis 26.12.) bleibt. „So geht’s“ (Video) ist etwas anderes als „Anleitung“ (Regeln), nicht zusammenlegen.
+- „Dreikampf Rallye spielen“ (`rallye`) öffnet `/Rallye/`, nur im Menü der Startseite. Die beiden Profil-Videos stehen unter „Konto & Geräte“.
 - Lobby: feste Leiste `hostBar` nur für die Leitung, Hinweise (`#toasts`, `#upd`) rücken darüber. „Weitere Optionen“ = `L.showOpts`.
 - Die beiden Profil-Videos zeigen noch das alte Menü.
 
@@ -236,8 +237,8 @@ Vor jedem Lauf die Test-Datenbank leeren (sonst fragt die PIN-Abfrage nach bekan
 ## Erklärvideo „Profil zwischen den Spielen“ (eingebaut 29.12.2026, Basti: „Freigabe für den Einbau und beide Apps“)
 - `profil-rallye.mp4` (720×1280, 61 s, mit Ton: eigene Musik und Tipp-Töne, keine Stimme, Basti will keine). Liegt nur hier, die Rallye lädt dieselbe
   Datei über `/Dreikampf/profil-rallye.mp4`. Nicht umbenennen oder löschen, ohne die Rallye anzupassen (dort `film`).
-- Öffnen: Menü → „Mein Profil“ → „▶️ Zur Rallye“ (`howtory`, Ereignis `video_rallye`). `howtoVideo(datei, ton)`: startet mit Ton, wenn Sound im Spiel an ist;
-  lässt das Handy das nicht zu, stumm mit „🔊 Ton an“. Das alte Video bleibt „▶️ So geht’s“.
+- Öffnen: Menü → „Konto & Geräte“ → „Mit deinem Profil in die Rallye“ (`howtory`, Ereignis `video_rallye`). `howtoVideo(datei, ton)`: startet mit Ton, wenn Sound im Spiel an ist;
+  lässt das Handy das nicht zu, stumm mit „🔊 Ton an“. Das alte Video bleibt „So geht’s“.
 - Ändern sich PIN-Seite, Menü oder die Anmeldung in der Rallye sichtbar, passt das Video nicht mehr. Bilder: erfundenes Profil „Alex“, PIN 1234.
 - PIN-Seite repariert: „PIN festlegen“ war seit dem Gemini-Feinschliff unter „Zurück“ gerutscht und grau.
 - Geprüft auf 393×852 und 375×667 mit nachgebauter Datenbank. Auf echtem iPhone ungeprüft (vor allem Ton beim Start).
